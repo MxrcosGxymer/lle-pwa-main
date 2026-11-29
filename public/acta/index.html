@@ -2,7 +2,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Acta Digital de Baloncesto</title>
 <link rel="manifest" href="/acta/manifest.json">
-<meta name="theme-color" content="#090d16">
+<meta name="theme-color" content="#641B24">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -893,7 +893,7 @@ dialog::backdrop {
   }
 }
 
-/* Reloj de Posesión (Shot Clock 24s / 14s) */
+/* Reloj de PosesiÃ³n (Shot Clock 24s / 14s) */
 .shot-box {
   background: rgba(0, 0, 0, 0.7);
   border: 2px solid rgba(255, 255, 255, 0.15);
@@ -957,7 +957,7 @@ dialog::backdrop {
   border: 0;
 }
 
-/* Tarjetas Táctiles para Tablet (Modo Partido) */
+/* Tarjetas TÃ¡ctiles para Tablet (Modo Partido) */
 .tablet-quinteto-hdr {
   display: flex;
   justify-content: space-between;
@@ -1739,12 +1739,12 @@ dialog::backdrop {
 }
 
 /* ============================================================
-   RESPONSIVE MÓVIL (VERTICAL Y HORIZONTAL)
-   Ubicado al final de <style> para tener máxima prioridad sobre
+   RESPONSIVE MÃ“VIL (VERTICAL Y HORIZONTAL)
+   Ubicado al final de <style> para tener mÃ¡xima prioridad sobre
    las reglas base de escritorio/tablet sin afectar a la tablet.
    ============================================================ */
 
-/* 1. MÓVIL EN VERTICAL (Portrait max-width: 768px) */
+/* 1. MÃ“VIL EN VERTICAL (Portrait max-width: 768px) */
 @media (max-width: 768px) and (orientation: portrait) {
   nav {
     padding: 6px 10px;
@@ -1816,7 +1816,7 @@ dialog::backdrop {
   .hpc-pips { display: none !important; }
 }
 
-/* 2. MÓVIL EN HORIZONTAL (Landscape con poca altura: <= 520px) */
+/* 2. MÃ“VIL EN HORIZONTAL (Landscape con poca altura: <= 520px) */
 @media (max-height: 520px) and (orientation: landscape) {
   nav {
     padding: 3px 8px !important;
@@ -1831,7 +1831,7 @@ dialog::backdrop {
   #btn-install { display: none !important; }
   #sync { font-size: 9px !important; padding: 2px 5px !important; }
 
-  /* Permitir scroll vertical suave en móvil horizontal para que NUNCA se corte ningún botón */
+  /* Permitir scroll vertical suave en mÃ³vil horizontal para que NUNCA se corte ningÃºn botÃ³n */
   #v-match.on {
     display: flex !important;
     flex-direction: column !important;
@@ -1934,7 +1934,7 @@ dialog::backdrop {
   .h-btn.bsub { font-size: 9.5px !important; }
 }
 
-/* ===== Sección de Estadísticas y Resultados (Ultra optimizada para tablets y móviles) ===== */
+/* ===== SecciÃ³n de EstadÃ­sticas y Resultados (Ultra optimizada para tablets y mÃ³viles) ===== */
 #v-stats {
   padding: 14px 16px 40px !important;
   max-width: 1200px !important;
@@ -2063,7 +2063,7 @@ dialog::backdrop {
   font-weight: 900;
 }
 
-/* Líderes */
+/* LÃ­deres */
 .stats-leaders-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -2168,7 +2168,7 @@ dialog::backdrop {
   color: #fff;
 }
 
-/* Tarjetas de partidos en la lista de Estadísticas */
+/* Tarjetas de partidos en la lista de EstadÃ­sticas */
 .stats-games-list {
   display: flex;
   flex-direction: column;
@@ -2256,7 +2256,7 @@ dialog::backdrop {
 }
 
 
-/* ===== Preparación: Vista Ultra Compacta para Tablet / Móvil ===== */
+/* ===== PreparaciÃ³n: Vista Ultra Compacta para Tablet / MÃ³vil ===== */
 #v-prep {
   padding: 10px 14px 28px !important;
   max-width: 1240px !important;
@@ -2460,7 +2460,7 @@ dialog::backdrop {
 }
 
 
-/* ===== Sub-pestañas y separación de secciones en Liga y Partidos ===== */
+/* ===== Sub-pestaÃ±as y separaciÃ³n de secciones en Liga y Partidos ===== */
 #v-liga {
   max-width: 1200px;
   margin: 0 auto;
@@ -2611,7 +2611,7 @@ dialog::backdrop {
 }
 
 
-/* ===== Jornadas: agrupación de partidos ===== */
+/* ===== Jornadas: agrupaciÃ³n de partidos ===== */
 .jornada-group {
   margin-bottom: 20px;
 }
@@ -3076,13 +3076,26 @@ dialog::backdrop {
     grid-template-columns: 1fr;
   }
 }
-</style></head><body>
-<nav class="noprint"><a href="/" title="Volver a la web de la liga" style="margin-right:4px;padding:4px 10px;border-radius:8px;border:1px solid var(--line);color:var(--fg);text-decoration:none;font-size:12px;font-weight:700;align-self:center">← Liga</a><span class="brand">🏀 ACTA</span><button data-a="tab" data-v="liga">Liga y partidos</button><button data-a="tab" data-v="prep">Preparación</button><button data-a="tab" data-v="match">Partido</button><button data-a="tab" data-v="stats">Estadísticas</button><button data-a="tab" data-v="acta">Acta final</button>
-<span id="sync" style="margin-left:auto;align-self:center"></span><button data-a="sync-now" id="btn-resync" title="Forzar sincronización con la web" style="display:none;margin-left:6px;min-height:32px;padding:4px 10px;font-size:12px;border-radius:8px;background:rgba(16,185,129,0.16);color:#34d399;border:1px solid rgba(16,185,129,0.35);font-weight:700;cursor:pointer">🔄 Web</button><button data-a="logout" id="navx" style="margin-left:8px">Salir</button></nav>
+</style>
+<link rel="stylesheet" href="/acta/theme.css?v=2">
+</head><body>
+<nav class="noprint app-header">
+  <div class="ah-inner">
+    <a class="ah-brand" href="/" title="Volver a la web de la liga"><svg viewBox="0 0 1000 1000" aria-hidden="true"><path d="M398.29,291.82c-37.02-15.34-76.86-14.76-111.53-1.43-5.32,2.04-5.43,9.54-.17,11.72l182.11,75.46c5.22,2.16,10.42-3.11,8.21-8.31-14.28-33.66-41.57-62.08-78.63-77.43h.01Z"/><path d="M468.09,388.75c-34.71-13.11-74.54-13.44-111.5,2.13-36.99,15.58-64.15,44.17-78.31,77.91-2.19,5.21,3.05,10.47,8.26,8.27l181.79-76.59c5.25-2.21,5.09-9.71-.24-11.72h0Z"/><path d="M419.9,176.79c-5.25-2.09-10.41,3.22-8.13,8.39l78.47,177.7c2.26,5.12,9.56,4.95,11.64-.24,13.6-34.02,14.01-73.1-1.99-109.33-15.98-36.2-45.34-62.75-79.99-76.51h0Z"/><path d="M721.47,453.33c-17.5-32.76-47.25-59.26-85.29-71.88-38.07-12.63-77.3-8.98-110.12,7.13-5.07,2.49-4.59,9.88.77,11.66l187.1,62.07c5.41,1.79,10.22-3.95,7.54-8.97h0Z"/><path d="M524.61,374.17l179.17-75.05c5.21-2.18,5.12-9.59-.13-11.68-34.62-13.83-74.19-14.75-110.69.54-36.53,15.3-63.11,43.96-76.63,78.01-2.06,5.2,3.12,10.34,8.28,8.18h0Z"/><path d="M402.29,591.32c.43-22,3.11-43.14,8.26-63.21.12-.48-.28-.93-.77-.88-5.87.64-11.61,1.47-17.18,2.53-1.03.2-1.83.97-2.09,1.99-2.65,10.54-6.33,21.16-11.05,31.87-1.39,3.15-3.02,6.61-4.78,10.35-10.34,21.92-24.63,52.39-23.99,91.52.05,3.25.81,6.47,2.2,9.42.74,1.57,1.5,3.13,2.28,4.67.08-9.81,1.21-19.68,3.18-28.7,6.96-31.88,23.3-53.89,43.95-59.56h-.01Z"/><path d="M366.11,557.75c2.75-6.24,5.11-12.43,7.09-18.6.66-2.05-1.25-4.04-3.35-3.52-5.48,1.35-10.37,3.3-14.4,5.25-7.46,3.62-13.02,10.32-14.91,18.4-4.04,17.25-5.54,35.4-4.07,54.01.5,6.32,1.34,12.54,2.48,18.64,4.91-26.76,15.08-48.37,22.53-64.16,1.71-3.62,3.29-6.96,4.63-10.02h0Z"/><path d="M378.84,516.17c1.51-8.97,2.15-17.89,2-26.79-.04-2.63-3.33-3.75-4.99-1.72-9.78,11.95-18.03,25.16-24.42,39.36,7.84-3.34,16.27-6.23,25.31-8.58,1.08-.28,1.92-1.17,2.1-2.26h0Z"/><path d="M466.6,530.22c.36-1.61-.83-3.17-2.47-3.31-10.83-.97-21.48-1.31-31.86-1.1-4.8,20.9-6.22,43.12-4.28,66.3,18.96,5.91,39.11,23.21,60.21,51.84,38.53,52.29,79.3,84.07,121.95,95.3,4.8,1.26,9.9.15,13.75-2.98,4.11-3.34,8.07-6.86,11.85-10.56-36.58-11.61-70.19-33.77-107.82-70.07-59.11-57.02-67.31-98.54-61.33-125.43h0Z"/><path d="M394.36,511.11c-.22,1.8,1.28,3.3,3.08,3.01,5.64-.88,11.45-1.57,17.38-2.08.27-.02.51-.21.59-.46,4.07-12.06,9.14-23.67,15.25-34.79.24-.44-.07-.96-.57-1-9.15-.72-15.65-3.66-19.8-8.83-1.25-1.55-2.18-3.22-2.87-4.98-.68-1.72-2.91-2.24-4.35-1.09-3.17,2.5-6.24,5.11-9.22,7.82,2.05,14.1,2.26,28.21.52,42.41h-.01,0Z"/><path d="M476.45,652.62c-16.63-22.57-32.38-37.4-46.57-44.1,2.83,19.01,7.83,38.6,15.05,58.58,15.35,42.5,40.76,71.86,68.79,92.18,15.11,10.95,34.46,14,52.25,8.37,12.27-3.88,23.92-9.05,34.81-15.35-43.6-13.27-85.15-46.51-124.33-99.67h0Z"/><path d="M503.37,459.27c-20.24,7.41-36.91,12.32-50.45,14.8-.19.03-.35.15-.44.31-6.59,11.32-11.86,23.27-15.88,35.75-.14.45.19.91.66.9,11-.06,22.34.47,33.95,1.69,1.12.12,2.18-.44,2.74-1.42,19.83-34.77,66.51-48.52,95.28-49.12,26.08-.55,49.93,5.11,73.49,18.14-5.32-5.82-11.01-11.28-17.04-16.34-7.51-6.3-16.43-10.7-26.04-12.65-29.4-5.96-61.66-4.73-96.26,7.94h-.01Z"/><path d="M402.37,606.75c-15.72,6.91-25.61,28.23-29.77,47.25-3.51,16.06-3.77,32.08-1.29,45.03,1.21,6.31,4.31,12.1,8.55,16.92,19.04,21.62,43.24,38.45,70.47,48.71-18.15-22.67-33.12-52.96-40.29-90.07-4.49-23.23-7.11-45.91-7.68-67.84h.01Z"/><path d="M518.48,536.6c-11.31-3.04-22.67-5.44-33.94-7.21-1.39-.22-2.77.64-3.13,2-8.23,30.74,11.17,69.89,56.65,113.77,27.53,26.56,53.73,46.96,83.79,59.91,14.99,6.46,32.47.66,41.03-13.24,7.3-11.86,13.22-24.63,17.57-38.06,3.19-9.86.46-20.75-6.96-27.99-43.56-42.56-97.06-73.58-155-89.17h-.01Z"/><path d="M498.35,445.56c25.95-9.51,50.64-13.08,73.87-12.26-19.19-6.92-39.83-10.62-61.22-10.43-9.68.09-18.98,3.48-26.31,9.8-6.05,5.22-13.39,12.93-20.28,23.81,10.53-3.19,20.39-5.95,33.94-10.91h0Z"/><path d="M690.06,585.39c-1.18-14.99-4.22-29.39-8.85-42.99-6.04-17.76-18.05-32.94-33.76-43.19-24.78-16.17-49.33-23.14-76.3-22.56-27.29.59-60.54,12.73-77.94,34.57-1.32,1.66-.41,4.11,1.68,4.48,61.83,10.81,128.74,40.4,185.94,94.9,3.51,3.34,9.39,1.05,9.6-3.79.3-7.05.19-14.19-.38-21.4v-.02h.01Z"/><path d="M421.68,457.81c1.22,1.52,5.29,4.38,18.13,3.32.22-.02.43-.14.55-.32,7.59-11.28,16.47-21.92,26.56-31.95-14.93,3.97-29.03,9.82-42.05,17.27-3.36,1.92-5.34,5.92-4.24,9.63.23.77.57,1.46,1.04,2.05h.01,0Z"/></svg><span>Liga Elche Baloncesto</span><em>ACTA</em></a>
+    <div class="ah-tabs">
+      <button data-a="tab" data-v="liga">Liga y partidos</button><button data-a="tab" data-v="prep">PreparaciÃ³n</button><button data-a="tab" data-v="match">Partido</button><button data-a="tab" data-v="stats">EstadÃ­sticas</button><button data-a="tab" data-v="acta">Acta final</button>
+    </div>
+    <div class="ah-right">
+      <span id="sync"></span>
+      <button data-a="sync-now" id="btn-resync" title="Forzar sincronizaciÃ³n con la web" style="display:none">ðŸ”„ Web</button>
+      <button data-a="logout" id="navx">Salir</button>
+    </div>
+  </div>
+</nav>
 <section id="v-login" class="tab"></section><section id="v-liga" class="tab"></section><section id="v-prep" class="tab"></section><section id="v-match" class="tab"></section><section id="v-stats" class="tab"></section><section id="v-acta" class="tab"></section>
 
 <dialog id="sub-dialog" style="max-width:560px;width:92%;background:#111827;border:1px solid rgba(255,255,255,0.18);border-radius:20px;padding:24px;color:#fff;box-shadow:0 25px 60px rgba(0,0,0,0.85)">
-  <h3 id="sub-title" style="margin-top:0;display:flex;align-items:center;gap:8px">⇄ Cambio de jugador</h3>
+  <h3 id="sub-title" style="margin-top:0;display:flex;align-items:center;gap:8px">â‡„ Cambio de jugador</h3>
   <p id="sub-desc" style="color:var(--fg-muted);font-size:14px;margin-bottom:16px"></p>
   <div id="sub-bench-list" style="display:flex;flex-direction:column;gap:8px;max-height:55vh;overflow-y:auto;padding-right:4px"></div>
   <div style="display:flex;justify-content:flex-end;margin-top:20px">
@@ -3090,15 +3103,15 @@ dialog::backdrop {
   </div>
 </dialog>
 <dialog id="fd" style="max-width:540px;width:92%;background:#111827;border:1px solid rgba(255,255,255,0.18);border-radius:20px;padding:22px;color:#fff;box-shadow:0 25px 60px rgba(0,0,0,0.85)">
-  <h3 id="fd-title" style="margin-top:0;display:flex;align-items:center;gap:8px">🚩 Tipo de falta</h3>
+  <h3 id="fd-title" style="margin-top:0;display:flex;align-items:center;gap:8px">ðŸš© Tipo de falta</h3>
   <div id="fbtn" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0"></div>
   <div style="display:flex;justify-content:flex-end">
     <button data-a="fcancel" style="background:#334155;color:#fff;min-height:38px;padding:6px 18px;border-radius:10px;font-weight:700">Cancelar</button>
   </div>
 </dialog>
 <dialog id="tl-dialog" style="max-width:460px;width:92%;background:#111827;border:1px solid rgba(255,255,255,0.18);border-radius:20px;padding:22px;color:#fff;box-shadow:0 25px 60px rgba(0,0,0,0.85)">
-  <h3 id="tl-title" style="margin-top:0;display:flex;align-items:center;gap:8px">🎯 Tiros Libres</h3>
-  <div style="font-size:12px;color:var(--fg-muted);font-weight:700;margin-bottom:8px">¿Cuántos tiros libres tira?</div>
+  <h3 id="tl-title" style="margin-top:0;display:flex;align-items:center;gap:8px">ðŸŽ¯ Tiros Libres</h3>
+  <div style="font-size:12px;color:var(--fg-muted);font-weight:700;margin-bottom:8px">Â¿CuÃ¡ntos tiros libres tira?</div>
   <div id="tl-counts" style="display:flex;gap:8px;margin-bottom:14px">
     <button class="tl-cnt-btn" data-a="tl-cnt" data-c="1">1 Tiro</button>
     <button class="tl-cnt-btn on" data-a="tl-cnt" data-c="2">2 Tiros</button>
@@ -3107,11 +3120,11 @@ dialog::backdrop {
   <div id="tl-shots" style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px"></div>
   <div style="display:flex;justify-content:flex-end;gap:10px">
     <button data-a="tl-cancel" style="background:#334155;color:#fff;min-height:40px;padding:8px 18px;border-radius:10px;font-weight:700">Cancelar</button>
-    <button id="tl-confirm-btn" data-a="tl-confirm" style="background:linear-gradient(135deg,#10b981,#059669);color:#fff;min-height:40px;padding:8px 20px;border-radius:10px;font-weight:800;border:0">✔ Confirmar</button>
+    <button id="tl-confirm-btn" data-a="tl-confirm" style="background:linear-gradient(135deg,#10b981,#059669);color:#fff;min-height:40px;padding:8px 20px;border-radius:10px;font-weight:800;border:0">âœ” Confirmar</button>
   </div>
 </dialog>
 <dialog id="clk-dialog" style="max-width:460px;width:92%;background:#111827;border:1px solid rgba(255,255,255,0.18);border-radius:20px;padding:22px;color:#fff;box-shadow:0 25px 60px rgba(0,0,0,0.85);overflow-y:auto">
-  <h3 style="margin-top:0;margin-bottom:12px;display:flex;align-items:center;gap:8px">⏱ Ajustar Tiempo</h3>
+  <h3 style="margin-top:0;margin-bottom:12px;display:flex;align-items:center;gap:8px">â± Ajustar Tiempo</h3>
   <div class="clk-inputs-row">
     <div class="clk-field">
       <label for="clk-min">Minutos</label>
@@ -3131,7 +3144,7 @@ dialog::backdrop {
     <button type="button" class="clk-step-btn" data-a="clk-step" data-v="10">+10s</button>
     <button type="button" class="clk-step-btn" data-a="clk-step" data-v="60">+1m</button>
   </div>
-  <div style="font-size:11px;font-weight:800;color:var(--fg-muted);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px">Tiempos rápidos</div>
+  <div style="font-size:11px;font-weight:800;color:var(--fg-muted);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px">Tiempos rÃ¡pidos</div>
   <div class="clk-presets-grid">
     <button type="button" class="clk-preset-btn" data-a="clk-preset" data-m="20" data-s="0">20:00</button>
     <button type="button" class="clk-preset-btn" data-a="clk-preset" data-m="15" data-s="0">15:00</button>
@@ -3143,19 +3156,19 @@ dialog::backdrop {
     <button type="button" class="clk-preset-btn" data-a="clk-preset" data-m="1" data-s="0">01:00</button>
   </div>
   <div class="clk-dur-box">
-    <div style="font-size:11px;font-weight:800;color:var(--fg-muted);text-transform:uppercase;letter-spacing:0.06em">Duración por defecto de los periodos</div>
+    <div style="font-size:11px;font-weight:800;color:var(--fg-muted);text-transform:uppercase;letter-spacing:0.06em">DuraciÃ³n por defecto de los periodos</div>
     <div class="clk-dur-row">
       <label class="clk-dur-field"><span>Cuarto (min)</span><input id="clk-qmin" class="clk-dur-input" type="number" inputmode="numeric" min="1" max="99" value="10"></label>
-      <label class="clk-dur-field"><span>Prórroga (min)</span><input id="clk-otmin" class="clk-dur-input" type="number" inputmode="numeric" min="1" max="60" value="5"></label>
+      <label class="clk-dur-field"><span>PrÃ³rroga (min)</span><input id="clk-otmin" class="clk-dur-input" type="number" inputmode="numeric" min="1" max="60" value="5"></label>
     </div>
   </div>
   <div style="display:flex;justify-content:flex-end;gap:10px">
     <button type="button" data-a="clk-cancel" style="background:#334155;color:#fff;min-height:40px;padding:8px 18px;border-radius:10px;font-weight:700">Cancelar</button>
-    <button type="button" data-a="clk-confirm" style="background:linear-gradient(135deg,#10b981,#059669);color:#fff;min-height:40px;padding:8px 20px;border-radius:10px;font-weight:800;border:0">✔ Aplicar tiempo</button>
+    <button type="button" data-a="clk-confirm" style="background:linear-gradient(135deg,#10b981,#059669);color:#fff;min-height:40px;padding:8px 20px;border-radius:10px;font-weight:800;border:0">âœ” Aplicar tiempo</button>
   </div>
 </dialog>
 <dialog id="to-dialog" style="max-width:440px;width:92%;background:linear-gradient(145deg,#0f172a,#090d16);border:2px solid rgba(249,115,22,0.4);border-radius:24px;padding:24px;color:#fff;box-shadow:0 25px 70px rgba(0,0,0,0.9);text-align:center">
-  <div style="font-size:12px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:#f97316;margin-bottom:6px">⏱ TIEMPO MUERTO FIBA</div>
+  <div style="font-size:12px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:#f97316;margin-bottom:6px">â± TIEMPO MUERTO FIBA</div>
   <h2 id="to-team-name" style="margin:0 0 16px;font-size:1.4em">Equipo</h2>
   
   <div style="position:relative;width:150px;height:150px;margin:0 auto 16px;display:grid;place-items:center">
@@ -3174,27 +3187,27 @@ dialog::backdrop {
   </div>
 
   <div style="display:flex;gap:8px;justify-content:center;margin-bottom:14px">
-    <button id="to-btn-pause" data-a="to-pause" style="background:#334155;color:#fff;min-height:36px;padding:6px 14px;border-radius:10px;font-size:12px;font-weight:700">⏸ Pausar</button>
+    <button id="to-btn-pause" data-a="to-pause" style="background:#334155;color:#fff;min-height:36px;padding:6px 14px;border-radius:10px;font-size:12px;font-weight:700">â¸ Pausar</button>
     <button data-a="to-adj" data-v="10" style="background:rgba(255,255,255,0.08);color:#fff;min-height:36px;padding:6px 12px;border-radius:10px;font-size:12px;font-weight:700">+10s</button>
     <button data-a="to-adj" data-v="-10" style="background:rgba(255,255,255,0.08);color:#fff;min-height:36px;padding:6px 12px;border-radius:10px;font-size:12px;font-weight:700">-10s</button>
   </div>
 
   <div style="display:flex;justify-content:center">
     <button data-a="to-close" style="background:linear-gradient(135deg,#10b981,#059669);color:#fff;min-height:44px;padding:8px 24px;border-radius:12px;font-weight:800;font-size:14px;border:0;box-shadow:0 4px 16px rgba(16,185,129,0.4)">
-      ▶ Reanudar partido
+      â–¶ Reanudar partido
     </button>
   </div>
 </dialog><div id="toast"></div>
 <script>
-// ===== Datos y estado (todo el partido es una lista de eventos; deshacer = anular el último) =====
-const DA="4;Carlos*\n5;Luis\n7;Pablo\n8;Iván\n9;Marc\n10;Dani\n11;Hugo\n12;Álex\n13;Sergio\n14;Raúl";
-const DB="4;Jorge*\n5;Adrián\n6;Nico\n7;Óscar\n8;Rubén\n9;Teo\n10;Gabi\n11;Víctor\n12;Iker\n15;Leo";
+// ===== Datos y estado (todo el partido es una lista de eventos; deshacer = anular el Ãºltimo) =====
+const DA="4;Carlos*\n5;Luis\n7;Pablo\n8;IvÃ¡n\n9;Marc\n10;Dani\n11;Hugo\n12;Ãlex\n13;Sergio\n14;RaÃºl";
+const DB="4;Jorge*\n5;AdriÃ¡n\n6;Nico\n7;Ã“scar\n8;RubÃ©n\n9;Teo\n10;Gabi\n11;VÃ­ctor\n12;Iker\n15;Leo";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const uid=()=>'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const isAdmin=()=>localStorage.role=='admin';
 const defL=()=>({comp:'Liga Elche Baloncesto',cat:'Liga Local',
- teams:[{"id": "e1", "name": "Emerge Basket Club", "color": "#2e7d32", "coach": "", "players": "1;David Vargas Aguilera\n2;Saúl Fernández Candela\n5;Eduardo Navarro Amorós\n6;Javier Guzmán Martínez\n7;José Manuel Navarro Sánchez\n10;Moisés Gómez Marco\n11;Manuel Buitrago Sánchez\n12;Torcuato Sanchez Urbano\n13;Sergio Yanot Navarro\n14;Álvaro Nieves Carretero\n17;Nacor Carreras Valls\n22;Francisco Oliva Rodríguez\n25;Álvaro Vicente Box\n36;Mario González Serrano\n44;Omar Zuher Boulad Blasco\n46;Luis Peña Campello"}, {"id": "e2", "name": "Cants", "color": "#1e88e5", "coach": "", "players": "0;Jose Vicente de Mata\n5;Francisco Vicente De Mata\n6;Javier Alberola Araez\n8;Alfonso Castro Sáez\n15;Alberto Capilla López\n18;Jorge Navarro Aliaga\n21;Victor Campos Garcia\n23;Raúl Mateo Hernández\n24;Alberto Díaz Quiñones\n32;Borja Fidel Boix\n41;Jaime Sempere Ruiz"}, {"id": "e3", "name": "Chino Hills", "color": "#e53935", "coach": "", "players": "0;Héctor Ñiguez Montero\n1;Pedro Manuel Moreno Nerja\n2;Martín Joan Santiago Sáez\n7;Carlos González Bernal\n8;Javier Belzunce Peral\n12;Alexis Lozano Aznar\n13;Daniel Albaladejo Peral\n15;Miguel García Quiles\n17;Javier Sáez Leyva\n19;Adrian Oncina Lopez\n22;Héctor Andreu Martí\n24;Jorge Sáez Leyva"}, {"id": "e4", "name": "Grayos", "color": "#78909c", "coach": "", "players": "0;Badre Kadi El Megroud\n1;Jorge Monge Vicente\n3;Jaime Marco Requena\n6;Icaro Hohlenwerger Da Cruz\n8;Ernesto Valiente Argandoña\n9;Alberto Morata Carpio\n10;D'Angelo Humberto Reyes Bonet\n11;Miguel Pomares Vázquez\n13;Francisco Antonio Mateo Andreu\n17;Víctor Manuel Casanova Botella\n22;Yoinier Alexander Anzola Abache\n24;Chaodi Hu\n30;Milton Castillo De La Cruz\n43;Barry Thierno Younoussa\n69;Shenhan Zhang\n99;Javier Sánchez Martí"}, {"id": "e5", "name": "Olimpacos", "color": "#8e24aa", "coach": "", "players": "0;Marc Escolano García\n2;Francisco Agulló Sánchez\n7;Andrés Laguía Bravo\n9;Carlos Andrés Pastor Martín\n10;Santiago Laguía Bravo\n11;José Martín De La Sierra Fraj\n12;Francisco Javier Soler García\n34;Antonio Guillén Llácer\n46;Abiel Oliva Tolosa\n96;Genís Miñano Martínez"}, {"id": "e6", "name": "Proballers", "color": "#fb8c00", "coach": "", "players": "4;Carlos Torres\n5;Héctor Pamies Abadia\n6;José María Fernández Clement\n7;Eduardo Peral Ricarte\n9;Daniel Rico Garcia\n10;Darío Peñín Franch\n12;Leomar Ramón Domínguez Triana\n13;Alejandro Peñin Franch\n16;Miguel Galiana Selva\n23;Héctor José Mercedes Reyes\n26;Javier Mateu Sánchez"}, {"id": "e7", "name": "Ruskiñol", "color": "#d81b60", "coach": "", "players": "1;Miguel Ángel Plazas López\n4;Manuel Bernal Sáez\n5;Benigno Alberto López Sánchez\n6;Gaspar Valero Amat\n7;Cristian Plaza Masegosa\n9;Sergio Boix Castillo\n10;Cristian Óscar Pérez Bonifacio\n11;Ferran Oliver Candela\n12;Daniel García Francés\n13;José Alarcón García\n14;Francisco Sánchez Pastor\n23;Francisco López Sánchez\n28;Sergio Pomares Quirant\n32;Ángel Fernando Román Recio\n33;José Andrés Barreto Fernández\n43;Alejandro Gangoso Rives\n54;Ignacio Iván Tavarozzi\n77;Iván Castillo Simón\n93;José Antonio Marín Padilla\n99;Samuel Pavón De La Peña"}, {"id": "e8", "name": "Totonto Raptors", "color": "#6d4c41", "coach": "", "players": "3;Idriss Tanouti\n5;Jorge Llopis Sánchez\n6;Ian Rubio Ferre\n7;Maximiliano Alejandro Gómez Ruiz\n8;Daniel Antón Antón\n9;David Campo\n11;Marcos Montero González\n15;Álvaro Moreno Martínez\n16;Mario Antón Macía\n47;Alexandru Florentin Ioanitescu Rusu\n55;Augusto Ruiz Beltrán"}],
- officials:[1,2,3].map(i=>({id:'r'+i,name:'Árbitro '+i,kind:'referee'})).concat([1,2,3].map(i=>({id:'m'+i,name:'Oficial de mesa '+i,kind:'table'}))),games:[]});
+ teams:[{"id": "e1", "name": "Emerge Basket Club", "color": "#2e7d32", "coach": "", "players": "1;David Vargas Aguilera\n2;SaÃºl FernÃ¡ndez Candela\n5;Eduardo Navarro AmorÃ³s\n6;Javier GuzmÃ¡n MartÃ­nez\n7;JosÃ© Manuel Navarro SÃ¡nchez\n10;MoisÃ©s GÃ³mez Marco\n11;Manuel Buitrago SÃ¡nchez\n12;Torcuato Sanchez Urbano\n13;Sergio Yanot Navarro\n14;Ãlvaro Nieves Carretero\n17;Nacor Carreras Valls\n22;Francisco Oliva RodrÃ­guez\n25;Ãlvaro Vicente Box\n36;Mario GonzÃ¡lez Serrano\n44;Omar Zuher Boulad Blasco\n46;Luis PeÃ±a Campello"}, {"id": "e2", "name": "Cants", "color": "#1e88e5", "coach": "", "players": "0;Jose Vicente de Mata\n5;Francisco Vicente De Mata\n6;Javier Alberola Araez\n8;Alfonso Castro SÃ¡ez\n15;Alberto Capilla LÃ³pez\n18;Jorge Navarro Aliaga\n21;Victor Campos Garcia\n23;RaÃºl Mateo HernÃ¡ndez\n24;Alberto DÃ­az QuiÃ±ones\n32;Borja Fidel Boix\n41;Jaime Sempere Ruiz"}, {"id": "e3", "name": "Chino Hills", "color": "#e53935", "coach": "", "players": "0;HÃ©ctor Ã‘iguez Montero\n1;Pedro Manuel Moreno Nerja\n2;MartÃ­n Joan Santiago SÃ¡ez\n7;Carlos GonzÃ¡lez Bernal\n8;Javier Belzunce Peral\n12;Alexis Lozano Aznar\n13;Daniel Albaladejo Peral\n15;Miguel GarcÃ­a Quiles\n17;Javier SÃ¡ez Leyva\n19;Adrian Oncina Lopez\n22;HÃ©ctor Andreu MartÃ­\n24;Jorge SÃ¡ez Leyva"}, {"id": "e4", "name": "Grayos", "color": "#78909c", "coach": "", "players": "0;Badre Kadi El Megroud\n1;Jorge Monge Vicente\n3;Jaime Marco Requena\n6;Icaro Hohlenwerger Da Cruz\n8;Ernesto Valiente ArgandoÃ±a\n9;Alberto Morata Carpio\n10;D'Angelo Humberto Reyes Bonet\n11;Miguel Pomares VÃ¡zquez\n13;Francisco Antonio Mateo Andreu\n17;VÃ­ctor Manuel Casanova Botella\n22;Yoinier Alexander Anzola Abache\n24;Chaodi Hu\n30;Milton Castillo De La Cruz\n43;Barry Thierno Younoussa\n69;Shenhan Zhang\n99;Javier SÃ¡nchez MartÃ­"}, {"id": "e5", "name": "Olimpacos", "color": "#8e24aa", "coach": "", "players": "0;Marc Escolano GarcÃ­a\n2;Francisco AgullÃ³ SÃ¡nchez\n7;AndrÃ©s LaguÃ­a Bravo\n9;Carlos AndrÃ©s Pastor MartÃ­n\n10;Santiago LaguÃ­a Bravo\n11;JosÃ© MartÃ­n De La Sierra Fraj\n12;Francisco Javier Soler GarcÃ­a\n34;Antonio GuillÃ©n LlÃ¡cer\n46;Abiel Oliva Tolosa\n96;GenÃ­s MiÃ±ano MartÃ­nez"}, {"id": "e6", "name": "Proballers", "color": "#fb8c00", "coach": "", "players": "4;Carlos Torres\n5;HÃ©ctor Pamies Abadia\n6;JosÃ© MarÃ­a FernÃ¡ndez Clement\n7;Eduardo Peral Ricarte\n9;Daniel Rico Garcia\n10;DarÃ­o PeÃ±Ã­n Franch\n12;Leomar RamÃ³n DomÃ­nguez Triana\n13;Alejandro PeÃ±in Franch\n16;Miguel Galiana Selva\n23;HÃ©ctor JosÃ© Mercedes Reyes\n26;Javier Mateu SÃ¡nchez"}, {"id": "e7", "name": "RuskiÃ±ol", "color": "#d81b60", "coach": "", "players": "1;Miguel Ãngel Plazas LÃ³pez\n4;Manuel Bernal SÃ¡ez\n5;Benigno Alberto LÃ³pez SÃ¡nchez\n6;Gaspar Valero Amat\n7;Cristian Plaza Masegosa\n9;Sergio Boix Castillo\n10;Cristian Ã“scar PÃ©rez Bonifacio\n11;Ferran Oliver Candela\n12;Daniel GarcÃ­a FrancÃ©s\n13;JosÃ© AlarcÃ³n GarcÃ­a\n14;Francisco SÃ¡nchez Pastor\n23;Francisco LÃ³pez SÃ¡nchez\n28;Sergio Pomares Quirant\n32;Ãngel Fernando RomÃ¡n Recio\n33;JosÃ© AndrÃ©s Barreto FernÃ¡ndez\n43;Alejandro Gangoso Rives\n54;Ignacio IvÃ¡n Tavarozzi\n77;IvÃ¡n Castillo SimÃ³n\n93;JosÃ© Antonio MarÃ­n Padilla\n99;Samuel PavÃ³n De La PeÃ±a"}, {"id": "e8", "name": "Totonto Raptors", "color": "#6d4c41", "coach": "", "players": "3;Idriss Tanouti\n5;Jorge Llopis SÃ¡nchez\n6;Ian Rubio Ferre\n7;Maximiliano Alejandro GÃ³mez Ruiz\n8;Daniel AntÃ³n AntÃ³n\n9;David Campo\n11;Marcos Montero GonzÃ¡lez\n15;Ãlvaro Moreno MartÃ­nez\n16;Mario AntÃ³n MacÃ­a\n47;Alexandru Florentin Ioanitescu Rusu\n55;Augusto Ruiz BeltrÃ¡n"}],
+ officials:[1,2,3].map(i=>({id:'r'+i,name:'Ãrbitro '+i,kind:'referee'})).concat([1,2,3].map(i=>({id:'m'+i,name:'Oficial de mesa '+i,kind:'table'}))),games:[]});
 const teamOf=i=>L.teams.find(t=>t.id==(i?S.away:S.home))||{name:'?',color:'#888',coach:'',players:''};
 const freshG=g=>{const T=i=>L.teams.find(t=>t.id==(i?g.away:g.home))||{name:'?',color:'#888',coach:''};
  return {id:g.id,token:'pub'+Math.random().toString(36).slice(2,10),period:1,clock:600000,shot:24000,shotEnabled:true,arrow:null,locked:false,started:false,obs:'',sigs:{},events:[],
@@ -3216,16 +3229,16 @@ function roster(t, targetS){
   });
 }
 function validate(){const e=[];[0,1].forEach(t=>{const r=roster(t),ns=r.map(p=>p.n),N=S.teams[t].name;
- if(r.length<5||r.length>12)e.push(N+': entre 5 y 12 jugadores');if(new Set(ns).size!==ns.length||ns.some(isNaN))e.push(N+': dorsales repetidos o inválidos');
- if(r.filter(p=>p.cap).length!==1)e.push(N+': exactamente un capitán (marca con *)')});return e}
+ if(r.length<5||r.length>12)e.push(N+': entre 5 y 12 jugadores');if(new Set(ns).size!==ns.length||ns.some(isNaN))e.push(N+': dorsales repetidos o invÃ¡lidos');
+ if(r.filter(p=>p.cap).length!==1)e.push(N+': exactamente un capitÃ¡n (marca con *)')});return e}
 const nf = f => !f ? 0 : ((f.P||0) + (f.T1||0) + (f.T2||0) + (f.U||0) + (f.F||0) + (f.D||0));
 const fouledOut = f => {
   if(!f) return false;
   if (nf(f) >= 5) return '5 Faltas Personales (Eliminado)';
   if ((f.D || 0) >= 1) return 'Descalificante Directa (Expulsado)';
   if ((f.F || 0) >= 2) return '2 Faltas Flagrantes (Expulsado)';
-  if ((f.T1 || 0) >= 2) return '2 Faltas Técnicas Cat. 1 (Expulsado)';
-  if ((f.F || 0) >= 1 && (f.T1 || 0) >= 1) return '1 Flagrante + 1 Técnica Cat. 1 (Expulsado)';
+  if ((f.T1 || 0) >= 2) return '2 Faltas TÃ©cnicas Cat. 1 (Expulsado)';
+  if ((f.F || 0) >= 1 && (f.T1 || 0) >= 1) return '1 Flagrante + 1 TÃ©cnica Cat. 1 (Expulsado)';
   return false;
 };
 const coachOut=c=>c.C>=2||(c.C+c.B>=3&&c.C>=1)||c.D>=1;
@@ -3245,7 +3258,7 @@ function derive(targetS){
       d.seq[p.n] = [];
       if (p.start && d.slots.length < 5) d.slots.push(p.n);
     });
-    // Si no había 5 con marca inicial, rellenar los primeros del roster
+    // Si no habÃ­a 5 con marca inicial, rellenar los primeros del roster
     if (d.slots.length < 5) {
       d.R.forEach(p => {
         if (d.slots.length < 5 && !d.slots.includes(p.n)) d.slots.push(p.n);
@@ -3313,13 +3326,13 @@ function renderTlDialog(){
     return `
     <div class="tl-shot-row">
       <span style="font-weight:800;font-size:13px;color:rgba(255,255,255,0.85)">Tiro ${i+1}</span>
-      <button class="tl-res-btn made ${made ? 'on' : ''}" data-a="tl-set" data-i="${i}" data-r="1">✓ Encestado</button>
-      <button class="tl-res-btn miss ${!made ? 'on' : ''}" data-a="tl-set" data-i="${i}" data-r="0">✖ Fallado</button>
+      <button class="tl-res-btn made ${made ? 'on' : ''}" data-a="tl-set" data-i="${i}" data-r="1">âœ“ Encestado</button>
+      <button class="tl-res-btn miss ${!made ? 'on' : ''}" data-a="tl-set" data-i="${i}" data-r="0">âœ– Fallado</button>
     </div>`;
   }).join('');
   const pts = tlState.shots.slice(0, tlState.count).filter(x => x !== false).length;
   const btn = $('#tl-confirm-btn');
-  if(btn) btn.textContent = `✔ Confirmar (+${pts} pt${pts === 1 ? '' : 's'})`;
+  if(btn) btn.textContent = `âœ” Confirmar (+${pts} pt${pts === 1 ? '' : 's'})`;
 }
 
 function act(a,d){
@@ -3362,19 +3375,20 @@ function act(a,d){
  if(a=='logout'){localStorage.removeItem('tk');localStorage.removeItem('role');localStorage.removeItem('active_game_id');localStorage.removeItem('active_tab');S=null;stop();return render()}
  if(a=='sync-now'){
    if(!S) return toast('Abre un partido primero');
-   setSync('⏳ sincronizando...');
+   setSync('â³ sincronizando...');
    push(true).then(res=>{
-     if(!res) return toast('⚠ No se pudo conectar con el servidor');
-     if(res.pwaSynced) toast('✓ Web actualizada' + (res.pwaMatchId ? ' (Partido #' + res.pwaMatchId + ')' : ''));
-     else if(res.pwaError) toast('⚠ Guardado en acta, pero falló la web (' + res.pwaError + ')');
-     else toast('✓ Guardado en acta (partido aún no iniciado)');
+     if(!res) return toast('âš  No se pudo conectar con el servidor');
+     if(res.pwaSynced) toast('âœ“ Web actualizada' + (res.pwaMatchId ? ' (Partido #' + res.pwaMatchId + ')' : ''));
+     else if(res.pwaError) toast('âš  Guardado en acta, pero fallÃ³ la web (' + res.pwaError + ')');
+     else toast('âœ“ Guardado en acta (partido aÃºn no iniciado)');
    });
    return;
  }
  if(a=='addteam'){L.teams.push({id:uid(),name:'Nuevo equipo',color:'#43a047',coach:'',players:'1;Jugador 1*\n2;Jugador 2\n3;Jugador 3\n4;Jugador 4\n5;Jugador 5'});saveL(true);return renderLiga()}
- if(a=='delteam'){if(L.games.some(g=>g.home==d.id||g.away==d.id))return toast('Ese equipo tiene partidos asignados');if(confirm('¿Eliminar equipo?')){L.teams=L.teams.filter(t=>t.id!=d.id);saveL(true);renderLiga()}return}
+ if(a=='delteam'){if(L.games.some(g=>g.home==d.id||g.away==d.id))return toast('Ese equipo tiene partidos asignados');if(confirm('Â¿Eliminar equipo?')){L.teams=L.teams.filter(t=>t.id!=d.id);saveL(true);renderLiga()}return}
  if(a=='addoff'){L.officials.push({id:uid(),name:'Nuevo',kind:d.kind});saveL(true);return renderLiga()}
  if(a=='deloff'){L.officials=L.officials.filter(o=>o.id!=d.id);saveL(true);return renderLiga()}
+  if(a=='liga-filter'){ ligaFilter = d.v; renderLiga(); return; }
   if(a=='liga-subtab'){
     ligaSubTab = d.v;
     localStorage.setItem('liga_subtab', ligaSubTab);
@@ -3416,7 +3430,7 @@ function act(a,d){
     g.date = $('#ge_d').value || '';
     g.venue = $('#ge_v').value || '';
     
-    // Sincronizar estado del partido en localStorage si ya existía
+    // Sincronizar estado del partido en localStorage si ya existÃ­a
     const raw = localStorage.getItem('g:' + g.id);
     if(raw){
       try {
@@ -3459,7 +3473,7 @@ function act(a,d){
     editingGameId = null;
     showCreateGameForm = false;
     renderLiga();
-    return toast('✓ Partido actualizado con éxito');
+    return toast('âœ“ Partido actualizado con Ã©xito');
   }
   if(a=='addgame'){
     const h = $('#gh').value, w = $('#ga').value;
@@ -3471,15 +3485,34 @@ function act(a,d){
       round: $('#gr').value || '1',
       num: $('#gn').value || String(L.games.length + 1),
       date: $('#gd').value || new Date().toISOString().slice(0, 10),
-      venue: $('#gv').value || 'Pabellón Municipal'
+      venue: $('#gv').value || 'PabellÃ³n Municipal'
     });
     saveL(true);
     showCreateGameForm = false;
     renderLiga();
-    return toast('✓ Partido creado con éxito');
+    return toast('âœ“ Partido creado con Ã©xito');
+  }
+  if(a=='stoplive'){
+    if(confirm('Â¿Quitar este partido del directo en la web y reiniciar su acta a Programado?')){
+      const targetG = L.games.find(g => g.id == d.id);
+      const stopMeta = targetG ? {
+        pwaMatchId: targetG.pwaMatchId || null,
+        round: targetG.round || null,
+        homeTeam: (L.teams.find(t => t.id == targetG.home) || {}).name || '',
+        awayTeam: (L.teams.find(t => t.id == targetG.away) || {}).name || ''
+      } : {};
+      localStorage.removeItem('g:' + d.id);
+      delete gs[d.id];
+      if(S && S.id == d.id){ S = null; stop(); localStorage.removeItem('active_game_id'); }
+      stopLiveGame(d.id, stopMeta).then(ok => {
+        if(ok) toast('âœ“ Partido quitado del directo');
+        renderLiga();
+      });
+    }
+    return;
   }
   if(a=='delgame'){
-    if(confirm('¿Eliminar el partido y su acta?')){
+    if(confirm('Â¿Eliminar el partido y su acta?')){
       const targetG = L.games.find(g => g.id == d.id);
       const delMeta = targetG ? {
         pwaMatchId: targetG.pwaMatchId || null,
@@ -3499,8 +3532,8 @@ function act(a,d){
   }
  if(a=='print')return window.print();
  if(a=='mail')return location.href='mailto:?subject='+encodeURIComponent('Acta '+S.teams[0].name+' - '+S.teams[1].name)+'&body='+encodeURIComponent('Adjunta el PDF generado con "Imprimir / PDF".');
- if(a=='lock'){if(confirm('Firmar y bloquear el acta. Solo el administrador podrá editarla. ¿Continuar?')){S.locked=true;stop();save();push().then(res=>{toast(res&&res.pwaSynced?'🔒 Acta firmada y subida a la web':'🔒 Acta firmada y bloqueada')});tab='liga';localStorage.setItem('active_tab','liga');$('#v-acta').innerHTML='';render()}return}
- if(a=='unlock'){if(localStorage.role!='admin')return toast('Solo administrador (inicia sesión)');S.locked=false;save();render();return}
+ if(a=='lock'){if(confirm('Firmar y bloquear el acta. Solo el administrador podrÃ¡ editarla. Â¿Continuar?')){S.locked=true;stop();save();push().then(res=>{toast(res&&res.pwaSynced?'ðŸ”’ Acta firmada y subida a la web':'ðŸ”’ Acta firmada y bloqueada')});tab='liga';localStorage.setItem('active_tab','liga');$('#v-acta').innerHTML='';render()}return}
+ if(a=='unlock'){if(localStorage.role!='admin')return toast('Solo administrador (inicia sesiÃ³n)');S.locked=false;save();render();return}
  if(a=='fcancel')return $('#fd').close();
  if(a=='fo'){$('#fd').close();add('FOUL',fx.t,fx.n,d.v);checkFoul(fx.t,fx.n);return}
  if(a=='sub-cancel'){ sel = null; const dlg = $('#sub-dialog'); if(dlg && typeof dlg.close === 'function') dlg.close(); return; }
@@ -3511,7 +3544,7 @@ function act(a,d){
     const t=+d.t, n=+d.n, p=roster(t).find(x=>x.n==n);
     tlState = { t, n, count: 2, shots: [true, true, true] };
     const titleEl = $('#tl-title');
-    if(titleEl) titleEl.innerHTML = `🎯 Tiros Libres · <span style="color:${S.teams[t].color}">#${n} ${esc(p?p.name:'')}</span>`;
+    if(titleEl) titleEl.innerHTML = `ðŸŽ¯ Tiros Libres Â· <span style="color:${S.teams[t].color}">#${n} ${esc(p?p.name:'')}</span>`;
     renderTlDialog();
     const dlg = $('#tl-dialog');
     if(dlg){
@@ -3597,10 +3630,10 @@ function act(a,d){
    const dlg = $('#clk-dialog');
    if(dlg){ try{ dlg.close(); }catch(e){} dlg.removeAttribute('open'); dlg.style.display = 'none'; }
    save(); paintClock();
-   toast('⏱ Tiempo ajustado a ' + fmt(S.clock));
+   toast('â± Tiempo ajustado a ' + fmt(S.clock));
    return;
  }
- if(a=='next'){if(!confirm('¿Pasar al siguiente periodo?'))return;stop();S.period++;S.clock=perMs(S.period);S.shot=24000;save();render();return}
+ if(a=='next'){if(!confirm('Â¿Pasar al siguiente periodo?'))return;stop();S.period++;S.clock=perMs(S.period);S.shot=24000;save();render();return}
  
  if(a=='shotoff'){
    if(!S)return;
@@ -3612,7 +3645,7 @@ function act(a,d){
  if(a=='shot14'){ if(!S)return; S.shotEnabled=true; S.shot=14000; S.shotRunning=true; save(); paintClock(); return; }
  if(a=='shotplus'){ if(!S)return; S.shotEnabled=true; S.shot=Math.min(24000, (S.shot||24000)+1000); save(); paintClock(); return; }
  if(a=='shotminus'){ if(!S)return; S.shotEnabled=true; S.shot=Math.max(0, (S.shot||24000)-1000); save(); paintClock(); return; }
- if(a=='shotadj'){ if(!S)return; S.shotEnabled=true; const cur=Math.ceil((S.shot||24000)/1000); const v=prompt('Ajustar segundos de posesión (0-24):', cur); if(v!==null){ S.shot=Math.min(24000, Math.max(0, (+v||0)*1000)); save(); paintClock(); } return; }
+ if(a=='shotadj'){ if(!S)return; S.shotEnabled=true; const cur=Math.ceil((S.shot||24000)/1000); const v=prompt('Ajustar segundos de posesiÃ³n (0-24):', cur); if(v!==null){ S.shot=Math.min(24000, Math.max(0, (+v||0)*1000)); save(); paintClock(); } return; }
  if(a=='to-pause'){
    toRunning = !toRunning;
    paintTimeout();
@@ -3630,7 +3663,7 @@ function act(a,d){
  if(a=='to'){
    const t=+d.t, D=derive()[t];
    if(toUsed(D,S.period)>=toMax(S.period)){
-     return toast(S.period<=2 ? 'No quedan tiempos muertos en la 1ª mitad (1 en Q1/Q2)' : 'No quedan tiempos muertos en la 2ª mitad (2 en Q3/Q4)');
+     return toast(S.period<=2 ? 'No quedan tiempos muertos en la 1Âª mitad (1 en Q1/Q2)' : 'No quedan tiempos muertos en la 2Âª mitad (2 en Q3/Q4)');
    }
    add('TO',t,null,null);
    openTimeoutDialog(t);
@@ -3642,7 +3675,7 @@ function act(a,d){
    const pName = fx.n == 'coach' 
      ? 'Entrenador: ' + esc(tm.coach) 
      : '#' + fx.n + ' ' + esc(D.R.find(p => p.n == fx.n)?.name || '');
-   $('#fd-title').textContent = '🚩 Registrar falta · ' + pName;
+   $('#fd-title').textContent = 'ðŸš© Registrar falta Â· ' + pName;
    
    if (fx.n == 'coach') {
      $('#fbtn').innerHTML = 
@@ -3651,11 +3684,11 @@ function act(a,d){
        '<button class="foul-btn-choice alert" data-a="fo" data-v="D"><b>D</b><span>Descalificante Directa</span></button>';
    } else {
      $('#fbtn').innerHTML = 
-       '<button class="foul-btn-choice" data-a="fo" data-v="P"><b>P</b><span>Falta Personal (común)</span></button>' +
-       '<button class="foul-btn-choice t1" data-a="fo" data-v="T1"><b>T1</b><span>Técnica Cat. 1 (suma descalif.)</span></button>' +
-       '<button class="foul-btn-choice" data-a="fo" data-v="T2"><b>T2</b><span>Técnica Cat. 2 (solo personal)</span></button>' +
+       '<button class="foul-btn-choice" data-a="fo" data-v="P"><b>P</b><span>Falta Personal (comÃºn)</span></button>' +
+       '<button class="foul-btn-choice t1" data-a="fo" data-v="T1"><b>T1</b><span>TÃ©cnica Cat. 1 (suma descalif.)</span></button>' +
+       '<button class="foul-btn-choice" data-a="fo" data-v="T2"><b>T2</b><span>TÃ©cnica Cat. 2 (solo personal)</span></button>' +
        '<button class="foul-btn-choice" data-a="fo" data-v="U"><b>U</b><span>Antideportiva (disruptiva)</span></button>' +
-       '<button class="foul-btn-choice flagrant" data-a="fo" data-v="F"><b>F</b><span>Falta Flagrante (expulsión)</span></button>' +
+       '<button class="foul-btn-choice flagrant" data-a="fo" data-v="F"><b>F</b><span>Falta Flagrante (expulsiÃ³n)</span></button>' +
        '<button class="foul-btn-choice alert" data-a="fo" data-v="D"><b>D</b><span>Descalificante Directa</span></button>';
    }
    const dlg = $('#fd');
@@ -3688,11 +3721,11 @@ function act(a,d){
  }
 }
 
-// ===== Cronómetro de Tiempo Muerto FIBA (60s) =====
+// ===== CronÃ³metro de Tiempo Muerto FIBA (60s) =====
 let toTimer = null, toSec = 60, toRunning = false, toAlert50Fired = false, toAlert60Fired = false;
 
 function openTimeoutDialog(teamIndex) {
-  if (timer) stop(); // Pausar reloj de partido automáticamente
+  if (timer) stop(); // Pausar reloj de partido automÃ¡ticamente
   const tm = S.teams[teamIndex];
   toSec = 60;
   toRunning = true;
@@ -3730,7 +3763,7 @@ function tickTimeout() {
   if(toSec <= 10 && !toAlert50Fired) {
     toAlert50Fired = true;
     beep();
-    toast('⏱ Aviso 50s: Jugadores a pista');
+    toast('â± Aviso 50s: Jugadores a pista');
   }
   
   // A los 60s transcurridos (llega a 0):
@@ -3740,7 +3773,7 @@ function tickTimeout() {
     toRunning = false;
     beep();
     setTimeout(beep, 250);
-    toast('⏱ Fin del Tiempo Muerto (60s)');
+    toast('â± Fin del Tiempo Muerto (60s)');
   }
   
   paintTimeout();
@@ -3763,10 +3796,10 @@ function paintTimeout() {
   
   if(alertEl) {
     if(toSec <= 0) {
-      alertEl.innerHTML = '<b style="color:#ef4444">¡TIEMPO MUERTO FINALIZADO!</b>';
+      alertEl.innerHTML = '<b style="color:#ef4444">Â¡TIEMPO MUERTO FINALIZADO!</b>';
       alertEl.style.background = 'rgba(239, 68, 68, 0.25)';
     } else if(toSec <= 10) {
-      alertEl.innerHTML = '<b style="color:#f59e0b">⚠ AVISO FIBA: Regresar a pista</b>';
+      alertEl.innerHTML = '<b style="color:#f59e0b">âš  AVISO FIBA: Regresar a pista</b>';
       alertEl.style.background = 'rgba(245, 158, 11, 0.25)';
     } else {
       alertEl.innerHTML = 'Tiempo muerto en curso';
@@ -3776,7 +3809,7 @@ function paintTimeout() {
   }
   
   if(pauseBtn) {
-    pauseBtn.textContent = toRunning ? '⏸ Pausar' : '▶ Continuar';
+    pauseBtn.textContent = toRunning ? 'â¸ Pausar' : 'â–¶ Continuar';
   }
 }
 
@@ -3807,22 +3840,22 @@ function getPbp(){
         pName = '#' + e.p + ' ' + (pObj ? pObj.name : '');
       }
     }
-    let desc = '', icon = '•';
+    let desc = '', icon = 'â€¢';
     if (e.type === 'PT') {
-      icon = e.v === 3 ? '🎯' : '🏀';
-      desc = (e.v === 3 ? 'Triple (+3)' : e.v === 2 ? 'Canasta (+2)' : 'Tiro libre (+1)') + ' · ' + pName;
+      icon = e.v === 3 ? 'ðŸŽ¯' : 'ðŸ€';
+      desc = (e.v === 3 ? 'Triple (+3)' : e.v === 2 ? 'Canasta (+2)' : 'Tiro libre (+1)') + ' Â· ' + pName;
     } else if (e.type === 'MISS') {
-      icon = '❌';
-      desc = 'Tiro libre fallado · ' + pName;
+      icon = 'âŒ';
+      desc = 'Tiro libre fallado Â· ' + pName;
     } else if (e.type === 'FOUL') {
-      icon = '🚩';
-      const fLabels = { P: 'Personal (P)', T1: 'Técnica Cat. 1', T2: 'Técnica Cat. 2', U: 'Antideportiva', F: 'Flagrante', D: 'Descalificante', C: 'Entrenador (C)', B: 'Banquillo (B)' };
-      desc = 'Falta ' + (fLabels[e.v] || e.v) + ' · ' + pName;
+      icon = 'ðŸš©';
+      const fLabels = { P: 'Personal (P)', T1: 'TÃ©cnica Cat. 1', T2: 'TÃ©cnica Cat. 2', U: 'Antideportiva', F: 'Flagrante', D: 'Descalificante', C: 'Entrenador (C)', B: 'Banquillo (B)' };
+      desc = 'Falta ' + (fLabels[e.v] || e.v) + ' Â· ' + pName;
     } else if (e.type === 'TO') {
-      icon = '⏱';
+      icon = 'â±';
       desc = 'Tiempo muerto solicitado';
     } else if (e.type === 'SUB') {
-      icon = '⇄';
+      icon = 'â‡„';
       const outP = D[e.t]?.R?.find(x => x.n == e.v);
       const outName = '#' + e.v + ' ' + (outP ? outP.name : '');
       desc = 'Cambio: Entra ' + pName + ' por ' + outName;
@@ -3853,22 +3886,22 @@ function openSubDialog(t, outNum){
   const titleEl = $('#sub-title');
   if(titleEl) {
     titleEl.innerHTML = isElim 
-      ? `<span style="color:#ef4444">⛔ Sustituir por eliminación · #${outNum} ${esc(outPlayer?.name || '')}</span>`
-      : `⇄ Cambio de jugador · #${outNum} ${esc(outPlayer?.name || '')}`;
+      ? `<span style="color:#ef4444">â›” Sustituir por eliminaciÃ³n Â· #${outNum} ${esc(outPlayer?.name || '')}</span>`
+      : `â‡„ Cambio de jugador Â· #${outNum} ${esc(outPlayer?.name || '')}`;
   }
   
   const descEl = $('#sub-desc');
   if(descEl) {
     descEl.innerHTML = isElim
-      ? `<b style="color:#ef4444">${isElim}</b>. Selecciona el suplente que entrará en su lugar:`
-      : `Selecciona el jugador suplente que entrará en su misma posición:`;
+      ? `<b style="color:#ef4444">${isElim}</b>. Selecciona el suplente que entrarÃ¡ en su lugar:`
+      : `Selecciona el jugador suplente que entrarÃ¡ en su misma posiciÃ³n:`;
   }
   
   const bench = D.R.filter(p => !D.on.has(p.n) && !fouledOut(D.f[p.n]));
   const listEl = $('#sub-bench-list');
   if(listEl) {
     if(!bench.length) {
-      listEl.innerHTML = '<p style="color:#f59e0b;padding:14px;background:rgba(245,158,11,0.1);border-radius:10px;font-weight:700">No quedan más jugadores disponibles en el banquillo para este equipo.</p>';
+      listEl.innerHTML = '<p style="color:#f59e0b;padding:14px;background:rgba(245,158,11,0.1);border-radius:10px;font-weight:700">No quedan mÃ¡s jugadores disponibles en el banquillo para este equipo.</p>';
     } else {
       listEl.innerHTML = bench.map(p => {
         const fp = D.f[p.n], numF = nf(fp);
@@ -3877,9 +3910,9 @@ function openSubDialog(t, outNum){
           <div class="jer" style="width:36px;height:36px;font-size:15px;--c:${tm.color}">${p.n}</div>
           <div style="flex:1;min-width:0;text-align:left">
             <div style="font-weight:800;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(p.name)}${p.cap?' (C)':''}</div>
-            <div style="font-size:11px;color:var(--fg-muted)">${D.pts[p.n]} pts · <b style="color:${numF>=4?'#ef4444':'inherit'}">${numF}/5 Faltas</b></div>
+            <div style="font-size:11px;color:var(--fg-muted)">${D.pts[p.n]} pts Â· <b style="color:${numF>=4?'#ef4444':'inherit'}">${numF}/5 Faltas</b></div>
           </div>
-          <span style="background:linear-gradient(135deg,#10b981,#059669);color:#fff;font-weight:800;font-size:11px;padding:6px 14px;border-radius:8px;box-shadow:0 2px 8px rgba(16,185,129,0.3)">ENTRA ➔</span>
+          <span style="background:linear-gradient(135deg,#10b981,#059669);color:#fff;font-weight:800;font-size:11px;padding:6px 14px;border-radius:8px;box-shadow:0 2px 8px rgba(16,185,129,0.3)">ENTRA âž”</span>
         </button>`;
       }).join('');
     }
@@ -3900,20 +3933,20 @@ function openSubDialog(t, outNum){
 function checkFoul(t, n){
   const D = derive()[t], N = S.teams[t].name;
   if(n == 'coach'){
-    if(coachOut(D.co)){ beep(); toast('⛔ Entrenador de ' + N + ' DESCALIFICADO'); }
+    if(coachOut(D.co)){ beep(); toast('â›” Entrenador de ' + N + ' DESCALIFICADO'); }
     return;
   }
   const f = D.f[n];
   const outMsg = fouledOut(f);
   if(outMsg){
     beep();
-    toast('⛔ Dorsal #' + n + ': ' + outMsg);
+    toast('â›” Dorsal #' + n + ': ' + outMsg);
   } else if(nf(f) == 4){
-    beep(); toast('⚠ Dorsal #' + n + ' tiene 4 faltas personales');
+    beep(); toast('âš  Dorsal #' + n + ' tiene 4 faltas personales');
   }
   const q = Math.min(S.period, 4);
   if((D.tf[q] || 0) == 5){
-    beep(); toast('🏀 ' + N + ': 5ª falta de equipo → BONUS rival');
+    beep(); toast('ðŸ€ ' + N + ': 5Âª falta de equipo â†’ BONUS rival');
   }
 }
 function start(){if(S.clock<=0)return;last=Date.now();timer=setInterval(tick,100);paintClock()}
@@ -3928,7 +3961,7 @@ function tick(){
     S.shot = Math.max(0, S.shot - dt);
     if(prevShot > 0 && S.shot <= 0) {
       beep();
-      toast('⏳ ¡Posesión agotada (24s / 14s)!');
+      toast('â³ Â¡PosesiÃ³n agotada (24s / 14s)!');
     }
   }
   last = n;
@@ -3945,62 +3978,63 @@ function paintClock(){
   if(c) c.classList.toggle('low', S.clock < 60000 && S.clock > 0);
   const b = $('#clkb');
   if(b) {
-    b.textContent = timer ? '⏸ PAUSAR' : '▶ INICIAR';
-    b.className = 'cb-btn-go ' + (timer ? 'running' : 'stopped');
+    b.textContent = timer ? 'â¸ PAUSAR' : 'â–¶ INICIAR';
+    b.className = 'mx-btn-go ' + (timer ? 'running' : 'stopped');
   }
   const clkBox = $('#clk-box');
   if(clkBox) clkBox.classList.toggle('running', !!timer);
   const clkSt = $('#clk-status');
   if(clkSt) {
-    clkSt.textContent = timer ? '● EN JUEGO' : 'PAUSADO';
-    clkSt.className = 'cb-clk-status ' + (timer ? 'running' : 'stopped');
+    clkSt.textContent = timer ? 'â— EN JUEGO' : 'PAUSADO';
+    clkSt.className = 'mx-clk-status ' + (timer ? 'running' : 'stopped');
   }
   if(S.shot == null) S.shot = 24000;
   const sEl = $('#shot-clk');
   if(sEl) {
     if(S.shotEnabled === false) {
       sEl.textContent = 'OFF';
-      sEl.className = 'cb-shot-num';
+      sEl.className = 'mx-shot-num';
       sEl.style.opacity = '0.4';
     } else {
       sEl.style.opacity = '1';
       if(S.shot <= 0) {
         sEl.textContent = '00';
-        sEl.className = 'cb-shot-num alert';
+        sEl.className = 'mx-shot-num alert';
       } else if(S.shot < 5000) {
         sEl.textContent = (S.shot / 1000).toFixed(1);
-        sEl.className = 'cb-shot-num warning';
+        sEl.className = 'mx-shot-num warning';
       } else {
         sEl.textContent = String(Math.ceil(S.shot / 1000)).padStart(2, '0');
-        sEl.className = 'cb-shot-num';
+        sEl.className = 'mx-shot-num';
       }
     }
   }
 }
 
-// ===== Sincronización (opcional, requiere login) =====
+// ===== SincronizaciÃ³n (opcional, requiere login) =====
 const setSync=m=>$('#sync').textContent=m;
 async function login(){
  if(LOCAL){const u=$('#lu').value.trim(),x=Object.prototype.hasOwnProperty.call(LU,u)?LU[u]:null;
-  if(!x||x[0]!==$('#lp').value)return toast('Usuario o contraseña incorrectos');localStorage.tk='local';localStorage.role=x[1];tab='liga';return render()}
+  if(!x||x[0]!==$('#lp').value)return toast('Usuario o contraseÃ±a incorrectos');localStorage.tk='local';localStorage.role=x[1];tab='liga';return render()}
 const r=await fetch('/api/acta/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:$('#lu').value.trim(),password:$('#lp').value})}).catch(()=>null);
- if(!r)return toast('Sin conexión con el servidor');if(!r.ok)return toast('Usuario o contraseña incorrectos');
+ if(!r)return toast('Sin conexiÃ³n con el servidor');if(!r.ok)return toast('Usuario o contraseÃ±a incorrectos');
  const j=await r.json();localStorage.tk=j.token;localStorage.role=j.role;await loadLeague();tab='liga';render()}
 async function api(p){const r=await fetch(p,{headers:{Authorization:'Bearer '+localStorage.tk}});if(r.status==401){localStorage.removeItem('tk');render();throw 0}return r}
 async function loadLeague(){if(LOCAL)return;try{const j=await(await api('/api/acta/league')).json();if(j&&j.teams){const localL=JSON.parse(localStorage.getItem('liga')||'null');if(localL&&localL.games&&localL.games.length>j.games.length&&isAdmin()){const serverIds=new Set(j.games.map(g=>g.id));const missing=localL.games.filter(g=>!serverIds.has(g.id));if(missing.length){j.games.push(...missing);L=j;saveL(true);return}}L=j;localStorage.setItem('liga',JSON.stringify(L))}else if(isAdmin())pushLeague()}catch{}
  try{const j=await(await api('/api/acta/games')).json();gs={};j.forEach(x=>gs[x.id]=x.summary)}catch{}}
 function saveL(immediate){localStorage.setItem('liga',JSON.stringify(L));if(!isAdmin())return;clearTimeout(pushL);if(immediate){pushLeague()}else{pushL=setTimeout(pushLeague,1200)}}
-async function pushLeague(){const tk=localStorage.tk;if(!tk||!navigator.onLine||LOCAL)return;try{const r=await fetch('/api/acta/league',{method:'PUT',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tk},body:JSON.stringify(L)});setSync(r.ok?'✓ liga sincronizada':'⚠ '+r.status)}catch{setSync('⏳ liga pendiente')}}
+async function pushLeague(){const tk=localStorage.tk;if(!tk||!navigator.onLine||LOCAL)return;try{const r=await fetch('/api/acta/league',{method:'PUT',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tk},body:JSON.stringify(L)});setSync(r.ok?'âœ“ liga sincronizada':'âš  '+r.status)}catch{setSync('â³ liga pendiente')}}
 function exportAll(){const o={liga:L,games:{}};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('g:'))o.games[k]=localStorage.getItem(k)}
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));a.download='copia-acta-'+new Date().toISOString().slice(0,10)+'.json';a.click()}
-function importAll(f){const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o.liga||!o.liga.teams)throw 0;if(!confirm('Esto sustituye los datos actuales por los de la copia. ¿Continuar?'))return;
-  L=o.liga;localStorage.setItem('liga',JSON.stringify(L));Object.keys(o.games||{}).forEach(k=>localStorage.setItem(k,o.games[k]));S=null;stop();toast('Copia importada');render()}catch{toast('Archivo de copia no válido')}};r.readAsText(f)}
+function importAll(f){const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o.liga||!o.liga.teams)throw 0;if(!confirm('Esto sustituye los datos actuales por los de la copia. Â¿Continuar?'))return;
+  L=o.liga;localStorage.setItem('liga',JSON.stringify(L));Object.keys(o.games||{}).forEach(k=>localStorage.setItem(k,o.games[k]));S=null;stop();toast('Copia importada');render()}catch{toast('Archivo de copia no vÃ¡lido')}};r.readAsText(f)}
+async function stopLiveGame(id, meta){const tk=localStorage.tk;if(!tk||!navigator.onLine||LOCAL)return true;try{const r=await fetch('/api/acta/games/'+id+'?liveOnly=1',{method:'DELETE',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tk},body:JSON.stringify(meta||{})});if(!r.ok){toast('âš  Error al quitar directo ('+r.status+')');return false}return true}catch{toast('âš  Sin conexiÃ³n');return false}}
 async function delGame(id, meta){const tk=localStorage.tk;if(!tk||!navigator.onLine||LOCAL)return;try{await fetch('/api/acta/games/'+id,{method:'DELETE',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tk},body:JSON.stringify(meta||{})})}catch{}}
 async function push(manual){const tk=localStorage.tk;if(!tk||!navigator.onLine||LOCAL||!S)return null;const D=derive();
- if(manual) setSync('⏳ enviando...');
+ if(manual) setSync('â³ enviando...');
  try{const r=await fetch('/api/acta/games/'+S.id,{method:'PUT',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tk},
   body:JSON.stringify({state:S,summary:{teams:S.teams.map(t=>t.name),colors:S.teams.map(t=>t.color),score:D.map(d=>d.score),period:S.period,clock:S.clock,shot:S.shotEnabled!==false?Math.ceil((S.shot||24000)/1000):null,locked:S.locked,started:!!S.started,pbp:getPbp()}})});
-  if(r.status===401){setSync('⚠ 401 (sesión caducada)');toast('Sesión caducada: pulsa Salir y vuelve a iniciar sesión');return null}
+  if(r.status===401){setSync('âš  401 (sesiÃ³n caducada)');toast('SesiÃ³n caducada: pulsa Salir y vuelve a iniciar sesiÃ³n');return null}
   const data = r.ok ? await r.json().catch(()=>({ok:true})) : null;
   if(data && data.pwaMatchId){
     S.meta = S.meta || {};
@@ -4008,11 +4042,11 @@ async function push(manual){const tk=localStorage.tk;if(!tk||!navigator.onLine||
     const gObj = (L.games || []).find(x => x.id === S.id);
     if(gObj && !gObj.pwaMatchId) gObj.pwaMatchId = data.pwaMatchId;
   }
-  if(!r.ok){ setSync('⚠ ' + r.status); }
-  else if(data && data.pwaSynced){ setSync('✓ Web' + (data.pwaMatchId ? ' #' + data.pwaMatchId : '')); }
-  else if(S.started || S.locked){ setSync('✓ Acta · ⚠ Web' + (data && data.pwaError ? ' (' + data.pwaError + ')' : '')); }
-  else { setSync('✓ sincronizado'); }
-  return data}catch{setSync('⏳ pendiente (offline)');return null}}
+  if(!r.ok){ setSync('âš  ' + r.status); }
+  else if(data && data.pwaSynced){ setSync('âœ“ Web' + (data.pwaMatchId ? ' #' + data.pwaMatchId : '')); }
+  else if(S.started || S.locked){ setSync('âœ“ Acta Â· âš  Web' + (data && data.pwaError ? ' (' + data.pwaError + ')' : '')); }
+  else { setSync('âœ“ sincronizado'); }
+  return data}catch{setSync('â³ pendiente (offline)');return null}}
 addEventListener('online',push);
 // Persistencia reforzada: sincronizar liga y partidos antes de cerrar
 addEventListener('beforeunload',()=>{if(localStorage.tk&&isAdmin()&&navigator.onLine&&!LOCAL){
@@ -4021,7 +4055,7 @@ addEventListener('beforeunload',()=>{if(localStorage.tk&&isAdmin()&&navigator.on
   if(S){try{fetch('/api/acta/games/'+S.id,{method:'PUT',headers:{'Content-Type':'application/json',Authorization:'Bearer '+localStorage.tk},
   body:JSON.stringify({state:S,summary:{teams:S.teams.map(t=>t.name),colors:S.teams.map(t=>t.color),score:[0,0],period:S.period||1,clock:S.clock||600000,locked:!!S.locked,started:!!S.started}}),keepalive:true}).catch(()=>{});}catch{}}});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='hidden'&&localStorage.tk&&isAdmin()){pushLeague();if(S)push()}});
-// Auto-sincronización periódica cada 30 segundos
+// Auto-sincronizaciÃ³n periÃ³dica cada 30 segundos
 setInterval(()=>{if(!localStorage.tk||!navigator.onLine||LOCAL||!isAdmin())return;pushLeague()},30000);
 
 // ===== Vistas =====
@@ -4032,7 +4066,7 @@ function render(){const logged=!!localStorage.tk,t=logged?tab:'login';
  if(t=='login')renderLogin();else if(t=='liga')renderLiga();
  else if(!S)msg('Abre un partido desde "Liga y partidos".');
  else if(t=='prep')renderPrep();
- else if(!S.started)msg('Primero completa la preparación y empieza el partido.');
+ else if(!S.started)msg('Primero completa la preparaciÃ³n y empieza el partido.');
  else if(t=='match')renderMatch();else if(t=='stats')renderStats();else if(t=='acta'&&!$('#v-acta').innerHTML)renderActa()}
 const parseRaw=raw=>raw.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const[n,...r]=l.split(';');let nm=r.join(';').trim(),cap=nm.endsWith('*');if(cap)nm=nm.slice(0,-1).trim();return{n:+n,name:nm,cap}});
 function prepErrors(){const e=[];[0,1].forEach(t=>{const N=S.teams[t].name,ns=parseRaw(teamOf(t).players).map(p=>p.n);
@@ -4044,7 +4078,7 @@ function buildRoster(){[0,1].forEach(t=>{const all=parseRaw(teamOf(t).players),p
  S.teams[t].raw=pr.map(n=>{const p=all.find(x=>x.n==n);return n+';'+(p?p.name:'Jugador '+n)+(p&&p.cap?'*':'')}).join('\n')});
  S.meta.refs=S.meta.refs||'';S.meta.table=S.meta.table||''}
 function setPrep(k,t,n,on){const pr=S.present[t],st=S.starters[t],rm=(a,x)=>{const i=a.indexOf(x);if(i>=0)a.splice(i,1)};
- if(k=='present'){if(on){if(pr.length>=12){toast('Máximo 12 jugadores');return renderPrep()}if(!pr.includes(n))pr.push(n);
+ if(k=='present'){if(on){if(pr.length>=12){toast('MÃ¡ximo 12 jugadores');return renderPrep()}if(!pr.includes(n))pr.push(n);
    const p=parseRaw(teamOf(t).players).find(q=>q.n==n);if(p&&p.cap&&S.cap[t]==null)S.cap[t]=n}else{rm(pr,n);rm(st,n);if(S.cap[t]==n)S.cap[t]=null}}
  if(k=='start'){if(on){if(st.length>=5){toast('El quinteto es de 5 jugadores');return renderPrep()}if(!st.includes(n))st.push(n)}else rm(st,n)}
  if(k=='cap')S.cap[t]=n;save();renderPrep()}
@@ -4052,18 +4086,42 @@ async function openGame(id){stop();$('#v-acta').innerHTML='';const g=L.games.fin
  let st=null;const raw=localStorage.getItem('g:'+id);if(raw)st=JSON.parse(raw);
  else if(navigator.onLine&&!LOCAL){try{const r=await api('/api/acta/games/'+id);if(r.ok)st=(await r.json()).state}catch{}}
  S=st||freshG(g);if(!S.started){const f=freshG(g);S.teams=f.teams;S.meta=f.meta}else if(g.pwaMatchId){S.meta=S.meta||{};S.meta.pwaMatchId=g.pwaMatchId}localStorage.setItem('active_game_id',S.id);localStorage.setItem('active_tab',S.started?'match':'prep');save();tab=S.started?'match':'prep';render()}
-function renderLogin(){if($('#v-login').innerHTML)return;$('#v-login').innerHTML=`<div class="col" style="--c:#ff9d2e;max-width:420px;margin:8vh auto"><h2>🏀 Acta digital</h2><p>Inicia sesión para continuar.</p>
- <input id="lu" placeholder="Usuario" autocomplete="username"><br><br><input id="lp" type="password" placeholder="Contraseña" autocomplete="current-password" onkeydown="if(event.key=='Enter')act('login',{})"><br><br>
+function renderLogin(){if($('#v-login').innerHTML)return;$('#v-login').innerHTML=`<div class="col" style="--c:#ff9d2e;max-width:420px;margin:8vh auto"><h2>ðŸ€ Acta digital</h2><p>Inicia sesiÃ³n para continuar.</p>
+ <input id="lu" placeholder="Usuario" autocomplete="username"><br><br><input id="lp" type="password" placeholder="ContraseÃ±a" autocomplete="current-password" onkeydown="if(event.key=='Enter')act('login',{})"><br><br>
  <button data-a="login" style="width:100%;background:linear-gradient(135deg,#ff9d2e,#ff4d6d)">Entrar</button></div>`}
+// ===== Liga y partidos (rediseÃ±o estilo web) =====
+var ligaFilter = 'all';
+const svgI = (d, fill) => `<svg viewBox="0 0 24 24" ${fill ? 'fill="currentColor"' : 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'} aria-hidden="true">${d}</svg>`;
+const ICO = {
+  play: svgI('<path d="M8 5v14l11-7z"/>', true),
+  stop: svgI('<rect x="6" y="6" width="12" height="12" rx="2"/>', true),
+  edit: svgI('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>'),
+  trash: svgI('<path d="M3 6h18"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>'),
+  cal: svgI('<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>'),
+  pin: svgI('<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>'),
+  link: svgI('<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>'),
+  plus: svgI('<path d="M12 5v14M5 12h14"/>'),
+  x: svgI('<path d="M18 6 6 18M6 6l12 12"/>'),
+  save: svgI('<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/>'),
+  down: svgI('<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/>'),
+  up: svgI('<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5M12 3v12"/>'),
+  chev: svgI('<path d="m9 18 6-6-6-6"/>'),
+  whistle: svgI('<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/>'),
+  clip: svgI('<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>')
+};
+
 function renderLiga(){
   const el = $('#v-liga'), ae = document.activeElement;
   if(el.contains(ae) && !/BUTTON|SELECT/.test(ae.tagName)) return;
 
   const ad = isAdmin(), dis = ad ? '' : 'disabled';
-  const f = (k, l, v) => `<label>${l}<input data-l="${k}" value="${esc(v)}" ${dis}></label>`;
   const tn = id => (L.teams.find(t => t.id == id) || { name: '?' }).name;
   const tc = id => (L.teams.find(t => t.id == id) || { color: '#888' }).color;
-  
+  const ini = n => String(n).split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase() || '?';
+  const f = (k, l, v) => `<label>${l}<input data-l="${k}" value="${esc(v)}" ${dis}></label>`;
+  const opts = selId => L.teams.map(t => `<option value="${t.id}" ${t.id == selId ? 'selected' : ''}>${esc(t.name)}</option>`).join('');
+  const fdate = iso => { if(!iso) return 'Sin fecha'; const d = new Date(iso + 'T00:00:00'); return isNaN(d) ? iso : d.toLocaleDateString('es-ES', { weekday: 'short', day: 'numeric', month: 'short' }); };
+
   const info = g => {
     let x = gs[g.id];
     const raw = localStorage.getItem('g:' + g.id);
@@ -4072,115 +4130,104 @@ function renderLiga(){
     if(x.locked) return { text: 'Finalizado', cls: 'final' };
     return { text: 'En juego', cls: 'live' };
   };
+  const scoreOf = g => {
+    const raw = localStorage.getItem('g:' + g.id);
+    if(raw){ try { const st = JSON.parse(raw); if(st && st.started){ const D = derive(st); return [D[0].score, D[1].score]; } } catch(e){} }
+    const x = gs[g.id];
+    return x && x.started && Array.isArray(x.score) ? x.score : null;
+  };
 
-  const opts = selId => L.teams.map(t => `<option value="${t.id}" ${t.id == selId ? 'selected' : ''}>${esc(t.name)}</option>`).join('');
+  const cnt = { live: 0, prog: 0, final: 0 };
+  L.games.forEach(g => { cnt[info(g).cls]++; });
 
-  // 1. Barra de sub-pestañas
-  const subTabsNav = `
-    <div class="liga-subtabs">
-      <button class="liga-subtab-btn ${ligaSubTab == 'partidos' ? 'active' : ''}" data-a="liga-subtab" data-v="partidos">
-        📅 Partidos <span style="opacity:0.75;font-size:0.85em">(${L.games.length})</span>
-      </button>
-      <button class="liga-subtab-btn ${ligaSubTab == 'equipos' ? 'active' : ''}" data-a="liga-subtab" data-v="equipos">
-        👥 Equipos y Jugadores <span style="opacity:0.75;font-size:0.85em">(${L.teams.length})</span>
-      </button>
-      <button class="liga-subtab-btn ${ligaSubTab == 'arbitros' ? 'active' : ''}" data-a="liga-subtab" data-v="arbitros">
-        📋 Árbitros y Mesa <span style="opacity:0.75;font-size:0.85em">(${L.officials.length})</span>
-      </button>
-      <button class="liga-subtab-btn ${ligaSubTab == 'backup' ? 'active' : ''}" data-a="liga-subtab" data-v="backup">
-        💾 Copia de Seguridad
-      </button>
-    </div>
-  `;
+  const seg = [['partidos', 'Partidos', L.games.length], ['equipos', 'Equipos y jugadores', L.teams.length], ['arbitros', 'Ãrbitros y mesa', L.officials.length], ['backup', 'Copia de seguridad', '']]
+    .map(([v, l, n]) => `<button class="${ligaSubTab == v ? 'on' : ''}" data-a="liga-subtab" data-v="${v}">${l}${n !== '' ? `<small>${n}</small>` : ''}</button>`).join('');
 
   let contentHtml = '';
 
-  if (ligaSubTab == 'partidos') {
+  if(ligaSubTab == 'partidos'){
     const editG = editingGameId ? L.games.find(g => g.id == editingGameId) : null;
-
     let formHtml = '';
-    if (ad && editG) {
+    if(ad && editG){
       formHtml = `
-      <div id="game-form-card" class="liga-card-form is-editing">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px">
-          <h3 style="margin:0;font-size:1.15em;color:#f59e0b">✏️ Editar Partido (Jornada ${esc(editG.round)} · Nº ${esc(editG.num)})</h3>
-          <button class="bf" data-a="cancel-edit-game" title="Cancelar edición" style="padding:4px 10px;font-size:12px">✖ Cancelar</button>
+      <div id="game-form-card" class="lx-panel editing">
+        <div class="lx-panel-head">
+          <h3>${ICO.edit.replace('<svg', '<svg width="22" height="22"')} Editar partido Â· Jornada ${esc(editG.round)} Â· NÂº ${esc(editG.num)}</h3>
+          <button class="lx-btn ghost icon" data-a="cancel-edit-game" title="Cancelar ediciÃ³n">${ICO.x}</button>
         </div>
-        <div class="cols" style="margin-top:0">
-          <label>Equipo Local<select id="ge_h">${opts(editG.home)}</select></label>
-          <label>Equipo Visitante<select id="ge_w">${opts(editG.away)}</select></label>
+        <div class="lx-form">
+          <label>Equipo local<select id="ge_h">${opts(editG.home)}</select></label>
+          <label>Equipo visitante<select id="ge_w">${opts(editG.away)}</select></label>
           <label>Jornada<input id="ge_r" type="number" min="1" value="${esc(editG.round)}"></label>
-          <label>Nº de partido<input id="ge_n" value="${esc(editG.num)}"></label>
+          <label>NÂº de partido<input id="ge_n" value="${esc(editG.num)}"></label>
           <label>Fecha<input id="ge_d" type="date" value="${esc(editG.date || '')}"></label>
-          <label>Pabellón / Sede<input id="ge_v" value="${esc(editG.venue || '')}"></label>
+          <label>PabellÃ³n / sede<input id="ge_v" value="${esc(editG.venue || '')}"></label>
         </div>
-        <div class="ctl" style="margin-top:14px;display:flex;gap:10px">
-          <button style="background:linear-gradient(135deg,#f59e0b,#d97706);color:#000;font-weight:800;padding:8px 22px;border-radius:10px;border:0;cursor:pointer" data-a="savegame" data-id="${editG.id}">💾 Guardar Cambios</button>
-          <button data-a="cancel-edit-game" style="padding:8px 16px;border-radius:10px;cursor:pointer">Cancelar</button>
+        <div class="lx-form-actions">
+          <button class="lx-btn" data-a="savegame" data-id="${editG.id}">${ICO.save} Guardar cambios</button>
+          <button class="lx-btn ghost" data-a="cancel-edit-game">Cancelar</button>
         </div>
       </div>`;
-    } else if (ad && showCreateGameForm) {
+    } else if(ad && showCreateGameForm){
       formHtml = `
-      <div id="game-form-card" class="liga-card-form">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px">
-          <h3 style="margin:0;font-size:1.15em;color:#fff">🏀 Crear Nuevo Partido</h3>
-          <button class="bf" data-a="toggle-create-game" title="Cerrar formulario" style="padding:4px 10px;font-size:12px">✖ Cerrar</button>
+      <div id="game-form-card" class="lx-panel">
+        <div class="lx-panel-head">
+          <h3>${ICO.plus.replace('<svg', '<svg width="22" height="22"')} Nuevo partido</h3>
+          <button class="lx-btn ghost icon" data-a="toggle-create-game" title="Cerrar formulario">${ICO.x}</button>
         </div>
-        <div class="cols" style="margin-top:0">
-          <label>Equipo Local<select id="gh">${opts(L.teams[0]?.id)}</select></label>
-          <label>Equipo Visitante<select id="ga">${opts(L.teams[1]?.id || L.teams[0]?.id)}</select></label>
+        <div class="lx-form">
+          <label>Equipo local<select id="gh">${opts(L.teams[0]?.id)}</select></label>
+          <label>Equipo visitante<select id="ga">${opts(L.teams[1]?.id || L.teams[0]?.id)}</select></label>
           <label>Jornada<input id="gr" type="number" min="1" value="1"></label>
-          <label>Nº de partido<input id="gn" value="${L.games.length + 1}"></label>
+          <label>NÂº de partido<input id="gn" value="${L.games.length + 1}"></label>
           <label>Fecha<input id="gd" type="date" value="${new Date().toISOString().slice(0, 10)}"></label>
-          <label>Pabellón / Sede<input id="gv" value="Pabellón Municipal"></label>
+          <label>PabellÃ³n / sede<input id="gv" value="PabellÃ³n Municipal"></label>
         </div>
-        <div class="ctl" style="margin-top:14px;display:flex;gap:10px">
-          <button class="b1" data-a="addgame" style="font-weight:800;padding:8px 22px;border-radius:10px">+ Crear Partido</button>
-          <button data-a="toggle-create-game" style="padding:8px 16px;border-radius:10px">Cancelar</button>
+        <div class="lx-form-actions">
+          <button class="lx-btn" data-a="addgame">${ICO.plus} Crear partido</button>
+          <button class="lx-btn ghost" data-a="toggle-create-game">Cancelar</button>
         </div>
       </div>`;
     }
 
     const gameCard = g => {
-          const inf = info(g);
-          const cHome = tc(g.home), cAway = tc(g.away);
-          const isCurrentEditing = editingGameId == g.id;
-          return `
-          <div class="liga-game-item ${isCurrentEditing ? 'is-editing' : ''}" style="border-left: 4px solid ${cHome}">
-            <div style="flex:1;min-width:240px">
-              <div class="lgi-teams">
-                <span class="lgi-dot" style="background:${cHome}"></span>
-                <span style="color:${cHome}">${esc(tn(g.home))}</span>
-                <span style="opacity:0.4;font-size:12px;margin:0 2px">VS</span>
-                <span class="lgi-dot" style="background:${cAway}"></span>
-                <span style="color:${cAway}">${esc(tn(g.away))}</span>
-              </div>
-              <div class="lgi-meta">
-                <span>Nº ${esc(g.num)}</span>
-                <span>·</span>
-                <span>📅 ${esc(g.date || 'Sin fecha')}</span>
-                <span>·</span>
-                <span>📍 ${esc(g.venue || 'Sin sede')}</span>
-                <span class="lgi-status-badge ${inf.cls}">${inf.text}</span>
-                ${g.pwaMatchId ? `<a href="${PWA_WEB_URL}/partidos/${g.pwaMatchId}" target="_blank" rel="noopener" style="margin-left:6px;padding:2px 8px;border-radius:999px;background:rgba(16,185,129,0.15);color:#34d399;border:1px solid rgba(16,185,129,0.35);font-size:11px;font-weight:700;text-decoration:none">🔗 Directo Web #${g.pwaMatchId}</a>` : ''}
-              </div>
-            </div>
-            <div class="lgi-actions">
-              <button class="b1" data-a="open" data-id="${g.id}" title="Abrir mesa de anotación">▶ Abrir</button>
-              ${ad ? `
-              <button style="background:rgba(245,158,11,0.15);color:#f59e0b;border:1px solid rgba(245,158,11,0.35);border-radius:8px;padding:6px 12px;font-weight:700;cursor:pointer" data-a="editgame" data-id="${g.id}" title="Editar información del partido">✏️ Editar</button>
-              <button class="bf" data-a="delgame" data-id="${g.id}" title="Eliminar partido">🗑</button>
-              ` : ''}
-            </div>
-          </div>`;
-        };
+      const inf = info(g), cH = tc(g.home), cA = tc(g.away), sc = scoreOf(g);
+      return `
+      <article class="lx-card ${inf.cls == 'live' ? 'live' : ''} ${editingGameId == g.id ? 'editing' : ''}">
+        <div class="lx-card-top">
+          <span class="lx-pill ${inf.cls}">${inf.text}</span>
+          <div class="lx-meta">
+            <span>${ICO.cal} ${esc(fdate(g.date))}</span>
+            <span>${ICO.pin} ${esc(g.venue || 'Sin sede')}</span>
+            <span>NÂº ${esc(g.num)}</span>
+          </div>
+        </div>
+        <div class="lx-versus">
+          <div class="lx-team home"><span class="lx-badge" style="background:${cH}">${esc(ini(tn(g.home)))}</span><span class="lx-tname">${esc(tn(g.home))}</span></div>
+          <div class="lx-mid ${sc ? '' : 'vs'}">${sc ? `${sc[0]} â€“ ${sc[1]}` : 'VS'}</div>
+          <div class="lx-team away"><span class="lx-badge" style="background:${cA}">${esc(ini(tn(g.away)))}</span><span class="lx-tname">${esc(tn(g.away))}</span></div>
+        </div>
+        <div class="lx-actions">
+          <button class="lx-btn" data-a="open" data-id="${g.id}" title="Abrir mesa de anotaciÃ³n">${ICO.play} Abrir</button>
+          ${(inf.cls === 'live' || g.pwaMatchId) ? `<button class="lx-btn stop" data-a="stoplive" data-id="${g.id}" title="Quitar partido del directo en la web">${ICO.stop} Quitar directo</button>` : ''}
+          ${g.pwaMatchId ? `<a class="lx-btn ghost" href="${PWA_WEB_URL}/partidos/${g.pwaMatchId}" target="_blank" rel="noopener" title="Ver en la web">${ICO.link} Web</a>` : ''}
+          <span class="grow"></span>
+          ${ad ? `
+          <button class="lx-btn warn icon" data-a="editgame" data-id="${g.id}" title="Editar informaciÃ³n del partido">${ICO.edit}</button>
+          <button class="lx-btn danger icon" data-a="delgame" data-id="${g.id}" title="Eliminar partido">${ICO.trash}</button>` : ''}
+        </div>
+      </article>`;
+    };
 
-    // Agrupar partidos por jornada
+    const nextRound = () => {
+      const pend = L.games.filter(g => info(g).cls != 'final').map(g => parseInt(g.round)).filter(n => !isNaN(n));
+      return pend.length ? String(Math.min(...pend)) : '';
+    };
     const rounds = {};
     L.games.forEach(g => {
+      if(ligaFilter != 'all' && info(g).cls != ligaFilter) return;
       const r = g.round || 'Sin jornada';
-      if(!rounds[r]) rounds[r] = [];
-      rounds[r].push(g);
+      (rounds[r] = rounds[r] || []).push(g);
     });
     const sortedRounds = Object.keys(rounds).sort((a, b) => {
       const na = parseInt(a), nb = parseInt(b);
@@ -4188,126 +4235,109 @@ function renderLiga(){
       return a.localeCompare(b);
     });
 
-    const gamesListHtml = L.games.length ? sortedRounds.map(r => {
+    const gamesListHtml = sortedRounds.length ? sortedRounds.map(r => {
       const games = rounds[r];
-      const finCount = games.filter(g => { const i = info(g); return i.cls == 'final'; }).length;
-      const liveCount = games.filter(g => { const i = info(g); return i.cls == 'live'; }).length;
+      const liveN = games.filter(g => info(g).cls == 'live').length;
+      const dates = games.map(g => g.date).filter(Boolean).sort();
+      const range = dates.length ? (dates[0] == dates[dates.length - 1] ? fdate(dates[0]) : `${fdate(dates[0])} â€“ ${fdate(dates[dates.length - 1])}`) : '';
+      const hasLive = liveN > 0;
       return `
-      <div class="jornada-group">
-        <div class="jornada-header" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display=='none'?'':'none';this.querySelector('.jh-toggle').textContent=this.nextElementSibling.style.display=='none'?'▸':'▾'">
-          <span class="jh-title">📅 Jornada ${esc(r)}</span>
-          ${liveCount ? '<span style="color:#10b981;font-size:11px;font-weight:800">● EN JUEGO</span>' : ''}
-          <span class="jh-count">${games.length} partido${games.length != 1 ? 's' : ''}${finCount ? ' · ' + finCount + ' finalizado' + (finCount != 1 ? 's' : '') : ''}</span>
-          <span class="jh-toggle">▾</span>
-        </div>
-        <div class="jornada-games">
-          ${games.map(gameCard).join('')}
-        </div>
-      </div>`;
-    }).join('') : '<p style="opacity:0.7">No hay partidos creados en la liga todavía.</p>';
+      <details class="lx-round" ${hasLive || ligaFilter != 'all' || sortedRounds.length <= 3 || r == nextRound() ? 'open' : ''}>
+        <summary>
+          <span class="lx-round-chev">${ICO.chev}</span>
+          <span class="lx-round-title">Jornada ${esc(r)}</span>
+          ${hasLive ? '<span class="lx-round-live">â— EN JUEGO</span>' : ''}
+          <span class="lx-round-meta">${esc(range)} Â· ${games.length} partido${games.length != 1 ? 's' : ''}</span>
+          <span class="lx-round-line"></span>
+        </summary>
+        <div class="lx-grid">${games.map(gameCard).join('')}</div>
+      </details>`;
+    }).join('') : `<div class="lx-empty">${L.games.length ? 'NingÃºn partido coincide con el filtro.' : 'TodavÃ­a no hay partidos creados en la liga.'}</div>`;
 
+    const chip = (v, l, n) => `<button class="lx-chip ${ligaFilter == v ? 'on' : ''}" data-a="liga-filter" data-v="${v}">${l}${n !== '' ? ` Â· ${n}` : ''}</button>`;
     contentHtml = `
-      <div class="liga-section-header">
-        <h2 class="liga-section-title">📅 Partidos de la Competición</h2>
-        ${ad && !showCreateGameForm && !editG ? `
-        <button class="b1" data-a="toggle-create-game" style="display:inline-flex;align-items:center;gap:6px">
-          + Crear nuevo partido
-        </button>` : ''}
+      <div class="lx-toolbar">
+        <div class="lx-chips">${chip('all', 'Todos', L.games.length)}${chip('live', 'En juego', cnt.live)}${chip('prog', 'Programados', cnt.prog)}${chip('final', 'Finalizados', cnt.final)}</div>
+        ${ad && !showCreateGameForm && !editG ? `<button class="lx-btn" data-a="toggle-create-game">${ICO.plus} Nuevo partido</button>` : ''}
       </div>
       ${formHtml}
-      ${gamesListHtml}
-    `;
+      ${gamesListHtml}`;
 
-  } else if (ligaSubTab == 'equipos') {
+  } else if(ligaSubTab == 'equipos'){
     contentHtml = `
-      <div class="liga-section-header">
-        <h2 class="liga-section-title">👥 Equipos y Jugadores</h2>
-        ${ad ? `<button class="b1" data-a="addteam">+ Añadir equipo</button>` : ''}
+      <div class="lx-toolbar">
+        <p class="lx-note" style="margin:0">Plantillas y colores de los equipos. Las plantillas se sincronizan con la web de la liga.</p>
+        ${ad ? `<button class="lx-btn" data-a="addteam">${ICO.plus} AÃ±adir equipo</button>` : ''}
       </div>
-
-      <div class="cols" style="margin-bottom:16px">
-        ${f('comp', 'Nombre de la Competición', L.comp)}
-        ${f('cat', 'Categoría', L.cat)}
-      </div>
-
-      <div class="cols">
+      <div class="lx-panel"><div class="lx-form">
+        ${f('comp', 'Nombre de la competiciÃ³n', L.comp)}
+        ${f('cat', 'CategorÃ­a', L.cat)}
+      </div></div>
+      <div class="lx-team-grid">
         ${L.teams.map((t, i) => `
-        <div class="col" style="--c:${t.color};margin-bottom:14px">
-          <div class="row" style="margin-bottom:8px">
-            <b style="flex:1;font-size:1.1em;color:${t.color}">Equipo ${i + 1}: ${esc(t.name)}</b>
-            ${ad ? `<button class="bf" data-a="delteam" data-id="${t.id}" title="Eliminar equipo">🗑</button>` : ''}
+        <div class="lx-team-card" style="--c:${t.color}">
+          <div class="lx-team-head">
+            <span class="lx-badge" style="background:${t.color}">${esc(ini(t.name))}</span>
+            <b>${esc(t.name)}</b>
+            ${ad ? `<button class="lx-btn danger icon" data-a="delteam" data-id="${t.id}" title="Eliminar equipo">${ICO.trash}</button>` : ''}
           </div>
           ${f(`teams.${i}.name`, 'Nombre del equipo', t.name)}
-          <label>Color del equipo <input type="color" data-l="teams.${i}.color" value="${t.color}" ${dis} style="height:36px;cursor:pointer"></label>
+          <label>Color del equipo<input type="color" data-l="teams.${i}.color" value="${t.color}" ${dis} style="height:40px;padding:.2rem;cursor:pointer"></label>
           ${f(`teams.${i}.coach`, 'Entrenador principal', t.coach)}
-          <label>
-            Jugadores (dorsal;nombre — con * si es capitán habitual)
-            <textarea rows="7" data-l="teams.${i}.players" ${dis} style="font-family:var(--font-mono);font-size:12px;margin-top:4px">${esc(t.players)}</textarea>
+          <label>Jugadores (dorsal;nombre â€” * si es capitÃ¡n habitual)
+            <textarea rows="7" data-l="teams.${i}.players" ${dis}>${esc(t.players)}</textarea>
           </label>
         </div>`).join('')}
-      </div>
-      ${ad ? `<div class="ctl" style="margin-top:12px"><button class="b1" data-a="addteam">+ Añadir equipo</button></div>` : ''}
-    `;
+      </div>`;
 
-  } else if (ligaSubTab == 'arbitros') {
+  } else if(ligaSubTab == 'arbitros'){
     contentHtml = `
-      <div class="liga-section-header">
-        <div>
-          <h2 class="liga-section-title">📋 Árbitros y Oficiales de Mesa</h2>
-          <div style="font-size:12px;color:var(--fg-muted);margin-top:4px">
-            Oficiales preconfigurados que aparecerán disponibles en la sección de Preparación de cada partido.
-          </div>
-        </div>
+      <div class="lx-toolbar">
+        <p class="lx-note" style="margin:0">Oficiales preconfigurados: aparecerÃ¡n disponibles en la preparaciÃ³n de cada partido.</p>
+        ${ad ? `<div class="lx-chips"><button class="lx-btn" data-a="addoff" data-kind="referee">${ICO.plus} Ãrbitro</button><button class="lx-btn ghost" data-a="addoff" data-kind="table">${ICO.plus} Oficial de mesa</button></div>` : ''}
       </div>
-
-      <div style="display:flex;flex-direction:column;gap:8px;max-width:700px;margin-top:14px">
+      <div class="lx-off-list">
         ${L.officials.map((o, i) => `
-        <div class="row" style="background:rgba(255,255,255,0.03);padding:6px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);align-items:center;gap:8px">
-          <span style="font-size:16px">${o.kind == 'referee' ? '🏀' : '📋'}</span>
-          <input style="flex:1" data-l="officials.${i}.name" value="${esc(o.name)}" ${dis} placeholder="Nombre del oficial">
-          <select style="width:auto" data-l="officials.${i}.kind" ${dis}>
-            <option value="referee" ${o.kind == 'referee' ? 'selected' : ''}>Árbitro</option>
+        <div class="lx-off-row">
+          <span class="lx-ico">${o.kind == 'referee' ? ICO.whistle : ICO.clip}</span>
+          <input data-l="officials.${i}.name" value="${esc(o.name)}" ${dis} placeholder="Nombre del oficial">
+          <select data-l="officials.${i}.kind" ${dis}>
+            <option value="referee" ${o.kind == 'referee' ? 'selected' : ''}>Ãrbitro</option>
             <option value="table" ${o.kind == 'table' ? 'selected' : ''}>Oficial de mesa</option>
           </select>
-          ${ad ? `<button class="bf" data-a="deloff" data-id="${o.id}" title="Eliminar oficial">🗑</button>` : ''}
-        </div>`).join('')}
-      </div>
+          ${ad ? `<button class="lx-btn danger icon" data-a="deloff" data-id="${o.id}" title="Eliminar oficial">${ICO.trash}</button>` : ''}
+        </div>`).join('') || '<div class="lx-empty">No hay oficiales configurados.</div>'}
+      </div>`;
 
-      ${ad ? `
-      <div class="ctl" style="margin-top:16px;display:flex;gap:10px">
-        <button data-a="addoff" data-kind="referee" style="background:linear-gradient(135deg,#ff9d2e,#ea580c);color:#fff;border:0;padding:8px 16px;border-radius:10px;font-weight:700;cursor:pointer">+ Añadir Árbitro</button>
-        <button data-a="addoff" data-kind="table" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:#fff;padding:8px 16px;border-radius:10px;font-weight:700;cursor:pointer">+ Añadir Oficial de Mesa</button>
-      </div>` : ''}
-    `;
-
-  } else if (ligaSubTab == 'backup') {
+  } else if(ligaSubTab == 'backup'){
     contentHtml = `
-      <div class="liga-section-header">
-        <div>
-          <h2 class="liga-section-title">💾 Copia de Seguridad</h2>
-          <div style="font-size:12px;color:var(--fg-muted);margin-top:4px">
-            Exporta o restaura toda la configuración de la liga (equipos, jugadores, partidos y actas guardadas).
-          </div>
-        </div>
-      </div>
-
-      <div style="background:#0f172a;border:1px solid rgba(255,255,255,0.08);border-radius:var(--radius-lg);padding:20px;max-width:600px;margin-top:14px">
-        <p style="margin-top:0;font-size:13px;line-height:1.6">
-          Puedes guardar un archivo JSON con todos los datos para transferirlos a otra tablet o conservarlos como respaldo de seguridad.
-        </p>
-        <div class="ctl" style="display:flex;gap:12px;flex-wrap:wrap">
-          <button data-a="export" style="background:linear-gradient(135deg,#3b82f6,#2563eb);color:#fff;font-weight:700;padding:9px 20px;border-radius:10px;border:0;cursor:pointer">💾 Exportar copia (.json)</button>
-          <button data-a="import" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);color:#fff;font-weight:700;padding:9px 20px;border-radius:10px;cursor:pointer">📂 Importar copia (.json)</button>
+      <div class="lx-panel" style="max-width:36rem">
+        <h3>Copia de seguridad</h3>
+        <p class="lx-note" style="margin:0 0 1rem;line-height:1.6">Exporta o restaura la configuraciÃ³n de la liga (equipos, jugadores, partidos y actas guardadas) en un archivo JSON para llevarla a otra tablet o conservarla como respaldo.</p>
+        <div class="lx-form-actions" style="margin-top:0">
+          <button class="lx-btn" data-a="export">${ICO.down} Exportar copia (.json)</button>
+          <button class="lx-btn ghost" data-a="import">${ICO.up} Importar copia (.json)</button>
           <input type="file" id="imp" accept=".json" style="display:none">
         </div>
-      </div>
-    `;
+      </div>`;
   }
 
   el.innerHTML = `
-    ${subTabsNav}
+  <div class="lx">
+    <div class="lx-top">
+      <div>
+        <h1 class="lx-title">Liga y partidos</h1>
+        <p class="lx-sub">${esc(L.comp)} Â· ${esc(L.cat)}</p>
+      </div>
+      <div class="lx-stats">
+        <div class="lx-stat live"><b>${cnt.live}</b> en juego</div>
+        <div class="lx-stat"><b>${cnt.prog}</b> programados</div>
+        <div class="lx-stat"><b>${cnt.final}</b> finalizados</div>
+      </div>
+    </div>
+    <div class="lx-seg">${seg}</div>
     ${contentHtml}
-  `;
+  </div>`;
 }
 function renderPrep(){
   const ro=!!S.started, errs=ro?[]:prepErrors();
@@ -4323,10 +4353,10 @@ function renderPrep(){
       <div class="th">
         <div class="tn" style="color:${tm.color}">${esc(tm.name)}</div>
         <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap">
-          ${badge(`👥 ${pr.length} / 12 presentes`, okCount ? '#10b981' : '#f59e0b')}
+          ${badge(`ðŸ‘¥ ${pr.length} / 12 presentes`, okCount ? '#10b981' : '#f59e0b')}
           ${!ro ? `
-          <button class="prep-quick-btn" data-a="prep-all-pres" data-t="${t}" title="Marcar los primeros 12 como presentes">⚡ Todos</button>
-          ${pr.length ? `<button class="prep-quick-btn" data-a="prep-clear-pres" data-t="${t}" title="Desmarcar todos">✕ Limpiar</button>` : ''}
+          <button class="prep-quick-btn" data-a="prep-all-pres" data-t="${t}" title="Marcar los primeros 12 como presentes">âš¡ Todos</button>
+          ${pr.length ? `<button class="prep-quick-btn" data-a="prep-clear-pres" data-t="${t}" title="Desmarcar todos">âœ• Limpiar</button>` : ''}
           ` : ''}
         </div>
       </div>
@@ -4350,7 +4380,7 @@ function renderPrep(){
             <div class="prep-actions">
               <span class="prep-chip chip-pres ${on ? 'on' : ''}">
                 <input type="checkbox" ${ck}>
-                <span>${on ? '✓ Presente' : 'Ausente'}</span>
+                <span>${on ? 'âœ“ Presente' : 'Ausente'}</span>
               </span>
             </div>
           </label>`;
@@ -4361,17 +4391,17 @@ function renderPrep(){
 
   const errHtml = errs.length ? `
     <div style="background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);border-radius:10px;padding:8px 12px;margin:10px 0">
-      <p style="color:#ef4444;margin:0;font-size:12px;font-weight:700">⚠ ${errs.join('<br>⚠ ')}</p>
+      <p style="color:#ef4444;margin:0;font-size:12px;font-weight:700">âš  ${errs.join('<br>âš  ')}</p>
     </div>` : '';
 
   $('#v-prep').innerHTML = `
     <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;flex-wrap:wrap">
       <div>
         <h2 style="margin:0;font-size:1.15em">${esc(S.teams[0].name)} <span style="color:rgba(255,255,255,0.3)">vs</span> ${esc(S.teams[1].name)}</h2>
-        <div style="font-size:11px;color:rgba(255,255,255,0.5);margin-top:2px">Jornada ${esc(S.meta.round)} · ${esc(S.meta.date)} · ${esc(S.meta.venue || '')} — Marca los jugadores presentes (5 a 12)</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.5);margin-top:2px">Jornada ${esc(S.meta.round)} Â· ${esc(S.meta.date)} Â· ${esc(S.meta.venue || '')} â€” Marca los jugadores presentes (5 a 12)</div>
       </div>
       <div style="margin-left:auto">
-        ${errHtml ? '' : '<span style="color:#10b981;font-weight:700;font-size:12px">✓ Listo para empezar</span>'}
+        ${errHtml ? '' : '<span style="color:#10b981;font-weight:700;font-size:12px">âœ“ Listo para empezar</span>'}
       </div>
     </div>
 
@@ -4381,7 +4411,7 @@ function renderPrep(){
 
     <div class="ctl" style="margin-top:12px">
       <button style="background:linear-gradient(135deg,#10b981,#059669);color:#fff;font-size:0.95em;padding:10px 26px;min-height:42px;border-radius:10px;font-weight:800;border:0;box-shadow:0 4px 14px rgba(16,185,129,0.35);cursor:pointer" data-a="start">
-        ${ro ? '▶ Ir al partido' : '✔ Empezar partido'}
+        ${ro ? 'â–¶ Ir al partido' : 'âœ” Empezar partido'}
       </button>
     </div>
   `;
@@ -4391,189 +4421,143 @@ function renderMatch(){
   if(S.shot == null) S.shot = 24000;
   const shotOn = S.shotEnabled !== false;
 
-  const foulBoxes = (seq, out) => {
-    return [0,1,2,3,4].map(i => {
-      const raw = seq[i] || '';
-      const code = raw.replace(/\d+|OT/g, '');
-      if(!code) return `<span class="fiba-fbox"></span>`;
-      const cls = (i === 4 || out || code === 'D' || code === 'F') ? 'd'
-        : (code === 'T1' || code === 'T2' || code === 'U') ? 't' : 'p';
-      return `<span class="fiba-fbox ${cls}" title="Falta ${i+1}: ${raw}">${code}</span>`;
-    }).join('');
-  };
+  const foulBoxes = (seq, out) => [0,1,2,3,4].map(i => {
+    const raw = seq[i] || '';
+    const code = raw.replace(/\d+|OT/g, '');
+    if(!code) return `<span></span>`;
+    const cls = (i === 4 || out || code === 'D' || code === 'F') ? 'd'
+      : (code === 'T1' || code === 'T2' || code === 'U') ? 't' : 'p';
+    return `<span class="${cls}" title="Falta ${i+1}: ${raw}">${code}</span>`;
+  }).join('');
 
   const sheet = t => {
     const d = D[t], tm = S.teams[t], tf = d.tf[q] || 0;
     const pl = d.R || [];
     const rem = toMax(S.period) - toUsed(d, S.period);
     const coachFouls = (d.co.C || 0) + (d.co.B || 0) + (d.co.D || 0);
-    const tfBoxes = [1,2,3,4,5].map(i => `<span class="fiba-tf-box ${i<=tf?'on':''}">${i}</span>`).join('');
-
     return `
-    <div class="fiba-sheet" style="--c:${tm.color}">
-      <div class="fiba-head">
-        <div class="fiba-head-top">
-          <div class="fiba-team-title">
-            <span class="fiba-side-tag">${t === 0 ? 'LOCAL' : 'VISITANTE'}</span>
-            <span class="fiba-tname" title="${esc(tm.name)}">${esc(tm.name)}</span>
-          </div>
-          <div class="fiba-tscore">${d.score}</div>
-        </div>
-        <div class="fiba-meta-bar">
-          <div class="fiba-tf-group" title="Faltas de equipo en Q${q}">
-            <span>Faltas Q${q}</span>
-            <span class="fiba-tf-boxes">${tfBoxes}</span>
-            ${tf >= 5 ? '<span class="bonus-tag">BONUS</span>' : ''}
-          </div>
-          <div class="fiba-meta-actions">
-            <span style="display:inline-flex;align-items:center;gap:3px" title="Tiempos muertos disponibles">
-              TM: ${Array.from({length:toMax(S.period)}, (_,i) => `<i class="to-dot ${i<rem ? 'on' : 'used'}"></i>`).join('')}
-            </span>
-            <button class="ths-btn-to" data-a="to" data-t="${t}" title="Pedir tiempo muerto">⏱ TM</button>
-            <button class="ths-btn-cfoul" data-a="foul" data-t="${t}" data-n="coach" title="Falta al entrenador o banquillo">🚩 Banq.${coachFouls ? ` (${coachFouls})` : ''}</button>
-          </div>
+    <section class="mx-sheet" style="--c:${tm.color}">
+      <div class="mx-sheet-head">
+        <div class="mx-sheet-title"><small>${t === 0 ? 'LOCAL' : 'VISITANTE'}</small><b title="${esc(tm.name)}">${esc(tm.name)}</b></div>
+        <div class="mx-sheet-score">${d.score}</div>
+        <div class="mx-sheet-tools">
+          <span class="mx-fouls" style="color:#6b7280" title="Faltas de equipo en Q${q}">Faltas Q${q}
+            <span class="tf" style="--on:#f59e0b">${[1,2,3,4,5].map(i => `<i style="${i <= tf ? 'background:#f59e0b' : 'background:#e5e7eb'}"></i>`).join('')}</span>
+            ${tf >= 5 ? '<span class="mx-bonus">BONUS</span>' : ''}
+          </span>
+          <span class="mx-tm" title="Tiempos muertos disponibles">TM ${Array.from({length: toMax(S.period)}, (_, i) => `<i class="${i < rem ? 'on' : 'used'}"></i>`).join('')}</span>
+          <button class="mx-tbtn" data-a="to" data-t="${t}" title="Pedir tiempo muerto">â± Tiempo muerto</button>
+          <button class="mx-tbtn" data-a="foul" data-t="${t}" data-n="coach" title="Falta al entrenador o banquillo">ðŸš© Banquillo${coachFouls ? ` (${coachFouls})` : ''}</button>
         </div>
       </div>
-
-      <div class="fiba-table-wrap">
-        <table class="fiba-table">
-          <thead>
-            <tr>
-              <th style="width:38px;text-align:center">Nº</th>
-              <th>Jugador</th>
-              <th style="width:124px;text-align:center">Faltas (1–5)</th>
-              <th style="width:44px;text-align:center">PTS</th>
-              <th style="width:154px;text-align:center">Anotación / Falta</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${pl.map(p => {
-              const f = d.f[p.n], out = fouledOut(f), n = nf(f), seq = d.seq[p.n] || [];
-              const pts = d.pts[p.n] || 0;
-              return `
-              <tr class="${out ? 'out' : n === 4 ? 'warn' : ''}">
-                <td><div class="fiba-num">${p.n}</div></td>
-                <td><div class="fiba-pname" title="${esc(p.name)}">${esc(p.name)}</div></td>
-                <td style="text-align:center"><div class="fiba-fboxes">${foulBoxes(seq, out)}</div></td>
-                <td class="fiba-pts ${pts > 0 ? 'has' : ''}">${pts}</td>
-                <td>
-                  ${out ? `<div class="fiba-out-pill">⛔ ${out}</div>` : `
-                  <div class="fiba-acts">
-                    <button class="fiba-btn tl" data-a="tl-open" data-t="${t}" data-n="${p.n}" title="Registrar tiros libres">TL</button>
-                    <button class="fiba-btn p2" data-a="pt" data-t="${t}" data-n="${p.n}" data-v="2" title="Sumar 2 puntos">+2</button>
-                    <button class="fiba-btn p3" data-a="pt" data-t="${t}" data-n="${p.n}" data-v="3" title="Sumar 3 puntos">+3</button>
-                    <button class="fiba-btn fl" data-a="foul" data-t="${t}" data-n="${p.n}" title="Registrar falta">🚩</button>
-                  </div>`}
-                </td>
-              </tr>`;
-            }).join('')}
-          </tbody>
-        </table>
+      <div class="mx-plist">
+        ${pl.map(p => {
+          const f = d.f[p.n], out = fouledOut(f), n = nf(f), seq = d.seq[p.n] || [];
+          const pts = d.pts[p.n] || 0;
+          return `
+          <div class="mx-prow ${out ? 'out' : n === 4 ? 'warn' : ''}">
+            <div class="mx-num">${p.n}</div>
+            <div style="min-width:0">
+              <div class="mx-pname" title="${esc(p.name)}">${esc(p.name)}${p.cap ? '<span class="mx-cap">C</span>' : ''}</div>
+              <div class="mx-pfoul">${foulBoxes(seq, out)}</div>
+            </div>
+            <div class="mx-pts ${pts > 0 ? 'has' : ''}">${pts}</div>
+            <div class="mx-acts">
+              ${out ? `<span class="mx-out">â›” ${out}</span>` : `
+              <button class="tl" data-a="tl-open" data-t="${t}" data-n="${p.n}" title="Registrar tiros libres">TL</button>
+              <button class="p2" data-a="pt" data-t="${t}" data-n="${p.n}" data-v="2" title="Sumar 2 puntos">+2</button>
+              <button class="p3" data-a="pt" data-t="${t}" data-n="${p.n}" data-v="3" title="Sumar 3 puntos">+3</button>
+              <button class="fl" data-a="foul" data-t="${t}" data-n="${p.n}" title="Registrar falta">ðŸš©</button>`}
+            </div>
+          </div>`;
+        }).join('')}
       </div>
-    </div>`;
+    </section>`;
   };
 
   const s0 = D[0].score, s1 = D[1].score;
   const pills = Array.from({ length: Math.max(4, S.period) }, (_, i) => i + 1)
     .map(p => `<i class="${p == S.period ? 'on' : p < S.period ? 'done' : ''}">${p > 4 ? 'PR' + (p - 4) : 'Q' + p}</i>`).join('');
+  const teamBox = t => {
+    const tm = S.teams[t], tf = D[t].tf[q] || 0;
+    return `
+    <div class="mx-team" style="--c:${tm.color}">
+      <span class="mx-side"><i></i>${t === 0 ? 'LOCAL' : 'VISITANTE'}</span>
+      <div class="mx-tname" title="${esc(tm.name)}">${esc(tm.name)}</div>
+      <div class="mx-score">${t === 0 ? s0 : s1}</div>
+      <div class="mx-fouls">Faltas ${tf}/5 ${tf >= 5 ? '<span class="mx-bonus">BONUS</span>' : ''}</div>
+    </div>`;
+  };
 
   $('#v-match').innerHTML = `
-  <!-- Marcador Compacto Superior Fijo -->
-  <div class="compact-board">
-    <!-- Local -->
-    <div class="cb-team cb-local" style="--c:${S.teams[0].color}">
-      <div class="cb-tname">${esc(S.teams[0].name)}</div>
-      <div class="cb-score">${s0}</div>
-      <div class="cb-sub">
-        <span>Faltas: <b style="color:${(D[0].tf[q]||0)>=5?'#ef4444':'#fff'}">${D[0].tf[q]||0}/5</b> ${(D[0].tf[q]||0)>=5 ? '<span class="bonus-tag">BONUS</span>' : ''}</span>
-      </div>
-    </div>
-
-    <!-- Centro: Periodo + Relojes + Controles -->
-    <div class="cb-center">
-      <div class="cb-period-pills" style="align-items:center">
-        ${pills}
-        <a href="/acta/public.html?t=${S.token}" target="_blank" style="margin-left:8px;font-size:10px;font-weight:800;color:#10b981;text-decoration:none;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.3);padding:2px 8px;border-radius:99px" title="Abrir marcador público en directo">⚡ En vivo ↗</a>
-      </div>
-      
-      <div class="cb-clocks-row">
-        <!-- Reloj de Partido -->
-        <div class="cb-main-clock ${timer ? 'running' : ''}" id="clk-box" data-a="clock" title="Toca para iniciar o pausar el reloj">
-          <div class="cb-clk-display ${S.clock < 60000 && S.clock > 0 ? 'low' : ''}" id="clk"></div>
-          <div class="cb-clk-status ${timer ? 'running' : 'stopped'}" id="clk-status">${timer ? '● EN JUEGO' : 'PAUSADO'}</div>
+  <div class="mx">
+    <div class="mx-board">
+      ${teamBox(0)}
+      <div class="mx-center">
+        <div class="mx-pills">${pills}
+          <a class="mx-live-link" href="/acta/public.html?t=${S.token}" target="_blank" title="Abrir marcador pÃºblico en directo">âš¡ En vivo â†—</a>
         </div>
-        
-        ${shotOn ? `
-        <!-- Reloj de Posesión (24s / 14s) -->
-        <div class="cb-shot-clock">
-          <div class="cb-shot-head">
-            <span class="cb-shot-label">POSESIÓN</span>
-            <button class="cb-shot-hide" id="btn-shot-off" data-a="shotoff" title="Apagar y ocultar reloj de posesión">✕ Ocultar</button>
+        <div class="mx-clocks">
+          <div class="mx-clock ${timer ? 'running' : ''}" id="clk-box" data-a="clock" title="Toca para iniciar o pausar el reloj">
+            <div class="mx-clk ${S.clock < 60000 && S.clock > 0 ? 'low' : ''}" id="clk"></div>
+            <div class="mx-clk-status ${timer ? 'running' : 'stopped'}" id="clk-status">${timer ? 'â— EN JUEGO' : 'PAUSADO'}</div>
           </div>
-          <div class="cb-shot-num" id="shot-clk">24</div>
-          <div class="cb-shot-controls">
-            <button class="cb-sbtn primary" data-a="shot24">24s</button>
-            <button class="cb-sbtn primary" data-a="shot14">14s</button>
-            <button class="cb-sbtn" data-a="shotminus">-1s</button>
-            <button class="cb-sbtn" data-a="shotplus">+1s</button>
-            <button class="cb-sbtn" data-a="shotadj" title="Ajustar segundos">✎</button>
-          </div>
-        </div>` : ''}
+          ${shotOn ? `
+          <div class="mx-shot">
+            <div class="mx-shot-head">
+              <span class="mx-shot-label">POSESIÃ“N</span>
+              <button class="mx-shot-hide" id="btn-shot-off" data-a="shotoff" title="Apagar y ocultar reloj de posesiÃ³n">âœ•</button>
+            </div>
+            <div class="mx-shot-num" id="shot-clk">24</div>
+            <div class="mx-sbtns">
+              <button class="primary" data-a="shot24">24s</button>
+              <button class="primary" data-a="shot14">14s</button>
+              <button data-a="shotminus">-1s</button>
+              <button data-a="shotplus">+1s</button>
+              <button data-a="shotadj" title="Ajustar segundos">âœŽ</button>
+            </div>
+          </div>` : ''}
+        </div>
       </div>
-      
-      <!-- Controles Rápidos -->
-      <div class="cb-controls-bar">
-        <button class="cb-btn-go ${timer ? 'running' : 'stopped'}" id="clkb" data-a="clock">
-          ${timer ? '⏸ PAUSAR' : '▶ INICIAR'}
-        </button>
-        <button class="cb-btn-ctrl" data-a="adj" title="Cambiar tiempo del reloj y duración de periodos">⏱ Tiempo</button>
-        <button class="cb-btn-ctrl" data-a="next" title="Pasar al siguiente cuarto o prórroga">⏭ Sig. Cuarto</button>
-        <button class="cb-btn-ctrl undo" data-a="undo" title="Deshacer la última acción">↶ Deshacer</button>
-        <button class="cb-btn-ctrl ${S.arrow==0?'on':''}" data-a="arrow" data-t="0" title="Flecha de posesión alterna (Local)">◀ Saque</button>
-        <button class="cb-btn-ctrl ${S.arrow==1?'on':''}" data-a="arrow" data-t="1" title="Flecha de posesión alterna (Visitante)">Saque ▶</button>
-        ${!shotOn ? `<button class="cb-btn-ctrl" data-a="shotoff" title="Activar y mostrar reloj de posesión 24s">⏱ + 24s</button>` : ''}
+      ${teamBox(1)}
+      <div class="mx-controls">
+        <button class="mx-btn-go ${timer ? 'running' : 'stopped'}" id="clkb" data-a="clock">${timer ? 'â¸ PAUSAR' : 'â–¶ INICIAR'}</button>
+        <button class="mx-btn" data-a="adj" title="Cambiar tiempo del reloj y duraciÃ³n de periodos">â± Tiempo</button>
+        <button class="mx-btn" data-a="next" title="Pasar al siguiente cuarto o prÃ³rroga">â­ Sig. cuarto</button>
+        <button class="mx-btn" data-a="undo" title="Deshacer la Ãºltima acciÃ³n">â†¶ Deshacer</button>
+        <button class="mx-btn ${S.arrow == 0 ? 'on' : ''}" data-a="arrow" data-t="0" title="Flecha de posesiÃ³n alterna (Local)">â—€ Saque</button>
+        <button class="mx-btn ${S.arrow == 1 ? 'on' : ''}" data-a="arrow" data-t="1" title="Flecha de posesiÃ³n alterna (Visitante)">Saque â–¶</button>
+        ${!shotOn ? `<button class="mx-btn" data-a="shotoff" title="Activar y mostrar reloj de posesiÃ³n 24s">â± + 24s</button>` : ''}
       </div>
     </div>
-
-    <!-- Visitante -->
-    <div class="cb-team cb-away" style="--c:${S.teams[1].color}">
-      <div class="cb-tname">${esc(S.teams[1].name)}</div>
-      <div class="cb-score">${s1}</div>
-      <div class="cb-sub">
-        <span>Faltas: <b style="color:${(D[1].tf[q]||0)>=5?'#ef4444':'#fff'}">${D[1].tf[q]||0}/5</b> ${(D[1].tf[q]||0)>=5 ? '<span class="bonus-tag">BONUS</span>' : ''}</span>
-      </div>
+    <div class="mx-sheets">
+      ${sheet(0)}
+      ${sheet(1)}
     </div>
-  </div>
-
-  <!-- Acta Digital Oficial FIBA: Local | Visitante -->
-  <div class="fiba-sheets-grid">
-    ${sheet(0)}
-    ${sheet(1)}
-  </div>
-  `;
+  </div>`;
 
   paintClock();
 }
 
-// ===== Vista de Estadísticas, Cuartos y Box Score =====
+// ===== Vista de EstadÃ­sticas, Cuartos y Box Score =====
 function renderStats(){
   const el = $('#v-stats');
   if(!el) return;
 
   const tn = id => (L.teams.find(t => t.id == id) || { name: '?', color: '#888' });
 
-  // CASO 1: LISTA RÁPIDA DE PARTIDOS (Cálculo O(N) ultra ligero sin derive)
+  // CASO 1: LISTA RÃPIDA DE PARTIDOS (CÃ¡lculo O(N) ultra ligero sin derive)
   if(!selectedStatsGameId) {
     if(!L.games || !L.games.length) {
       el.innerHTML = `
         <div class="stats-container" style="text-align:center;padding:40px 20px">
-          <h2>📊 Estadísticas y Resultados</h2>
-          <p style="color:var(--fg-muted)">No hay partidos creados en la liga todavía. Crea partidos en la pestaña "Liga y partidos".</p>
+          <h2>ðŸ“Š EstadÃ­sticas y Resultados</h2>
+          <p style="color:var(--fg-muted)">No hay partidos creados en la liga todavÃ­a. Crea partidos en la pestaÃ±a "Liga y partidos".</p>
         </div>`;
       return;
     }
 
-    // Función ultra rápida para obtener marcador sin instanciar objetos complejos
+    // FunciÃ³n ultra rÃ¡pida para obtener marcador sin instanciar objetos complejos
     const getFastScore = g => {
       if(S && S.id == g.id) {
         let s0 = 0, s1 = 0;
@@ -4612,13 +4596,13 @@ function renderStats(){
       <div class="stats-container">
         <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:6px">
           <div>
-            <h2 style="margin:0;font-size:1.3em">📊 Partidos y Resultados</h2>
+            <h2 style="margin:0;font-size:1.3em">ðŸ“Š Partidos y Resultados</h2>
             <div style="font-size:12px;color:var(--fg-muted);margin-top:2px">
-              Toca "Ver Estadísticas" en cualquier partido para consultar los cuartos y puntos de cada jugador.
+              Toca "Ver EstadÃ­sticas" en cualquier partido para consultar los cuartos y puntos de cada jugador.
             </div>
           </div>
           <div>
-            <button data-a="tab" data-v="liga" class="b1" style="min-height:32px;padding:4px 12px;font-size:11px;font-weight:700">🏆 Ver Liga</button>
+            <button data-a="tab" data-v="liga" class="b1" style="min-height:32px;padding:4px 12px;font-size:11px;font-weight:700">ðŸ† Ver Liga</button>
           </div>
         </div>
 
@@ -4632,7 +4616,7 @@ function renderStats(){
             return `
             <div class="stats-game-card">
               <div class="sgc-header">
-                <span>Jornada ${esc(g.round)} · Nº ${esc(g.num)} · ${esc(g.date)} · ${esc(g.venue || 'Pabellón')}</span>
+                <span>Jornada ${esc(g.round)} Â· NÂº ${esc(g.num)} Â· ${esc(g.date)} Â· ${esc(g.venue || 'PabellÃ³n')}</span>
                 <span class="stats-badge-status ${statusClass}">${statusText}</span>
               </div>
 
@@ -4654,11 +4638,11 @@ function renderStats(){
 
               <div class="sgc-actions">
                 <button class="b1" data-a="view-stats" data-id="${g.id}" style="padding:6px 14px;font-size:11.5px;font-weight:800;border-radius:8px;background:linear-gradient(135deg,#f97316,#ea580c);border:0;color:#fff;cursor:pointer">
-                  📊 Ver Estadísticas (Cuartos y Puntos)
+                  ðŸ“Š Ver EstadÃ­sticas (Cuartos y Puntos)
                 </button>
                 ${sc.token ? `
                 <a href="/acta/public.html?t=${sc.token}" target="_blank" style="text-decoration:none;display:inline-flex;align-items:center;gap:3px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.35);color:#10b981;padding:5px 10px;border-radius:8px;font-size:11px;font-weight:800">
-                  ⚡ En vivo ↗
+                  âš¡ En vivo â†—
                 </a>` : ''}
               </div>
             </div>`;
@@ -4668,7 +4652,7 @@ function renderStats(){
     return;
   }
 
-  // CASO 2: VISTA DETALLADA (Solo calcula estadísticas de 1 único partido)
+  // CASO 2: VISTA DETALLADA (Solo calcula estadÃ­sticas de 1 Ãºnico partido)
   const gameId = selectedStatsGameId;
   const gameMeta = L.games.find(x => x.id == gameId);
   let targetSt = (S && S.id == gameId) ? S : null;
@@ -4680,8 +4664,8 @@ function renderStats(){
   if(!targetSt) {
     el.innerHTML = `
       <div class="stats-container" style="text-align:center;padding:30px">
-        <button class="cb-btn-ctrl" data-a="stats-back" style="margin-bottom:14px;background:#334155;color:#fff;padding:6px 14px;border-radius:8px;font-weight:700">◀ Volver a todos los partidos</button>
-        <p style="color:#ef4444;font-weight:700">No hay datos registrados aún para este partido.</p>
+        <button class="cb-btn-ctrl" data-a="stats-back" style="margin-bottom:14px;background:#334155;color:#fff;padding:6px 14px;border-radius:8px;font-weight:700">â—€ Volver a todos los partidos</button>
+        <p style="color:#ef4444;font-weight:700">No hay datos registrados aÃºn para este partido.</p>
       </div>`;
     return;
   }
@@ -4756,12 +4740,12 @@ function renderStats(){
           <div class="player-stat-row">
             <div class="jer" style="width:28px;height:28px;font-size:12px;--c:${tm.color};flex-shrink:0">${p.n}</div>
             <div class="psr-info">
-              <div class="psr-name">${esc(p.name)}${p.cap ? ' ©' : ''} ${isOut ? '<span style="color:#ef4444;font-size:9.5px">(Eliminado)</span>' : ''}</div>
+              <div class="psr-name">${esc(p.name)}${p.cap ? ' Â©' : ''} ${isOut ? '<span style="color:#ef4444;font-size:9.5px">(Eliminado)</span>' : ''}</div>
               <div class="psr-sub">
-                <span>🎯 3P: <b>${p.t3}</b> (${p.t3*3}p)</span>
-                <span>🏀 2P: <b>${p.t2}</b> (${p.t2*2}p)</span>
-                <span>🎯 TL: <b>${p.t1}/${p.t1+p.t1m}</b>${p.t1+p.t1m>0 ? ' ('+Math.round(p.t1/(p.t1+p.t1m)*100)+'%)' : ''}</span>
-                <span style="color:${p.fouls>=4?'#ef4444':'inherit'}">🚩 Faltas: <b>${p.fouls}/5</b></span>
+                <span>ðŸŽ¯ 3P: <b>${p.t3}</b> (${p.t3*3}p)</span>
+                <span>ðŸ€ 2P: <b>${p.t2}</b> (${p.t2*2}p)</span>
+                <span>ðŸŽ¯ TL: <b>${p.t1}/${p.t1+p.t1m}</b>${p.t1+p.t1m>0 ? ' ('+Math.round(p.t1/(p.t1+p.t1m)*100)+'%)' : ''}</span>
+                <span style="color:${p.fouls>=4?'#ef4444':'inherit'}">ðŸš© Faltas: <b>${p.fouls}/5</b></span>
               </div>
               <div class="psr-bar" title="${pct}% de los puntos del equipo">
                 <div class="psr-bar-fill" style="width:${pct}%;--c:${tm.color}"></div>
@@ -4781,16 +4765,16 @@ function renderStats(){
   <div class="stats-container">
     <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
       <button class="cb-btn-ctrl" data-a="stats-back" style="background:#334155;color:#fff;padding:6px 14px;font-size:12px;font-weight:800;border-radius:8px;cursor:pointer;display:inline-flex;align-items:center;gap:5px">
-        ◀ Volver a todos los partidos
+        â—€ Volver a todos los partidos
       </button>
       <div style="display:flex;gap:6px">
         ${(S && S.id == gameId) ? `
         <button data-a="tab" data-v="match" class="b1" style="min-height:30px;padding:4px 12px;font-size:11px;font-weight:800;border-radius:8px">
-          ▶ Ir a la mesa
+          â–¶ Ir a la mesa
         </button>` : ''}
         ${targetSt.token ? `
         <a href="/acta/public.html?t=${targetSt.token}" target="_blank" style="text-decoration:none;display:inline-flex;align-items:center;gap:3px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#10b981;padding:5px 12px;border-radius:8px;font-size:11px;font-weight:800">
-          ⚡ En vivo ↗
+          âš¡ En vivo â†—
         </a>` : ''}
       </div>
     </div>
@@ -4804,10 +4788,10 @@ function renderStats(){
       
       <div class="stats-hero-center">
         <div class="stats-badge-status ${targetSt.locked ? 'final' : targetSt.started ? 'live' : ''}">
-          ${targetSt.locked ? 'FINALIZADO' : targetSt.started ? 'EN JUEGO · ' + (targetSt.period > 4 ? 'PR' + (targetSt.period-4) : 'Q' + targetSt.period) : 'PROGRAMADO'}
+          ${targetSt.locked ? 'FINALIZADO' : targetSt.started ? 'EN JUEGO Â· ' + (targetSt.period > 4 ? 'PR' + (targetSt.period-4) : 'Q' + targetSt.period) : 'PROGRAMADO'}
         </div>
         <div style="font-size:12px;color:var(--fg-muted);font-weight:700">
-          Jornada ${esc(gameMeta?.round || targetSt.meta?.round || '1')} · ${esc(gameMeta?.venue || targetSt.meta?.venue || 'Pabellón')}
+          Jornada ${esc(gameMeta?.round || targetSt.meta?.round || '1')} Â· ${esc(gameMeta?.venue || targetSt.meta?.venue || 'PabellÃ³n')}
         </div>
       </div>
 
@@ -4819,7 +4803,7 @@ function renderStats(){
 
     <!-- Parciales por Cuartos -->
     <div class="stats-card">
-      <h3 class="stats-card-title">📊 Evolución del marcador por cuartos</h3>
+      <h3 class="stats-card-title">ðŸ“Š EvoluciÃ³n del marcador por cuartos</h3>
       <div style="overflow-x:auto">
         <table class="quarters-table">
           <thead>
@@ -4855,15 +4839,15 @@ function renderStats(){
       </div>
     </div>
 
-    <!-- Destacados / Líderes -->
+    <!-- Destacados / LÃ­deres -->
     <div class="stats-card">
-      <h3 class="stats-card-title">⭐ Líderes del encuentro</h3>
+      <h3 class="stats-card-title">â­ LÃ­deres del encuentro</h3>
       <div class="stats-leaders-grid">
         ${mvp && mvp.pts > 0 ? `
         <div class="leader-card" style="--c:${mvp.color}">
-          <div style="font-size:22px">👑</div>
+          <div style="font-size:22px">ðŸ‘‘</div>
           <div>
-            <div style="font-size:9.5px;font-weight:800;letter-spacing:0.05em;color:var(--fg-muted);text-transform:uppercase">MÁXIMO ANOTADOR (MVP)</div>
+            <div style="font-size:9.5px;font-weight:800;letter-spacing:0.05em;color:var(--fg-muted);text-transform:uppercase">MÃXIMO ANOTADOR (MVP)</div>
             <div style="font-weight:800;font-size:13.5px;color:#fff">#${mvp.n} ${esc(mvp.name)}</div>
             <div style="font-size:10.5px;color:${mvp.color}">${mvp.team}</div>
           </div>
@@ -4872,9 +4856,9 @@ function renderStats(){
 
         ${max3p && max3p.t3 > 0 ? `
         <div class="leader-card" style="--c:#f97316">
-          <div style="font-size:22px">🎯</div>
+          <div style="font-size:22px">ðŸŽ¯</div>
           <div>
-            <div style="font-size:9.5px;font-weight:800;letter-spacing:0.05em;color:var(--fg-muted);text-transform:uppercase">MÁXIMO TRIPLISTA</div>
+            <div style="font-size:9.5px;font-weight:800;letter-spacing:0.05em;color:var(--fg-muted);text-transform:uppercase">MÃXIMO TRIPLISTA</div>
             <div style="font-weight:800;font-size:13.5px;color:#fff">#${max3p.n} ${esc(max3p.name)}</div>
             <div style="font-size:10.5px;color:${max3p.color}">${max3p.t3} triples (${max3p.t3*3} pts)</div>
           </div>
@@ -4885,7 +4869,7 @@ function renderStats(){
         <div class="leader-card" style="--c:${tm0.color}">
           <div class="jer" style="width:28px;height:28px;font-size:12px;--c:${tm0.color}">${top0.n}</div>
           <div>
-            <div style="font-size:9.5px;font-weight:800;letter-spacing:0.05em;color:var(--fg-muted);text-transform:uppercase">LÍDER ${esc(tm0.name)}</div>
+            <div style="font-size:9.5px;font-weight:800;letter-spacing:0.05em;color:var(--fg-muted);text-transform:uppercase">LÃDER ${esc(tm0.name)}</div>
             <div style="font-weight:800;font-size:13px;color:#fff">${esc(top0.name)}</div>
           </div>
           <div class="leader-pts">${top0.pts}<small style="display:block;font-size:8.5px;color:var(--fg-muted)">PTS</small></div>
@@ -4895,7 +4879,7 @@ function renderStats(){
         <div class="leader-card" style="--c:${tm1.color}">
           <div class="jer" style="width:28px;height:28px;font-size:12px;--c:${tm1.color}">${top1.n}</div>
           <div>
-            <div style="font-size:9.5px;font-weight:800;letter-spacing:0.05em;color:var(--fg-muted);text-transform:uppercase">LÍDER ${esc(tm1.name)}</div>
+            <div style="font-size:9.5px;font-weight:800;letter-spacing:0.05em;color:var(--fg-muted);text-transform:uppercase">LÃDER ${esc(tm1.name)}</div>
             <div style="font-weight:800;font-size:13px;color:#fff">${esc(top1.name)}</div>
           </div>
           <div class="leader-pts">${top1.pts}<small style="display:block;font-size:8.5px;color:var(--fg-muted)">PTS</small></div>
@@ -4913,15 +4897,15 @@ function renderStats(){
 function renderActa(){const D=derive(),m=S.meta,per=Math.max(S.period,4);
  const ps=Array.from({length:per},(_,i)=>i+1),pn=p=>p>4?'PR'+(p-4):'Q'+p;
  const tl=(t,n)=>{let m=0,a=0;(S.events||[]).forEach(e=>{if(!e.void&&e.t==t&&(n==null||e.p==n)&&e.v==1){if(e.type=='PT'){m++;a++}else if(e.type=='MISS')a++}});return a?`${m}/${a}`:'0/0'};
- const team=t=>{const d=D[t],tm=S.teams[t];return `<h3 style="color:${tm.color}">${esc(tm.name)} — ${d.score}</h3><table><tr><th>Dorsal</th><th>Jugador</th><th>Pts</th><th>TL</th><th>Faltas</th></tr>
+ const team=t=>{const d=D[t],tm=S.teams[t];return `<h3 style="color:${tm.color}">${esc(tm.name)} â€” ${d.score}</h3><table><tr><th>Dorsal</th><th>Jugador</th><th>Pts</th><th>TL</th><th>Faltas</th></tr>
  ${d.R.map(p=>`<tr><td>${p.n}</td><td>${esc(p.name)}${p.cap?' (C)':''}</td><td>${d.pts[p.n]}</td><td>${tl(t,p.n)}</td><td>${d.seq[p.n].join(' ')}</td></tr>`).join('')}</table>
- <p>Entrenador: ${esc(tm.coach)} (C${d.co.C} B${d.co.B} D${d.co.D}) · Tiros libres eq.: <b>${tl(t,null)}</b> · Tiempos muertos: ${S.events.filter(e=>!e.void&&e.type=='TO'&&e.t==t).map(e=>pn(e.per)+' '+fmt(e.clk)).join(', ')||'—'}</p>`};
- $('#v-acta').innerHTML=`<h2>ACTA DE BALONCESTO</h2><p>${esc(m.comp)} · ${esc(m.cat)} · Jornada ${esc(m.round)} · Partido ${esc(m.num)} · ${esc(m.date)} · ${esc(m.venue)}<br>Árbitros: ${esc(m.refs)} · Mesa: ${esc(m.table)}</p>
+ <p>Entrenador: ${esc(tm.coach)} (C${d.co.C} B${d.co.B} D${d.co.D}) Â· Tiros libres eq.: <b>${tl(t,null)}</b> Â· Tiempos muertos: ${S.events.filter(e=>!e.void&&e.type=='TO'&&e.t==t).map(e=>pn(e.per)+' '+fmt(e.clk)).join(', ')||'â€”'}</p>`};
+ $('#v-acta').innerHTML=`<h2>ACTA DE BALONCESTO</h2><p>${esc(m.comp)} Â· ${esc(m.cat)} Â· Jornada ${esc(m.round)} Â· Partido ${esc(m.num)} Â· ${esc(m.date)} Â· ${esc(m.venue)}<br>Ãrbitros: ${esc(m.refs)} Â· Mesa: ${esc(m.table)}</p>
  <table><tr><th></th>${ps.map(p=>`<th>${pn(p)}</th>`).join('')}<th>Final</th></tr>${[0,1].map(t=>`<tr><td>${esc(S.teams[t].name)}</td>${ps.map(p=>`<td>${D[t].per[p]||0}</td>`).join('')}<td><b>${D[t].score}</b></td></tr>`).join('')}
  <tr><td>Faltas eq.</td>${ps.map(p=>`<td>${[0,1].map(t=>D[t].tf[p]||0).join(' / ')}</td>`).join('')}<td></td></tr></table>${team(0)}${team(1)}
  <h3>Observaciones / protestas</h3><textarea rows="3" id="obs" ${S.locked?'disabled':''}>${esc(S.obs)}</textarea><h3>Firmas</h3>
- <div class="cols">${[['scorer','Anotador'],['referee','Árbitro principal'],['cap0','Capitán '+esc(S.teams[0].name)],['cap1','Capitán '+esc(S.teams[1].name)],['coach0','Entrenador '+esc(S.teams[0].name)],['coach1','Entrenador '+esc(S.teams[1].name)]].map(([k,l])=>`<div>${l}<canvas data-sig="${k}"></canvas><button class="noprint" data-sc="${k}">Borrar</button></div>`).join('')}</div>
- <div class="row noprint"><button data-a="print">🖨 Imprimir / PDF (A4)</button><button data-a="mail">✉ Email</button>${S.locked?'<button data-a="unlock">Desbloquear (admin)</button>':'<button data-a="lock">🔒 Firmar y bloquear</button>'}</div>`;
+ <div class="cols">${[['scorer','Anotador'],['referee','Ãrbitro principal'],['cap0','CapitÃ¡n '+esc(S.teams[0].name)],['cap1','CapitÃ¡n '+esc(S.teams[1].name)],['coach0','Entrenador '+esc(S.teams[0].name)],['coach1','Entrenador '+esc(S.teams[1].name)]].map(([k,l])=>`<div>${l}<canvas data-sig="${k}"></canvas><button class="noprint" data-sc="${k}">Borrar</button></div>`).join('')}</div>
+ <div class="row noprint"><button data-a="print">ðŸ–¨ Imprimir / PDF (A4)</button><button data-a="mail">âœ‰ Email</button>${S.locked?'<button data-a="unlock">Desbloquear (admin)</button>':'<button data-a="lock">ðŸ”’ Firmar y bloquear</button>'}</div>`;
  $('#obs').oninput=e=>{S.obs=e.target.value;save()};$$('canvas').forEach(sig);$$('[data-sc]').forEach(b=>b.onclick=()=>{if(S.locked)return;const c=$(`[data-sig="${b.dataset.sc}"]`);c.getContext('2d').clearRect(0,0,c.width,c.height);delete S.sigs[b.dataset.sc];save()})}
 function sig(c){c.width=c.clientWidth*2;c.height=180;const x=c.getContext('2d'),k=c.dataset.sig;x.lineWidth=3;x.lineCap='round';let on=0;
  if(S.sigs[k]){const i=new Image();i.onload=()=>x.drawImage(i,0,0,c.width,c.height);i.src=S.sigs[k]}
@@ -4941,7 +4925,7 @@ if(!LOCAL&&'serviceWorker'in navigator){
 }
 let deferredPrompt;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;const b=$('#btn-install');if(b)b.style.display='inline-flex'});
-window.addEventListener('appinstalled',()=>{deferredPrompt=null;const b=$('#btn-install');if(b)b.style.display='none';toast('¡Aplicación instalada con éxito!')});
+window.addEventListener('appinstalled',()=>{deferredPrompt=null;const b=$('#btn-install');if(b)b.style.display='none';toast('Â¡AplicaciÃ³n instalada con Ã©xito!')});
 document.addEventListener('click',e=>{if(e.target.closest('#btn-install')&&deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(()=>{deferredPrompt=null;const b=$('#btn-install');if(b)b.style.display='none'})}});
 async function init(){
   if (!LOCAL && !localStorage.tk) {

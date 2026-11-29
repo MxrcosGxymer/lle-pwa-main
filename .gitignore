@@ -32,6 +32,7 @@ pnpm-debug.log*
 
 # dev utilities
 scripts/
+lle-pwa/
 
 # agent skills (reinstall with: npx autoskills -a universal)
 .agents/skills/

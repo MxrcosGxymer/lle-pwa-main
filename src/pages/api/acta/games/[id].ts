@@ -149,17 +149,16 @@ export const PUT: APIRoute = async ({ params, request, cookies }) => {
 	});
 };
 
-export const DELETE: APIRoute = async ({ params, request, cookies }) => {
+export const DELETE: APIRoute = async ({ params, request, cookies, url }) => {
 	const auth = await verifyActaRequest(request, cookies);
 	if (!auth.valid) {
 		return json({ error: 'No autenticado' }, 401);
 	}
-	if (auth.user.role !== 'admin') {
-		return json({ error: 'Sin permiso' }, 403);
-	}
 
 	const id = params.id ?? '';
 	if (!id) return json({ error: 'ID inválido' }, 400);
+
+	const liveOnly = url.searchParams.get('liveOnly') === '1';
 
 	let meta: {
 		pwaMatchId?: number | null;
@@ -176,9 +175,16 @@ export const DELETE: APIRoute = async ({ params, request, cookies }) => {
 	await ensureActaTables();
 	const db = getDb();
 	const existing = (await db
-		.prepare('SELECT match_id FROM acta_games WHERE id = ?')
+		.prepare('SELECT match_id, locked FROM acta_games WHERE id = ?')
 		.bind(id)
-		.first()) as unknown as { match_id: number | null } | null;
+		.first()) as unknown as { match_id: number | null; locked: number } | null;
+
+	if (!liveOnly && auth.user.role !== 'admin') {
+		return json({ error: 'Sin permiso' }, 403);
+	}
+	if (liveOnly && existing?.locked && auth.user.role !== 'admin') {
+		return json({ error: 'Solo el administrador puede reiniciar un acta bloqueada' }, 403);
+	}
 
 	await db.prepare('DELETE FROM acta_games WHERE id = ?').bind(id).run();
 
