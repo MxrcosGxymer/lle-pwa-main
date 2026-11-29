@@ -159,6 +159,7 @@ export const DELETE: APIRoute = async ({ params, request, cookies, url }) => {
 	if (!id) return json({ error: 'ID inválido' }, 400);
 
 	const liveOnly = url.searchParams.get('liveOnly') === '1';
+	const webOnly = url.searchParams.get('webOnly') === '1';
 
 	let meta: {
 		pwaMatchId?: number | null;
@@ -179,16 +180,22 @@ export const DELETE: APIRoute = async ({ params, request, cookies, url }) => {
 		.bind(id)
 		.first()) as unknown as { match_id: number | null; locked: number } | null;
 
-	if (!liveOnly && auth.user.role !== 'admin') {
+	if (!liveOnly && !webOnly && auth.user.role !== 'admin') {
 		return json({ error: 'Sin permiso' }, 403);
 	}
-	if (liveOnly && existing?.locked && auth.user.role !== 'admin') {
-		return json({ error: 'Solo el administrador puede reiniciar un acta bloqueada' }, 403);
+	if ((liveOnly || webOnly) && existing?.locked && auth.user.role !== 'admin') {
+		return json({ error: 'Solo el administrador puede modificar un acta bloqueada' }, 403);
 	}
 
-	await db.prepare('DELETE FROM acta_games WHERE id = ?').bind(id).run();
+	if (!webOnly) {
+		await db.prepare('DELETE FROM acta_games WHERE id = ?').bind(id).run();
+	}
 
-	const matchId = existing?.match_id ?? (meta.pwaMatchId ? Number(meta.pwaMatchId) : null);
+	let matchId = existing?.match_id ?? (meta.pwaMatchId ? Number(meta.pwaMatchId) : null);
+	if (!matchId && id.startsWith('m')) {
+		const parsed = Number.parseInt(id.slice(1), 10);
+		if (Number.isInteger(parsed) && parsed > 0) matchId = parsed;
+	}
 	if (matchId || (meta.round && meta.homeTeam && meta.awayTeam)) {
 		await applyActaSync({
 			mode: 'reset',
@@ -201,5 +208,5 @@ export const DELETE: APIRoute = async ({ params, request, cookies, url }) => {
 		});
 	}
 
-	return json({ ok: true });
+	return json({ ok: true, webCleared: webOnly });
 };

@@ -3550,7 +3550,50 @@ function act(a,d){
  }
  if(a=='mail')return location.href='mailto:?subject='+encodeURIComponent('Acta '+S.teams[0].name+' - '+S.teams[1].name)+'&body='+encodeURIComponent('Adjunta el PDF generado con "Imprimir / PDF".');
  if(a=='lock'){if(confirm('Firmar y bloquear el acta. Solo el administrador podrá editarla. ¿Continuar?')){S.locked=true;stop();save();push().then(res=>{toast(res&&res.pwaSynced?'🔒 Acta firmada y subida a la web':'🔒 Acta firmada y bloqueada')});tab='liga';localStorage.setItem('active_tab','liga');$('#v-acta').innerHTML='';render()}return}
- if(a=='unlock'){if(localStorage.role!='admin')return toast('Solo administrador (inicia sesión)');S.locked=false;save();render();return}
+ if(a=='unlock'){
+   if(!isAdmin()) return toast('Solo el administrador puede desbloquear un acta');
+   const targetId = d.id || (S && S.id);
+   if(!targetId) return;
+   if(!confirm('¿Desbloquear este partido para poder editarlo?')) return;
+   (async()=>{
+     if(d.id && (!S || S.id != d.id)){
+       await openGame(d.id);
+       if(!S) return;
+     }
+     S.locked = false;
+     if(gs[S.id]) gs[S.id].locked = false;
+     save();
+     const res = await push(true);
+     $('#v-acta').innerHTML = '';
+     if(d.id){ tab = 'match'; localStorage.setItem('active_tab', 'match'); }
+     render();
+     toast(res && res.ok ? '🔓 Partido desbloqueado para editar' : '🔓 Desbloqueado localmente');
+   })();
+   return;
+ }
+ if(a=='clear-web'){
+   const targetId = d.id || (S && S.id);
+   if(!targetId) return;
+   const g = L.games.find(x => x.id == targetId);
+   const isCurrentLocked = (S && S.id == targetId && S.locked) || (gs[targetId] && gs[targetId].locked);
+   if(isCurrentLocked && !isAdmin()) return toast('Solo el administrador puede quitar de la web un acta bloqueada');
+   if(!confirm('¿Quitar el marcador que se ha mandado a la web?\n\nEl partido NO se borra del acta: conservarás todos los puntos, faltas y eventos para editarlo o volver a enviarlo.')) return;
+   const clearMeta = g ? {
+     pwaMatchId: g.pwaMatchId || (S && S.id == targetId && S.meta ? S.meta.pwaMatchId : null),
+     round: g.round,
+     homeTeam: (L.teams.find(t => t.id == g.home) || {}).name || '',
+     awayTeam: (L.teams.find(t => t.id == g.away) || {}).name || '',
+   } : (S && S.id == targetId ? {
+     pwaMatchId: S.meta && S.meta.pwaMatchId,
+     round: S.meta && S.meta.round,
+     homeTeam: S.teams && S.teams[0] && S.teams[0].name,
+     awayTeam: S.teams && S.teams[1] && S.teams[1].name,
+   } : {});
+   clearWebScore(targetId, clearMeta).then(ok => {
+     if(ok) toast('✓ Marcador quitado de la web (partido conservado en el acta)');
+   });
+   return;
+ }
  if(a=='fcancel')return $('#fd').close();
  if(a=='fo'){$('#fd').close();add('FOUL',fx.t,fx.n,d.v);checkFoul(fx.t,fx.n);return}
  if(a=='sub-cancel'){ sel = null; const dlg = $('#sub-dialog'); if(dlg && typeof dlg.close === 'function') dlg.close(); return; }
@@ -4046,6 +4089,7 @@ function exportAll(){const o={liga:L,games:{}};for(let i=0;i<localStorage.length
 function importAll(f){const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o.liga||!o.liga.teams)throw 0;if(!confirm('Esto sustituye los datos actuales por los de la copia. ¿Continuar?'))return;
   L=o.liga;localStorage.setItem('liga',JSON.stringify(L));Object.keys(o.games||{}).forEach(k=>localStorage.setItem(k,o.games[k]));S=null;stop();toast('Copia importada');render()}catch{toast('Archivo de copia no válido')}};r.readAsText(f)}
 async function stopLiveGame(id, meta){const tk=localStorage.tk;if(!tk||!navigator.onLine||LOCAL)return true;try{const r=await fetch('/api/acta/games/'+id+'?liveOnly=1',{method:'DELETE',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tk},body:JSON.stringify(meta||{})});if(!r.ok){toast('⚠️ Error al quitar directo ('+r.status+')');return false}return true}catch{toast('⚠️ Sin conexión');return false}}
+async function clearWebScore(id, meta){const tk=localStorage.tk;if(!tk||!navigator.onLine||LOCAL)return true;try{const r=await fetch('/api/acta/games/'+id+'?webOnly=1',{method:'DELETE',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tk},body:JSON.stringify(meta||{})});if(!r.ok){toast('⚠️ Error al quitar de la web ('+r.status+')');return false}return true}catch{toast('⚠️ Sin conexión');return false}}
 async function delGame(id, meta){const tk=localStorage.tk;if(!tk||!navigator.onLine||LOCAL)return;try{await fetch('/api/acta/games/'+id,{method:'DELETE',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tk},body:JSON.stringify(meta||{})})}catch{}}
 async function push(manual){const tk=localStorage.tk;if(!tk||!navigator.onLine||LOCAL||!S)return null;const D=derive();
  if(manual) setSync('⏳ enviando...');
@@ -4271,7 +4315,9 @@ function renderLiga(){
         </div>
         <div class="lx-actions">
           <button class="lx-btn" data-a="open" data-id="${g.id}" title="Abrir mesa de anotación">${ICO.play} Abrir</button>
-          ${isLive ? `<button class="lx-btn stop" data-a="stoplive" data-id="${g.id}" title="Quitar partido del directo en la web">${ICO.stop} Quitar directo</button>` : ''}
+          ${ad && inf.cls === 'final' ? `<button class="lx-btn warn" data-a="unlock" data-id="${g.id}" title="Desbloquear partido para poder editarlo">🔓 Desbloquear</button>` : ''}
+          ${(isLive || inf.cls === 'final') && (ad || isLive) ? `<button class="lx-btn ghost" data-a="clear-web" data-id="${g.id}" title="Quitar el marcador de la web sin borrar el partido del acta">🧹 Quitar de la web</button>` : ''}
+          ${isLive ? `<button class="lx-btn stop" data-a="stoplive" data-id="${g.id}" title="Reiniciar partido y quitar del directo">${ICO.stop} Quitar directo</button>` : ''}
           ${g.pwaMatchId ? `<a class="lx-btn ghost" href="${PWA_WEB_URL}/partidos/${g.pwaMatchId}" target="_blank" rel="noopener" title="Ver en la web">${ICO.link} Web</a>` : ''}
           <span class="grow"></span>
           ${ad ? `
@@ -4557,6 +4603,10 @@ function renderMatch(){
 
   $('#v-match').innerHTML = `
   <div class="mx">
+    ${S.locked ? `<div style="display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;background:#fef3c7;border:1.5px solid #f59e0b;border-radius:.75rem;padding:.45rem .85rem;color:#92400e;font-size:.82rem;font-weight:700">
+      <span>🔒 Este partido está bloqueado (solo lectura)</span>
+      ${isAdmin() ? `<button class="lx-btn warn" data-a="unlock" style="min-height:0;padding:.3rem .75rem;font-size:.78rem">🔓 Desbloquear para editar</button>` : ''}
+    </div>` : ''}
     <div class="mx-board">
       ${teamBox(0)}
       <div class="mx-center">
@@ -5007,6 +5057,7 @@ function renderActa(){
         <button class="lx-btn" data-a="print">🖨️ Imprimir / PDF</button>
         <button class="lx-btn ghost" data-a="copy-acta-summary" title="Copiar resumen del partido">📋 Copiar resumen</button>
         ${S.meta && S.meta.pwaMatchId ? `<a class="lx-btn ghost" href="${PWA_WEB_URL}/partidos/${S.meta.pwaMatchId}" target="_blank" rel="noopener">🔗 Ver en la Web</a>` : ''}
+        ${(S.started || isLocked) && (isAdmin() || !isLocked) ? `<button class="lx-btn ghost" data-a="clear-web" title="Quitar el marcador de la web sin borrar el partido del acta">🧹 Quitar de la web</button>` : ''}
         ${isLocked ? (isAdmin() ? `<button class="lx-btn warn" data-a="unlock">🔓 Desbloquear acta</button>` : '') : `<button class="lx-btn danger" data-a="lock">🔒 Firmar y Bloquear</button>`}
       </div>
     </div>
