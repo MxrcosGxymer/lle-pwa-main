@@ -366,12 +366,12 @@ body.nav-hidden nav.app-header { display: none !important; }
 .mx-sheet-title small { display: block; font-size: .6rem; letter-spacing: .14em; color: #9ca3af; font-weight: 700; }
 .mx-sheet-title b { font-family: var(--font-display); font-weight: 400; font-size: 1.35rem; letter-spacing: .03em; color: #111827; line-height: 1.05; }
 .mx-sheet-score { font-family: var(--font-display); font-size: 2rem; color: var(--c); line-height: 1; }
-.mx-sheet-tools { display: flex; gap: .35rem .55rem; align-items: center; flex-wrap: wrap; width: 100%; font-size: .72rem; color: #6b7280; padding-top: .1rem; }
+.mx-sheet-tools { display: flex; gap: .25rem .45rem; align-items: center; flex-wrap: wrap; width: 100%; font-size: .68rem; color: #6b7280; padding-top: .1rem; }
 .mx-tm { display: inline-flex; gap: 3px; align-items: center; }
-.mx-tm i { width: .6rem; height: .6rem; border-radius: 50%; display: block; }
+.mx-tm i { width: .55rem; height: .55rem; border-radius: 50%; display: block; }
 .mx-tm i.on { background: #10b981; }
 .mx-tm i.used { background: #d1d5db; }
-.mx-tbtn { background: #f9fafb; color: #374151; border: 1px solid #e5e7eb; min-height: 0; padding: .22rem .55rem; font-size: .72rem; border-radius: .45rem; font-weight: 600; }
+.mx-tbtn { background: #f9fafb; color: #374151; border: 1px solid #e5e7eb; min-height: 0; padding: .18rem .46rem; font-size: .68rem; border-radius: .45rem; font-weight: 600; white-space: nowrap; }
 .mx-tbtn:hover { background: #f3f4f6; box-shadow: none; }
 .mx-plist { display: flex; flex-direction: column; }
 .mx-prow { display: grid; grid-template-columns: 2.1rem 1fr auto auto; gap: .5rem; align-items: center; padding: .42rem .75rem; border-top: 1px solid #f3f4f6; }
@@ -397,8 +397,8 @@ body.nav-hidden nav.app-header { display: none !important; }
 .mx-acts button:hover { filter: brightness(.95); box-shadow: none; }
 .mx-out { font-size: .7rem; font-weight: 700; color: #991b1b; background: #fee2e2; border: 1px solid #fecaca; border-radius: .5rem; padding: .22rem .48rem; max-width: 11rem; line-height: 1.2; }
 
-/* Bloquear scroll global en tablet/desktop durante el partido: solo hacen scroll las listas de jugadores */
-@media (min-width: 641px) {
+/* Bloquear scroll global solo en tablet/desktop con altura suficiente: solo hacen scroll las listas de jugadores */
+@media (min-width: 641px) and (min-height: 581px) {
   body.in-match {
     height: 100dvh;
     overflow: hidden;
@@ -437,15 +437,45 @@ body.nav-hidden nav.app-header { display: none !important; }
   }
 }
 
+/* Móvil en horizontal (pantalla baja): permitir scroll fluido y compactar marcador */
+@media (min-width: 641px) and (max-height: 580px) {
+  body.in-match { height: auto; overflow-y: auto; overflow-x: hidden; }
+  #v-match.on { padding: .4rem .55rem !important; }
+  .mx { gap: .45rem; }
+  .mx-board { padding: .4rem .65rem; gap: .3rem .5rem; }
+  .mx-score { font-size: 2.2rem; }
+  .mx-clk { font-size: 1.8rem; }
+  .mx-clock { padding: .2rem .65rem; min-width: 6rem; }
+  .mx-shot { padding: .18rem .45rem; }
+  .mx-shot-num { font-size: 1.45rem; }
+  .mx-controls { padding-top: .32rem; gap: .28rem; }
+  .mx-btn-go, .mx-btn { padding: .3rem .6rem; font-size: .72rem; }
+  .mx-sheets { grid-template-columns: 1fr 1fr; gap: .5rem; }
+  .mx-sheet-head { padding: .4rem .6rem .35rem; }
+  .mx-prow { padding: .35rem .55rem; gap: .38rem; }
+  .mx-acts button { padding: .3rem .42rem; min-width: 1.95rem; font-size: .72rem; }
+}
+
+/* Móvil en vertical: todo en 1 columna limpia sin desbordamientos */
 @media (max-width: 640px) {
-  .mx-board { grid-template-columns: 1fr 1fr; }
+  body { overflow-x: hidden; }
+  #v-match.on { padding: .45rem .5rem !important; }
+  .mx-board { grid-template-columns: 1fr 1fr; padding: .5rem .6rem; gap: .4rem .45rem; }
   .mx-center { grid-column: 1 / -1; order: 3; }
-  .mx-controls { order: 4; }
-  .mx-tname { font-size: 1.15rem; }
+  .mx-controls { order: 4; padding-top: .4rem; gap: .3rem; }
+  .mx-tname { font-size: 1.05rem; }
+  .mx-score { font-size: 2.5rem; }
   .mx-clk { font-size: 2rem; }
-  .mx-prow { grid-template-columns: 2rem 1fr auto; }
-  .mx-acts { grid-column: 1 / -1; }
-  .mx-acts button { flex: 1; }
+  .mx-clock { min-width: 6.5rem; padding: .25rem .7rem; }
+  .mx-btn-go, .mx-btn { padding: .38rem .62rem; font-size: .74rem; }
+  .mx-sheets { grid-template-columns: 1fr; gap: .6rem; }
+  .mx-prow { grid-template-columns: 1.95rem 1fr auto; padding: .45rem .65rem; gap: .4rem; }
+  .mx-acts { grid-column: 1 / -1; gap: .3rem; }
+  .mx-acts button { flex: 1; padding: .45rem .4rem; font-size: .8rem; min-height: 2.35rem; }
+  .lx-versus { gap: .4rem; }
+  .lx-tname { font-size: .92rem; }
+  .lx-badge { width: 2.4rem; height: 2.4rem; min-width: 2.4rem; min-height: 2.4rem; max-width: 2.4rem; max-height: 2.4rem; }
+  #v-stats .sgc-body { gap: .45rem !important; }
 }
 
 /* ===== TEMA CLARO UNIFICADO (Preparación, Estadísticas y Acta final) ===== */
