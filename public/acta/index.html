@@ -3077,7 +3077,7 @@ dialog::backdrop {
   }
 }
 </style>
-<link rel="stylesheet" href="/acta/theme.css?v=4">
+<link rel="stylesheet" href="/acta/theme.css?v=5">
 </head><body>
 <nav class="noprint app-header">
   <div class="ah-inner">
@@ -5103,39 +5103,9 @@ function renderActa(){
       <h3 style="font-family:var(--font-display);font-size:1.4rem;color:#641B24;margin:0 0 .6rem">Observaciones / Incidencias del Encuentro</h3>
       <textarea id="obs" class="af-obs-area" rows="3" placeholder="Anota aquí cualquier incidencia, lesión, protesta o circunstancia relevante del encuentro..." ${isLocked ? 'disabled' : ''}>${esc(S.obs || '')}</textarea>
     </div>
-
-    <!-- Firmas Digitales -->
-    <div class="af-card">
-      <h3 style="font-family:var(--font-display);font-size:1.4rem;color:#641B24;margin:0 0 .8rem">Firmas Oficiales del Encuentro</h3>
-      <div class="af-sigs-grid">
-        ${[
-          ['scorer', 'Oficial de mesa (Anotador)'],
-          ['referee', 'Árbitro Principal'],
-          ['cap0', 'Capitán (' + esc(S.teams[0].name) + ')'],
-          ['cap1', 'Capitán (' + esc(S.teams[1].name) + ')'],
-          ['coach0', 'Entrenador (' + esc(S.teams[0].name) + ')'],
-          ['coach1', 'Entrenador (' + esc(S.teams[1].name) + ')']
-        ].map(([k, label]) => `
-        <div class="af-sig-card">
-          <div class="af-sig-label">${label}</div>
-          <canvas class="af-sig-canvas" data-sig="${k}"></canvas>
-          ${!isLocked ? `<button class="af-sig-clear noprint" data-sc="${k}">Borrar firma</button>` : '<span style="font-size:11px;color:#059669;font-weight:700">✓ Firmado</span>'}
-        </div>`).join('')}
-      </div>
-    </div>
   </div>`;
 
   $('#obs').oninput = e => { S.obs = e.target.value; save(); };
-  $$('canvas').forEach(sig);
-  $$('[data-sc]').forEach(b => b.onclick = () => {
-    if(S.locked) return;
-    const c = $(`[data-sig="${b.dataset.sc}"]`);
-    if(c) {
-      c.getContext('2d').clearRect(0, 0, c.width, c.height);
-      delete S.sigs[b.dataset.sc];
-      save();
-    }
-  });
 }
 function sig(c){c.width=c.clientWidth*2;c.height=180;const x=c.getContext('2d'),k=c.dataset.sig;x.lineWidth=3;x.lineCap='round';let on=0;
  if(S.sigs[k]){const i=new Image();i.onload=()=>x.drawImage(i,0,0,c.width,c.height);i.src=S.sigs[k]}

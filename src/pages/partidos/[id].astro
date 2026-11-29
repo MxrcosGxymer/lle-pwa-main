@@ -409,13 +409,13 @@ const displayAwayScore = live ? live.away_score : match?.away_score ?? null;
 								name: match.home_short,
 								fouls: liveMeta?.teamFouls?.home ?? 0,
 								to: liveMeta?.timeouts?.home ?? 0,
-								toMax: liveMeta?.timeouts?.max ?? 2,
+								toMax: (match.live_period ?? 1) <= 2 ? 1 : (match.live_period ?? 1) <= 4 ? 2 : 1,
 							},
 							{
 								name: match.away_short,
 								fouls: liveMeta?.teamFouls?.away ?? 0,
 								to: liveMeta?.timeouts?.away ?? 0,
-								toMax: liveMeta?.timeouts?.max ?? 2,
+								toMax: (match.live_period ?? 1) <= 2 ? 1 : (match.live_period ?? 1) <= 4 ? 2 : 1,
 							},
 						].map((side) => (
 							<div class="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-gray-200 bg-white px-3 py-2 shadow-xs">
@@ -1341,9 +1341,11 @@ const displayAwayScore = live ? live.away_score : match?.away_score ?? null;
 					const meta = data.players.meta || null;
 					if (liveMetaBar && meta) {
 						liveMetaBar.classList.remove('hidden');
+						const liveP = Number(data.period ?? 1);
+						const calcToMax = liveP <= 2 ? 1 : liveP <= 4 ? 2 : 1;
 						const sides = [
-							{ name: homeShort, fouls: meta.teamFouls?.home ?? 0, to: meta.timeouts?.home ?? 0, toMax: meta.timeouts?.max ?? 2 },
-							{ name: awayShort, fouls: meta.teamFouls?.away ?? 0, to: meta.timeouts?.away ?? 0, toMax: meta.timeouts?.max ?? 2 },
+							{ name: homeShort, fouls: meta.teamFouls?.home ?? 0, to: meta.timeouts?.home ?? 0, toMax: calcToMax },
+							{ name: awayShort, fouls: meta.teamFouls?.away ?? 0, to: meta.timeouts?.away ?? 0, toMax: calcToMax },
 						];
 						liveMetaBar.innerHTML = sides
 							.map(

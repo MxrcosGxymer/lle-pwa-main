@@ -477,7 +477,7 @@ function parseRawRoster(raw: string | undefined): { n: number; name: string; sta
 }
 
 function toMax(period: number): number {
-	return period <= 2 ? 2 : period <= 4 ? 3 : 1;
+	return period <= 2 ? 1 : period <= 4 ? 2 : 1;
 }
 
 export function deriveSyncPayloadFromActaState(
