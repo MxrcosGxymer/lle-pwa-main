@@ -438,37 +438,123 @@ body.nav-hidden nav.app-header { display: none !important; }
   }
 }
 
-/* Móvil en horizontal (pantalla baja): permitir scroll fluido y compactar marcador */
+/* Móvil en horizontal (pantalla baja): marcador ultra-compacto fijo arriba (~82px) + scroll solo en listas de jugadores */
 @media (min-width: 641px) and (max-height: 580px) {
-  body.in-match { height: auto; overflow-y: auto; overflow-x: hidden; }
-  #v-match.on { padding: .4rem .55rem !important; }
-  .mx { gap: .45rem; }
-  .mx-board { padding: .4rem .65rem; gap: .3rem .5rem; }
-  .mx-score { font-size: 2.2rem; }
-  .mx-clk { font-size: 1.8rem; }
-  .mx-clock { padding: .2rem .65rem; min-width: 6rem; }
-  .mx-shot { padding: .18rem .45rem; }
-  .mx-shot-num { font-size: 1.45rem; }
-  .mx-controls { padding-top: .32rem; gap: .28rem; }
-  .mx-btn-go, .mx-btn { padding: .3rem .6rem; font-size: .72rem; }
-  .mx-sheets { grid-template-columns: 1fr 1fr; gap: .5rem; }
-  .mx-sheet-head { padding: .4rem .6rem .35rem; }
-  .mx-prow { padding: .35rem .55rem; gap: .38rem; }
-  .mx-acts button { padding: .3rem .42rem; min-width: 1.95rem; font-size: .72rem; }
+  body.in-match {
+    height: 100dvh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  body.in-match #v-match.on {
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    padding: .3rem .45rem !important;
+  }
+  body.in-match .mx {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow: hidden;
+    gap: .35rem;
+  }
+  .mx-board {
+    padding: .32rem .55rem;
+    gap: .28rem .5rem;
+    border-radius: .75rem;
+  }
+  .mx-team {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: .4rem;
+    text-align: left;
+  }
+  .mx-board > .mx-team:last-of-type {
+    flex-direction: row-reverse;
+    text-align: right;
+  }
+  .mx-team .mx-side,
+  .mx-team .mx-fouls { display: none; }
+  .mx-team-header { gap: .35rem; min-width: 0; }
+  .mx-logo-wrap { width: 1.55rem; height: 1.55rem; min-width: 1.55rem; min-height: 1.55rem; max-width: 1.55rem; max-height: 1.55rem; padding: 1px; }
+  .mx-tname { font-size: 1rem; }
+  .mx-score { font-size: 1.95rem; line-height: .95; flex: none; }
+  .mx-center { flex-direction: row; align-items: center; gap: .35rem; }
+  .mx-pills i:not(.on), .mx-live-link { display: none; }
+  .mx-pills i.on { font-size: .68rem; padding: .15rem .45rem; }
+  .mx-clocks { gap: .3rem; flex-wrap: nowrap; align-items: center; }
+  .mx-clock { padding: .16rem .5rem; min-width: 4.8rem; border-radius: .55rem; border-width: 1.5px; }
+  .mx-clk { font-size: 1.55rem; }
+  .mx-clk-status { display: none; }
+  .mx-shot { flex-direction: row; align-items: center; gap: .3rem; padding: .14rem .4rem; border-radius: .55rem; border-width: 1.5px; }
+  .mx-shot-head { display: none; }
+  .mx-shot-num { font-size: 1.35rem; min-width: 1.4rem; }
+  .mx-sbtns { gap: .15rem; }
+  .mx-sbtns button { padding: .08rem .3rem; font-size: .62rem; }
+  .mx-controls { padding-top: .25rem; gap: .24rem; }
+  .mx-btn-go, .mx-btn { padding: .22rem .52rem; font-size: .68rem; border-radius: .45rem; }
+
+  body.in-match .mx-sheets {
+    grid-template-columns: 1fr 1fr;
+    gap: .4rem;
+    flex: 1 1 0;
+    min-height: 0;
+    overflow: hidden;
+  }
+  body.in-match .mx-sheet {
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    border-radius: .65rem;
+  }
+  .mx-sheet-head { padding: .24rem .5rem; gap: .25rem; }
+  .mx-sheet-title, .mx-sheet-score { display: none; }
+  .mx-sheet-tools { padding-top: 0; gap: .2rem .35rem; font-size: .64rem; }
+  .mx-tbtn { padding: .14rem .38rem; font-size: .64rem; }
+  body.in-match .mx-plist {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+  .mx-prow { padding: .28rem .45rem; gap: .32rem; grid-template-columns: 1.7rem 1fr auto auto; }
+  .mx-num { width: 1.6rem; height: 1.6rem; font-size: .88rem; }
+  .mx-pname { font-size: .78rem; }
+  .mx-pfoul span { width: .85rem; height: .85rem; font-size: .48rem; }
+  .mx-pts { font-size: 1.25rem; min-width: 1.4rem; }
+  .mx-acts { gap: .18rem; }
+  .mx-acts button { padding: .24rem .38rem; min-width: 1.85rem; font-size: .7rem; }
 }
 
-/* Móvil en vertical: todo en 1 columna limpia sin desbordamientos */
+/* Móvil en vertical: marcador compacto fijo (sticky) arriba + listas cómodas debajo */
 @media (max-width: 640px) {
   body { overflow-x: hidden; }
-  #v-match.on { padding: .45rem .5rem !important; }
-  .mx-board { grid-template-columns: 1fr 1fr; padding: .5rem .6rem; gap: .4rem .45rem; }
-  .mx-center { grid-column: 1 / -1; order: 3; }
-  .mx-controls { order: 4; padding-top: .4rem; gap: .3rem; }
-  .mx-tname { font-size: 1.05rem; }
-  .mx-score { font-size: 2.5rem; }
-  .mx-clk { font-size: 2rem; }
-  .mx-clock { min-width: 6.5rem; padding: .25rem .7rem; }
-  .mx-btn-go, .mx-btn { padding: .38rem .62rem; font-size: .74rem; }
+  #v-match.on { padding: .35rem .45rem !important; }
+  .mx { gap: .45rem; }
+  .mx-board {
+    position: sticky; top: .25rem; z-index: 15;
+    grid-template-columns: 1fr 1fr; padding: .42rem .55rem; gap: .3rem .4rem; border-radius: .85rem;
+  }
+  .mx-team { flex-direction: row; justify-content: space-between; gap: .3rem; text-align: left; }
+  .mx-board > .mx-team:last-of-type { flex-direction: row-reverse; text-align: right; }
+  .mx-team .mx-side, .mx-team .mx-fouls { display: none; }
+  .mx-logo-wrap { width: 1.55rem; height: 1.55rem; min-width: 1.55rem; min-height: 1.55rem; max-width: 1.55rem; max-height: 1.55rem; }
+  .mx-tname { font-size: .95rem; }
+  .mx-score { font-size: 1.9rem; line-height: .95; }
+  .mx-center { grid-column: 1 / -1; order: 3; flex-direction: row; justify-content: center; gap: .4rem; }
+  .mx-pills i:not(.on), .mx-live-link { display: none; }
+  .mx-clock { min-width: 5.5rem; padding: .18rem .6rem; border-radius: .6rem; }
+  .mx-clk { font-size: 1.65rem; }
+  .mx-clk-status { display: none; }
+  .mx-shot { flex-direction: row; align-items: center; gap: .3rem; padding: .15rem .42rem; border-radius: .6rem; }
+  .mx-shot-head { display: none; }
+  .mx-shot-num { font-size: 1.35rem; }
+  .mx-controls { order: 4; padding-top: .32rem; gap: .25rem; }
+  .mx-btn-go, .mx-btn { padding: .3rem .52rem; font-size: .7rem; border-radius: .48rem; }
   .mx-sheets { grid-template-columns: 1fr; gap: .6rem; }
   .mx-prow { grid-template-columns: 1.95rem 1fr auto; padding: .45rem .65rem; gap: .4rem; }
   .mx-acts { grid-column: 1 / -1; gap: .3rem; }
