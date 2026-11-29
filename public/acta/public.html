@@ -1,0 +1,465 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Marcador y Minuto a Minuto en Vivo · Baloncesto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+:root {
+  --bg: #080c16;
+  --card: rgba(15, 23, 42, 0.85);
+  --border: rgba(255, 255, 255, 0.1);
+  --font-main: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.14) 0%, transparent 50%),
+    radial-gradient(circle at 90% 80%, rgba(244, 63, 94, 0.14) 0%, transparent 50%);
+  background-attachment: fixed;
+  color: #fff;
+  font-family: var(--font-main);
+  padding: 16px 12px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.container {
+  width: 100%;
+  max-width: 960px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Header & Live Indicator */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 4px 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #94a3b8;
+}
+.live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #10b981;
+  padding: 4px 12px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 10px #10b981;
+  animation: pulse 1.4s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(1.3); }
+}
+
+/* Scoreboard Card */
+.scoreboard {
+  background: linear-gradient(145deg, #10172a 0%, #090d18 100%);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 24px 20px 20px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+.sb-team {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+.sb-name {
+  font-size: clamp(14px, 2.5vw, 22px);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--c);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+.sb-score {
+  font-family: var(--font-mono);
+  font-size: clamp(48px, 12vw, 96px);
+  font-weight: 800;
+  line-height: 1;
+  color: #fff;
+  text-shadow: 0 0 30px var(--c);
+  margin-top: 6px;
+}
+.sb-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.sb-clock-box {
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 14px;
+  padding: 8px 16px;
+  text-align: center;
+}
+.sb-clock {
+  font-family: var(--font-mono);
+  font-size: clamp(22px, 5vw, 36px);
+  font-weight: 800;
+  color: #fff;
+  line-height: 1;
+}
+.sb-status {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #94a3b8;
+  margin-top: 4px;
+  text-transform: uppercase;
+}
+.sb-shot {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 800;
+  color: #f59e0b;
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  padding: 2px 10px;
+  border-radius: 8px;
+}
+.sb-period {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 4px 12px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #cbd5e1;
+}
+
+/* Play by play section */
+.pbp-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(16px);
+}
+.pbp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.pbp-title {
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.filters {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  max-width: 100%;
+  padding-bottom: 2px;
+}
+.filter-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #94a3b8;
+  padding: 4px 12px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+.filter-btn.act {
+  background: #f97316;
+  border-color: #f97316;
+  color: #fff;
+  box-shadow: 0 0 12px rgba(249, 115, 22, 0.4);
+}
+
+/* Event List */
+.events-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 520px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.event-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+  padding: 10px 14px;
+  transition: all 0.15s;
+  animation: slideIn .2s ease;
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.event-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+.ev-badge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  color: #cbd5e1;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 4px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+.ev-icon {
+  font-size: 18px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.06);
+  flex-shrink: 0;
+}
+.ev-details {
+  flex: 1;
+  min-width: 0;
+}
+.ev-desc {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.3;
+}
+.ev-team {
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 2px;
+}
+.team-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.empty-msg {
+  text-align: center;
+  color: #64748b;
+  padding: 30px 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+</style>
+</head>
+<body>
+<div class="container" id="app">
+  <div class="top-bar">
+    <div class="live-pill"><span class="live-dot"></span> EN VIVO</div>
+    <div id="conn-status">Sincronizado</div>
+  </div>
+
+  <!-- Marcador -->
+  <div class="scoreboard" id="sb-box">
+    <div class="sb-team" id="tm0">
+      <div class="sb-name" id="name0">Local</div>
+      <div class="sb-score" id="score0">0</div>
+    </div>
+    <div class="sb-center">
+      <div class="sb-period" id="per-text">Q1</div>
+      <div class="sb-clock-box">
+        <div class="sb-clock" id="clock-text">10:00</div>
+        <div class="sb-status" id="status-text">Detenido</div>
+      </div>
+      <div class="sb-shot" id="shot-text">24s</div>
+    </div>
+    <div class="sb-team" id="tm1">
+      <div class="sb-name" id="name1">Visitante</div>
+      <div class="sb-score" id="score1">0</div>
+    </div>
+  </div>
+
+  <!-- Minuto a minuto -->
+  <div class="pbp-card">
+    <div class="pbp-header">
+      <div class="pbp-title">⚡ Minuto a minuto (Play-by-play)</div>
+      <div class="filters" id="filters">
+        <button class="filter-btn act" data-q="all">Todos</button>
+        <button class="filter-btn" data-q="1">Q1</button>
+        <button class="filter-btn" data-q="2">Q2</button>
+        <button class="filter-btn" data-q="3">Q3</button>
+        <button class="filter-btn" data-q="4">Q4</button>
+      </div>
+    </div>
+    <div class="events-list" id="ev-list">
+      <div class="empty-msg">Esperando inicio del partido o acciones...</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const token = new URLSearchParams(location.search).get('t');
+let allEvents = [];
+let currentFilter = 'all';
+
+const fmt = ms => {
+  if (ms == null) return '10:00';
+  const s = Math.ceil(ms / 1000);
+  return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+};
+
+function renderScoreboard(d) {
+  if (!d) return;
+  const c0 = d.colors?.[0] || '#2e7d32';
+  const c1 = d.colors?.[1] || '#e53935';
+  
+  const tm0 = document.getElementById('tm0');
+  const tm1 = document.getElementById('tm1');
+  if (tm0) tm0.style.setProperty('--c', c0);
+  if (tm1) tm1.style.setProperty('--c', c1);
+
+  document.getElementById('name0').textContent = d.teams?.[0] || 'Local';
+  document.getElementById('name1').textContent = d.teams?.[1] || 'Visitante';
+  document.getElementById('score0').textContent = d.score?.[0] ?? 0;
+  document.getElementById('score1').textContent = d.score?.[1] ?? 0;
+
+  const per = d.period || 1;
+  document.getElementById('per-text').textContent = per > 4 ? 'Prórroga ' + (per - 4) : 'Periodo ' + per;
+  document.getElementById('clock-text').textContent = fmt(d.clock);
+
+  const statusEl = document.getElementById('status-text');
+  if (d.locked) {
+    statusEl.textContent = 'FINALIZADO';
+    statusEl.style.color = '#ef4444';
+  } else if (!d.started) {
+    statusEl.textContent = 'PROGRAMADO';
+    statusEl.style.color = '#f59e0b';
+  } else {
+    statusEl.textContent = 'EN JUEGO';
+    statusEl.style.color = '#10b981';
+  }
+
+  const shotEl = document.getElementById('shot-text');
+  if (d.shot != null) {
+    shotEl.style.display = 'inline-block';
+    shotEl.textContent = d.shot + 's';
+  } else {
+    shotEl.style.display = 'none';
+  }
+
+  // Actualizar lista de eventos PBP
+  if (Array.isArray(d.pbp)) {
+    allEvents = d.pbp;
+    renderEvents();
+  }
+}
+
+function renderEvents() {
+  const listEl = document.getElementById('ev-list');
+  if (!listEl) return;
+
+  const filtered = currentFilter === 'all' 
+    ? allEvents 
+    : allEvents.filter(e => String(e.per) === String(currentFilter));
+
+  if (!filtered.length) {
+    listEl.innerHTML = '<div class="empty-msg">' + 
+      (currentFilter === 'all' ? 'No hay acciones registradas todavía.' : 'Sin acciones en el periodo Q' + currentFilter) + 
+      '</div>';
+    return;
+  }
+
+  listEl.innerHTML = filtered.map(e => `
+    <div class="event-item">
+      <div class="ev-badge">Q${e.per} ${e.clk}</div>
+      <div class="ev-icon">${e.icon || '•'}</div>
+      <div class="ev-details">
+        <div class="ev-desc">${e.desc}</div>
+        <div class="ev-team" style="color:${e.color || '#94a3b8'}">
+          <span class="team-dot" style="background:${e.color || '#fff'}"></span>
+          <span>${e.team}</span>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// Filtros de periodo
+document.getElementById('filters')?.addEventListener('click', e => {
+  const btn = e.target.closest('.filter-btn');
+  if (!btn) return;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('act'));
+  btn.classList.add('act');
+  currentFilter = btn.dataset.q;
+  renderEvents();
+});
+
+if (token) {
+  const statusNode = document.getElementById('conn-status');
+  async function pollPublic() {
+    try {
+      const r = await fetch('/api/acta/public/' + encodeURIComponent(token), { cache: 'no-store' });
+      if (!r.ok) {
+        statusNode.textContent = r.status === 404 ? 'Partido no encontrado' : '○ Reconectando...';
+        return;
+      }
+      const data = await r.json();
+      renderScoreboard(data);
+      statusNode.textContent = data.locked ? 'Finalizado' : '● En directo';
+    } catch {
+      statusNode.textContent = '○ Reconectando...';
+    }
+  }
+  pollPublic();
+  setInterval(pollPublic, 3000);
+} else {
+  document.getElementById('conn-status').textContent = 'Sin token de partido';
+}
+</script>
+</body>
+</html>
+

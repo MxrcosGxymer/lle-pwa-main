@@ -87,6 +87,12 @@ const statsPendingLabel = { text: 'Pendiente estadísticas', cls: 'bg-amber-100 
 									{badge.text}
 								</span>
 								<a
+									href={`/acta/?match=${m.id}`}
+									class="rounded-lg border border-emerald-300 bg-emerald-50 px-3 py-1.5 text-sm font-medium text-emerald-800 transition-colors hover:bg-emerald-100"
+								>
+									Acta en directo
+								</a>
+								<a
 									href={`/admin/actas/partido/${m.id}`}
 									class="rounded-lg bg-[#641B24] px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-[#7a2130]"
 								>

@@ -20,7 +20,7 @@ const fmt = (iso: string) =>
 		Panel de gestión de la liga. {totalPlayed} partidos registrados · {totalPending} pendientes.
 	</p>
 
-	<div class="mt-6 grid gap-4 sm:grid-cols-2">
+	<div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
 		{
 			admin?.role === 'admin' && (
 				<a
@@ -41,6 +41,15 @@ const fmt = (iso: string) =>
 			<span class="font-display text-xl tracking-wide text-[#641B24]">Registrar actas</span>
 			<p class="mt-1 text-sm text-gray-600">
 				Introducir el resultado de un partido y las estadísticas de cada jugador.
+			</p>
+		</a>
+		<a
+			href="/acta/"
+			class="group rounded-2xl border border-emerald-200 bg-emerald-50/40 p-5 shadow-sm transition-all hover:border-emerald-400 hover:shadow-md"
+		>
+			<span class="font-display text-xl tracking-wide text-emerald-800">Acta digital en directo</span>
+			<p class="mt-1 text-sm text-gray-600">
+				Abrir el marcador y acta en vivo integrada para llevar el partido desde la mesa.
 			</p>
 		</a>
 	</div>

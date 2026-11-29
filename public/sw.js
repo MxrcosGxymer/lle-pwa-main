@@ -1,4 +1,4 @@
-const VERSION = 'lle-v6';
+const VERSION = 'lle-v7';
 const ASSET_CACHE = `assets-${VERSION}`;
 const PAGE_CACHE = `pages-${VERSION}`;
 const CORE_ASSETS = [

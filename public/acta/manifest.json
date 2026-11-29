@@ -1,0 +1,17 @@
+{
+	"name": "Acta Digital — Liga Elche Baloncesto",
+	"short_name": "Acta LLE",
+	"start_url": "/acta/",
+	"scope": "/acta/",
+	"display": "standalone",
+	"background_color": "#0a0f1f",
+	"theme_color": "#10141a",
+	"icons": [
+		{
+			"src": "/icon-512.png",
+			"sizes": "512x512",
+			"type": "image/png",
+			"purpose": "any maskable"
+		}
+	]
+}
