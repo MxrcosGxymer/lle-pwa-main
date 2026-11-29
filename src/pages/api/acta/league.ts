@@ -1,7 +1,6 @@
 import type { APIRoute } from 'astro';
+import { env } from 'cloudflare:workers';
 import { verifyActaRequest } from '../../../lib/acta-auth';
-import { ensureActaTables } from '../../../lib/acta-sync';
-import { getDb } from '../../../lib/runtime';
 
 export const prerender = false;
 
@@ -30,6 +29,8 @@ const DEFAULT_OFFICIALS = [
 interface SavedActaTeam {
 	id: string;
 	name: string;
+	short_name?: string;
+	logo_url?: string | null;
 	color?: string;
 	coach?: string;
 	players?: string;
@@ -67,15 +68,12 @@ export const GET: APIRoute = async ({ request, cookies }) => {
 		return json({ error: 'No autenticado' }, 401);
 	}
 
-	await ensureActaTables();
-	const db = getDb();
-
 	const [savedRow, teamsRes, playersRes, matchesRes] = await Promise.all([
-		db.prepare('SELECT data FROM acta_league WHERE id = 1').first() as Promise<{
+		env.lle_pwa.prepare('SELECT data FROM acta_league WHERE id = 1').first() as Promise<{
 			data: string;
 		} | null>,
-		db.prepare('SELECT id, name, short_name FROM teams ORDER BY id ASC').all(),
-		db
+		env.lle_pwa.prepare('SELECT id, name, short_name, logo_url FROM teams ORDER BY id ASC').all(),
+		env.lle_pwa
 			.prepare(
 				`SELECT id, team_id, name, number
 				 FROM players
@@ -85,7 +83,7 @@ export const GET: APIRoute = async ({ request, cookies }) => {
 				          name ASC`,
 			)
 			.all(),
-		db
+		env.lle_pwa
 			.prepare(
 				`SELECT m.id, m.week, m.date, m.time, m.home_team_id, m.away_team_id, m.status,
 				        COALESCE(v.name, 'Por determinar') AS venue_name
@@ -105,14 +103,14 @@ export const GET: APIRoute = async ({ request, cookies }) => {
 		}
 	}
 
-	const dbTeams = teamsRes.results as unknown as { id: number; name: string; short_name: string }[];
-	const dbPlayers = playersRes.results as unknown as {
+	const dbTeams = teamsRes.results as { id: number; name: string; short_name: string; logo_url: string | null }[];
+	const dbPlayers = playersRes.results as {
 		id: number;
 		team_id: number;
 		name: string;
 		number: string | null;
 	}[];
-	const dbMatches = matchesRes.results as unknown as {
+	const dbMatches = matchesRes.results as {
 		id: number;
 		week: number;
 		date: string;
@@ -146,12 +144,15 @@ export const GET: APIRoute = async ({ request, cookies }) => {
 		return {
 			id: canonicalId,
 			name: t.name,
+			short_name: t.short_name,
+			logo_url: t.logo_url || prev?.logo_url || null,
 			color: prev?.color || DEFAULT_TEAM_COLORS[idx % DEFAULT_TEAM_COLORS.length],
 			coach: prev?.coach || '',
 			players: rosterLines.length > 0 ? rosterLines.join('\n') : prev?.players || '',
 		};
 	});
 
+	// Preserve any extra non-DB teams created manually in Acta
 	const dbTeamIds = new Set(mergedTeams.map((t) => t.id));
 	const dbTeamNames = new Set(mergedTeams.map((t) => t.name.trim().toLowerCase()));
 	for (const st of saved.teams ?? []) {
@@ -160,6 +161,7 @@ export const GET: APIRoute = async ({ request, cookies }) => {
 		}
 	}
 
+	// Build official D1 matches list
 	const dbMatchIds = new Set<number>();
 	const mergedGames: SavedActaGame[] = dbMatches.map((m, idx) => {
 		dbMatchIds.add(m.id);
@@ -175,6 +177,7 @@ export const GET: APIRoute = async ({ request, cookies }) => {
 		};
 	});
 
+	// Keep any custom/friendly games created manually in Acta that aren't D1 matches
 	for (const sg of saved.games ?? []) {
 		if (sg.pwaMatchId && dbMatchIds.has(Number(sg.pwaMatchId))) continue;
 		if (sg.id.startsWith('m') && dbMatchIds.has(Number(sg.id.slice(1)))) continue;
@@ -209,8 +212,7 @@ export const PUT: APIRoute = async ({ request, cookies }) => {
 		return json({ error: 'JSON inválido' }, 400);
 	}
 
-	await ensureActaTables();
-	await getDb()
+	await env.lle_pwa
 		.prepare(
 			`INSERT INTO acta_league (id, data, updated_at)
 			 VALUES (1, ?, datetime('now'))
