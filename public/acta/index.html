@@ -3077,7 +3077,7 @@ dialog::backdrop {
   }
 }
 </style>
-<link rel="stylesheet" href="/acta/theme.css?v=2">
+<link rel="stylesheet" href="/acta/theme.css?v=3">
 </head><body>
 <nav class="noprint app-header">
   <div class="ah-inner">
@@ -3087,7 +3087,7 @@ dialog::backdrop {
     </div>
     <div class="ah-right">
       <span id="sync"></span>
-      <button data-a="sync-now" id="btn-resync" title="Forzar sincronización con la web" style="display:none">ðŸ”„ Web</button>
+      <button data-a="sync-now" id="btn-resync" title="Forzar sincronización con la web" style="display:none">🔄 Web</button>
       <button data-a="logout" id="navx">Salir</button>
     </div>
   </div>
@@ -3103,14 +3103,14 @@ dialog::backdrop {
   </div>
 </dialog>
 <dialog id="fd" style="max-width:540px;width:92%;background:#111827;border:1px solid rgba(255,255,255,0.18);border-radius:20px;padding:22px;color:#fff;box-shadow:0 25px 60px rgba(0,0,0,0.85)">
-  <h3 id="fd-title" style="margin-top:0;display:flex;align-items:center;gap:8px">ðŸš© Tipo de falta</h3>
+  <h3 id="fd-title" style="margin-top:0;display:flex;align-items:center;gap:8px">🚩 Tipo de falta</h3>
   <div id="fbtn" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0"></div>
   <div style="display:flex;justify-content:flex-end">
     <button data-a="fcancel" style="background:#334155;color:#fff;min-height:38px;padding:6px 18px;border-radius:10px;font-weight:700">Cancelar</button>
   </div>
 </dialog>
 <dialog id="tl-dialog" style="max-width:460px;width:92%;background:#111827;border:1px solid rgba(255,255,255,0.18);border-radius:20px;padding:22px;color:#fff;box-shadow:0 25px 60px rgba(0,0,0,0.85)">
-  <h3 id="tl-title" style="margin-top:0;display:flex;align-items:center;gap:8px">ðŸŽ¯ Tiros Libres</h3>
+  <h3 id="tl-title" style="margin-top:0;display:flex;align-items:center;gap:8px">🎯 Tiros Libres</h3>
   <div style="font-size:12px;color:var(--fg-muted);font-weight:700;margin-bottom:8px">¿Cuántos tiros libres tira?</div>
   <div id="tl-counts" style="display:flex;gap:8px;margin-bottom:14px">
     <button class="tl-cnt-btn" data-a="tl-cnt" data-c="1">1 Tiro</button>
@@ -3120,11 +3120,11 @@ dialog::backdrop {
   <div id="tl-shots" style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px"></div>
   <div style="display:flex;justify-content:flex-end;gap:10px">
     <button data-a="tl-cancel" style="background:#334155;color:#fff;min-height:40px;padding:8px 18px;border-radius:10px;font-weight:700">Cancelar</button>
-    <button id="tl-confirm-btn" data-a="tl-confirm" style="background:linear-gradient(135deg,#10b981,#059669);color:#fff;min-height:40px;padding:8px 20px;border-radius:10px;font-weight:800;border:0">âœ” Confirmar</button>
+    <button id="tl-confirm-btn" data-a="tl-confirm" style="background:linear-gradient(135deg,#10b981,#059669);color:#fff;min-height:40px;padding:8px 20px;border-radius:10px;font-weight:800;border:0">✓ Confirmar</button>
   </div>
 </dialog>
 <dialog id="clk-dialog" style="max-width:460px;width:92%;background:#111827;border:1px solid rgba(255,255,255,0.18);border-radius:20px;padding:22px;color:#fff;box-shadow:0 25px 60px rgba(0,0,0,0.85);overflow-y:auto">
-  <h3 style="margin-top:0;margin-bottom:12px;display:flex;align-items:center;gap:8px">â± Ajustar Tiempo</h3>
+  <h3 style="margin-top:0;margin-bottom:12px;display:flex;align-items:center;gap:8px">⏱ Ajustar Tiempo</h3>
   <div class="clk-inputs-row">
     <div class="clk-field">
       <label for="clk-min">Minutos</label>
@@ -3164,11 +3164,11 @@ dialog::backdrop {
   </div>
   <div style="display:flex;justify-content:flex-end;gap:10px">
     <button type="button" data-a="clk-cancel" style="background:#334155;color:#fff;min-height:40px;padding:8px 18px;border-radius:10px;font-weight:700">Cancelar</button>
-    <button type="button" data-a="clk-confirm" style="background:linear-gradient(135deg,#10b981,#059669);color:#fff;min-height:40px;padding:8px 20px;border-radius:10px;font-weight:800;border:0">âœ” Aplicar tiempo</button>
+    <button type="button" data-a="clk-confirm" style="background:linear-gradient(135deg,#10b981,#059669);color:#fff;min-height:40px;padding:8px 20px;border-radius:10px;font-weight:800;border:0">✓ Aplicar tiempo</button>
   </div>
 </dialog>
 <dialog id="to-dialog" style="max-width:440px;width:92%;background:linear-gradient(145deg,#0f172a,#090d16);border:2px solid rgba(249,115,22,0.4);border-radius:24px;padding:24px;color:#fff;box-shadow:0 25px 70px rgba(0,0,0,0.9);text-align:center">
-  <div style="font-size:12px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:#f97316;margin-bottom:6px">â± TIEMPO MUERTO FIBA</div>
+  <div style="font-size:12px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:#f97316;margin-bottom:6px">⏱ TIEMPO MUERTO FIBA</div>
   <h2 id="to-team-name" style="margin:0 0 16px;font-size:1.4em">Equipo</h2>
   
   <div style="position:relative;width:150px;height:150px;margin:0 auto 16px;display:grid;place-items:center">
@@ -3187,7 +3187,7 @@ dialog::backdrop {
   </div>
 
   <div style="display:flex;gap:8px;justify-content:center;margin-bottom:14px">
-    <button id="to-btn-pause" data-a="to-pause" style="background:#334155;color:#fff;min-height:36px;padding:6px 14px;border-radius:10px;font-size:12px;font-weight:700">â¸ Pausar</button>
+    <button id="to-btn-pause" data-a="to-pause" style="background:#334155;color:#fff;min-height:36px;padding:6px 14px;border-radius:10px;font-size:12px;font-weight:700">⏸ Pausar</button>
     <button data-a="to-adj" data-v="10" style="background:rgba(255,255,255,0.08);color:#fff;min-height:36px;padding:6px 12px;border-radius:10px;font-size:12px;font-weight:700">+10s</button>
     <button data-a="to-adj" data-v="-10" style="background:rgba(255,255,255,0.08);color:#fff;min-height:36px;padding:6px 12px;border-radius:10px;font-size:12px;font-weight:700">-10s</button>
   </div>
@@ -3327,12 +3327,12 @@ function renderTlDialog(){
     <div class="tl-shot-row">
       <span style="font-weight:800;font-size:13px;color:rgba(255,255,255,0.85)">Tiro ${i+1}</span>
       <button class="tl-res-btn made ${made ? 'on' : ''}" data-a="tl-set" data-i="${i}" data-r="1">✓ Encestado</button>
-      <button class="tl-res-btn miss ${!made ? 'on' : ''}" data-a="tl-set" data-i="${i}" data-r="0">âœ– Fallado</button>
+      <button class="tl-res-btn miss ${!made ? 'on' : ''}" data-a="tl-set" data-i="${i}" data-r="0">✕ Fallado</button>
     </div>`;
   }).join('');
   const pts = tlState.shots.slice(0, tlState.count).filter(x => x !== false).length;
   const btn = $('#tl-confirm-btn');
-  if(btn) btn.textContent = `âœ” Confirmar (+${pts} pt${pts === 1 ? '' : 's'})`;
+  if(btn) btn.textContent = `✓ Confirmar (+${pts} pt${pts === 1 ? '' : 's'})`;
 }
 
 function act(a,d){
@@ -3375,7 +3375,7 @@ function act(a,d){
  if(a=='logout'){localStorage.removeItem('tk');localStorage.removeItem('role');localStorage.removeItem('active_game_id');localStorage.removeItem('active_tab');S=null;stop();return render()}
  if(a=='sync-now'){
    if(!S) return toast('Abre un partido primero');
-   setSync('â³ sincronizando...');
+   setSync('⏳ sincronizando...');
    push(true).then(res=>{
      if(!res) return toast('⚠️ No se pudo conectar con el servidor');
      if(res.pwaSynced) toast('✓ Web actualizada' + (res.pwaMatchId ? ' (Partido #' + res.pwaMatchId + ')' : ''));
@@ -3531,8 +3531,17 @@ function act(a,d){
     return;
   }
  if(a=='print')return window.print();
+ if(a=='copy-acta-summary'){
+   const D=derive(S), m=S.meta||{};
+   const maxP=Math.max(4,S.period||1,...(S.ev||[]).map(e=>e.p||1));
+   const qs=Array.from({length:maxP},(_,i)=>i+1).map(p=>`${p>4?'PR'+(p-4):'Q'+p}: ${D[0].per[p]||0}-${D[1].per[p]||0}`).join(' | ');
+   const txt=`🏀 ${m.comp||'Liga Elche Baloncesto'} (J${m.round||'1'})\n${S.teams[0].name} ${D[0].score} - ${D[1].score} ${S.teams[1].name}\nCuartos: ${qs}${m.date?'\nFecha: '+m.date:''}${m.venue?' · '+m.venue:''}`;
+   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(()=>toast('📋 Resumen copiado al portapapeles')).catch(()=>toast('No se pudo copiar'));}
+   else{prompt('Copia el resumen:',txt);}
+   return;
+ }
  if(a=='mail')return location.href='mailto:?subject='+encodeURIComponent('Acta '+S.teams[0].name+' - '+S.teams[1].name)+'&body='+encodeURIComponent('Adjunta el PDF generado con "Imprimir / PDF".');
- if(a=='lock'){if(confirm('Firmar y bloquear el acta. Solo el administrador podrá editarla. ¿Continuar?')){S.locked=true;stop();save();push().then(res=>{toast(res&&res.pwaSynced?'ðŸ”’ Acta firmada y subida a la web':'ðŸ”’ Acta firmada y bloqueada')});tab='liga';localStorage.setItem('active_tab','liga');$('#v-acta').innerHTML='';render()}return}
+ if(a=='lock'){if(confirm('Firmar y bloquear el acta. Solo el administrador podrá editarla. ¿Continuar?')){S.locked=true;stop();save();push().then(res=>{toast(res&&res.pwaSynced?'🔒 Acta firmada y subida a la web':'🔒 Acta firmada y bloqueada')});tab='liga';localStorage.setItem('active_tab','liga');$('#v-acta').innerHTML='';render()}return}
  if(a=='unlock'){if(localStorage.role!='admin')return toast('Solo administrador (inicia sesión)');S.locked=false;save();render();return}
  if(a=='fcancel')return $('#fd').close();
  if(a=='fo'){$('#fd').close();add('FOUL',fx.t,fx.n,d.v);checkFoul(fx.t,fx.n);return}
@@ -3544,7 +3553,7 @@ function act(a,d){
     const t=+d.t, n=+d.n, p=roster(t).find(x=>x.n==n);
     tlState = { t, n, count: 2, shots: [true, true, true] };
     const titleEl = $('#tl-title');
-    if(titleEl) titleEl.innerHTML = `ðŸŽ¯ Tiros Libres · <span style="color:${S.teams[t].color}">#${n} ${esc(p?p.name:'')}</span>`;
+    if(titleEl) titleEl.innerHTML = `🎯 Tiros Libres · <span style="color:${S.teams[t].color}">#${n} ${esc(p?p.name:'')}</span>`;
     renderTlDialog();
     const dlg = $('#tl-dialog');
     if(dlg){
@@ -3630,7 +3639,7 @@ function act(a,d){
    const dlg = $('#clk-dialog');
    if(dlg){ try{ dlg.close(); }catch(e){} dlg.removeAttribute('open'); dlg.style.display = 'none'; }
    save(); paintClock();
-   toast('â± Tiempo ajustado a ' + fmt(S.clock));
+   toast('⏱ Tiempo ajustado a ' + fmt(S.clock));
    return;
  }
  if(a=='next'){if(!confirm('¿Pasar al siguiente periodo?'))return;stop();S.period++;S.clock=perMs(S.period);S.shot=24000;save();render();return}
@@ -3675,7 +3684,7 @@ function act(a,d){
    const pName = fx.n == 'coach' 
      ? 'Entrenador: ' + esc(tm.coach) 
      : '#' + fx.n + ' ' + esc(D.R.find(p => p.n == fx.n)?.name || '');
-   $('#fd-title').textContent = 'ðŸš© Registrar falta · ' + pName;
+   $('#fd-title').textContent = '🚩 Registrar falta · ' + pName;
    
    if (fx.n == 'coach') {
      $('#fbtn').innerHTML = 
@@ -3763,7 +3772,7 @@ function tickTimeout() {
   if(toSec <= 10 && !toAlert50Fired) {
     toAlert50Fired = true;
     beep();
-    toast('â± Aviso 50s: Jugadores a pista');
+    toast('⏱ Aviso 50s: Jugadores a pista');
   }
   
   // A los 60s transcurridos (llega a 0):
@@ -3773,7 +3782,7 @@ function tickTimeout() {
     toRunning = false;
     beep();
     setTimeout(beep, 250);
-    toast('â± Fin del Tiempo Muerto (60s)');
+    toast('⏱ Fin del Tiempo Muerto (60s)');
   }
   
   paintTimeout();
@@ -3809,7 +3818,7 @@ function paintTimeout() {
   }
   
   if(pauseBtn) {
-    pauseBtn.textContent = toRunning ? 'â¸ Pausar' : '▶ Continuar';
+    pauseBtn.textContent = toRunning ? '⏸ Pausar' : '▶ Continuar';
   }
 }
 
@@ -3840,19 +3849,19 @@ function getPbp(){
         pName = '#' + e.p + ' ' + (pObj ? pObj.name : '');
       }
     }
-    let desc = '', icon = 'â€¢';
+    let desc = '', icon = '•';
     if (e.type === 'PT') {
-      icon = e.v === 3 ? 'ðŸŽ¯' : 'ðŸ€';
+      icon = e.v === 3 ? '🎯' : '🏀';
       desc = (e.v === 3 ? 'Triple (+3)' : e.v === 2 ? 'Canasta (+2)' : 'Tiro libre (+1)') + ' · ' + pName;
     } else if (e.type === 'MISS') {
-      icon = 'âŒ';
+      icon = '❌';
       desc = 'Tiro libre fallado · ' + pName;
     } else if (e.type === 'FOUL') {
-      icon = 'ðŸš©';
+      icon = '🚩';
       const fLabels = { P: 'Personal (P)', T1: 'Técnica Cat. 1', T2: 'Técnica Cat. 2', U: 'Antideportiva', F: 'Flagrante', D: 'Descalificante', C: 'Entrenador (C)', B: 'Banquillo (B)' };
       desc = 'Falta ' + (fLabels[e.v] || e.v) + ' · ' + pName;
     } else if (e.type === 'TO') {
-      icon = 'â±';
+      icon = '⏱';
       desc = 'Tiempo muerto solicitado';
     } else if (e.type === 'SUB') {
       icon = '⇄';
@@ -3886,7 +3895,7 @@ function openSubDialog(t, outNum){
   const titleEl = $('#sub-title');
   if(titleEl) {
     titleEl.innerHTML = isElim 
-      ? `<span style="color:#ef4444">â›” Sustituir por eliminación · #${outNum} ${esc(outPlayer?.name || '')}</span>`
+      ? `<span style="color:#ef4444">⛔ Sustituir por eliminación · #${outNum} ${esc(outPlayer?.name || '')}</span>`
       : `⇄ Cambio de jugador · #${outNum} ${esc(outPlayer?.name || '')}`;
   }
   
@@ -3933,20 +3942,20 @@ function openSubDialog(t, outNum){
 function checkFoul(t, n){
   const D = derive()[t], N = S.teams[t].name;
   if(n == 'coach'){
-    if(coachOut(D.co)){ beep(); toast('â›” Entrenador de ' + N + ' DESCALIFICADO'); }
+    if(coachOut(D.co)){ beep(); toast('⛔ Entrenador de ' + N + ' DESCALIFICADO'); }
     return;
   }
   const f = D.f[n];
   const outMsg = fouledOut(f);
   if(outMsg){
     beep();
-    toast('â›” Dorsal #' + n + ': ' + outMsg);
+    toast('⛔ Dorsal #' + n + ': ' + outMsg);
   } else if(nf(f) == 4){
     beep(); toast('⚠️ Dorsal #' + n + ' tiene 4 faltas personales');
   }
   const q = Math.min(S.period, 4);
   if((D.tf[q] || 0) == 5){
-    beep(); toast('ðŸ€ ' + N + ': 5ª falta de equipo â†’ BONUS rival');
+    beep(); toast('🏀 ' + N + ': 5ª falta de equipo → BONUS rival');
   }
 }
 function start(){if(S.clock<=0)return;last=Date.now();timer=setInterval(tick,100);paintClock()}
@@ -3961,7 +3970,7 @@ function tick(){
     S.shot = Math.max(0, S.shot - dt);
     if(prevShot > 0 && S.shot <= 0) {
       beep();
-      toast('â³ ¡Posesión agotada (24s / 14s)!');
+      toast('⏳ ¡Posesión agotada (24s / 14s)!');
     }
   }
   last = n;
@@ -3978,14 +3987,14 @@ function paintClock(){
   if(c) c.classList.toggle('low', S.clock < 60000 && S.clock > 0);
   const b = $('#clkb');
   if(b) {
-    b.textContent = timer ? 'â¸ PAUSAR' : '▶ INICIAR';
+    b.textContent = timer ? '⏸ PAUSAR' : '▶ INICIAR';
     b.className = 'mx-btn-go ' + (timer ? 'running' : 'stopped');
   }
   const clkBox = $('#clk-box');
   if(clkBox) clkBox.classList.toggle('running', !!timer);
   const clkSt = $('#clk-status');
   if(clkSt) {
-    clkSt.textContent = timer ? 'â— EN JUEGO' : 'PAUSADO';
+    clkSt.textContent = timer ? '● EN JUEGO' : 'PAUSADO';
     clkSt.className = 'mx-clk-status ' + (timer ? 'running' : 'stopped');
   }
   if(S.shot == null) S.shot = 24000;
@@ -4023,7 +4032,7 @@ async function api(p){const r=await fetch(p,{headers:{Authorization:'Bearer '+lo
 async function loadLeague(){if(LOCAL)return;try{const j=await(await api('/api/acta/league')).json();if(j&&j.teams){const localL=JSON.parse(localStorage.getItem('liga')||'null');if(localL&&localL.games&&localL.games.length>j.games.length&&isAdmin()){const serverIds=new Set(j.games.map(g=>g.id));const missing=localL.games.filter(g=>!serverIds.has(g.id));if(missing.length){j.games.push(...missing);L=j;saveL(true);return}}L=j;localStorage.setItem('liga',JSON.stringify(L))}else if(isAdmin())pushLeague()}catch{}
  try{const j=await(await api('/api/acta/games')).json();gs={};j.forEach(x=>gs[x.id]=x.summary)}catch{}}
 function saveL(immediate){localStorage.setItem('liga',JSON.stringify(L));if(!isAdmin())return;clearTimeout(pushL);if(immediate){pushLeague()}else{pushL=setTimeout(pushLeague,1200)}}
-async function pushLeague(){const tk=localStorage.tk;if(!tk||!navigator.onLine||LOCAL)return;try{const r=await fetch('/api/acta/league',{method:'PUT',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tk},body:JSON.stringify(L)});setSync(r.ok?'✓ liga sincronizada':'⚠️ '+r.status)}catch{setSync('â³ liga pendiente')}}
+async function pushLeague(){const tk=localStorage.tk;if(!tk||!navigator.onLine||LOCAL)return;try{const r=await fetch('/api/acta/league',{method:'PUT',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tk},body:JSON.stringify(L)});setSync(r.ok?'✓ liga sincronizada':'⚠️ '+r.status)}catch{setSync('⏳ liga pendiente')}}
 function exportAll(){const o={liga:L,games:{}};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('g:'))o.games[k]=localStorage.getItem(k)}
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));a.download='copia-acta-'+new Date().toISOString().slice(0,10)+'.json';a.click()}
 function importAll(f){const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o.liga||!o.liga.teams)throw 0;if(!confirm('Esto sustituye los datos actuales por los de la copia. ¿Continuar?'))return;
@@ -4031,7 +4040,7 @@ function importAll(f){const r=new FileReader();r.onload=()=>{try{const o=JSON.pa
 async function stopLiveGame(id, meta){const tk=localStorage.tk;if(!tk||!navigator.onLine||LOCAL)return true;try{const r=await fetch('/api/acta/games/'+id+'?liveOnly=1',{method:'DELETE',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tk},body:JSON.stringify(meta||{})});if(!r.ok){toast('⚠️ Error al quitar directo ('+r.status+')');return false}return true}catch{toast('⚠️ Sin conexión');return false}}
 async function delGame(id, meta){const tk=localStorage.tk;if(!tk||!navigator.onLine||LOCAL)return;try{await fetch('/api/acta/games/'+id,{method:'DELETE',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tk},body:JSON.stringify(meta||{})})}catch{}}
 async function push(manual){const tk=localStorage.tk;if(!tk||!navigator.onLine||LOCAL||!S)return null;const D=derive();
- if(manual) setSync('â³ enviando...');
+ if(manual) setSync('⏳ enviando...');
  try{const r=await fetch('/api/acta/games/'+S.id,{method:'PUT',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tk},
   body:JSON.stringify({state:S,summary:{teams:S.teams.map(t=>t.name),colors:S.teams.map(t=>t.color),score:D.map(d=>d.score),period:S.period,clock:S.clock,shot:S.shotEnabled!==false?Math.ceil((S.shot||24000)/1000):null,locked:S.locked,started:!!S.started,pbp:getPbp()}})});
   if(r.status===401){setSync('⚠️ 401 (sesión caducada)');toast('Sesión caducada: pulsa Salir y vuelve a iniciar sesión');return null}
@@ -4046,7 +4055,7 @@ async function push(manual){const tk=localStorage.tk;if(!tk||!navigator.onLine||
   else if(data && data.pwaSynced){ setSync('✓ Web' + (data.pwaMatchId ? ' #' + data.pwaMatchId : '')); }
   else if(S.started || S.locked){ setSync('✓ Acta · ⚠️ Web' + (data && data.pwaError ? ' (' + data.pwaError + ')' : '')); }
   else { setSync('✓ sincronizado'); }
-  return data}catch{setSync('â³ pendiente (offline)');return null}}
+  return data}catch{setSync('⏳ pendiente (offline)');return null}}
 addEventListener('online',push);
 // Persistencia reforzada: sincronizar liga y partidos antes de cerrar
 addEventListener('beforeunload',()=>{if(localStorage.tk&&isAdmin()&&navigator.onLine&&!LOCAL){
@@ -4086,9 +4095,9 @@ async function openGame(id){stop();$('#v-acta').innerHTML='';const g=L.games.fin
  let st=null;const raw=localStorage.getItem('g:'+id);if(raw)st=JSON.parse(raw);
  else if(navigator.onLine&&!LOCAL){try{const r=await api('/api/acta/games/'+id);if(r.ok)st=(await r.json()).state}catch{}}
  S=st||freshG(g);if(!S.started){const f=freshG(g);S.teams=f.teams;S.meta=f.meta}else if(g.pwaMatchId){S.meta=S.meta||{};S.meta.pwaMatchId=g.pwaMatchId}localStorage.setItem('active_game_id',S.id);localStorage.setItem('active_tab',S.started?'match':'prep');save();tab=S.started?'match':'prep';render()}
-function renderLogin(){if($('#v-login').innerHTML)return;$('#v-login').innerHTML=`<div class="col" style="--c:#ff9d2e;max-width:420px;margin:8vh auto"><h2>ðŸ€ Acta digital</h2><p>Inicia sesión para continuar.</p>
+function renderLogin(){if($('#v-login').innerHTML)return;$('#v-login').innerHTML=`<div class="col" style="--c:#641B24;max-width:420px;margin:8vh auto;background:#fff;border:1px solid #cbd5e1;border-top:4px solid #641B24;border-radius:1rem;padding:1.5rem;color:#0f172a;box-shadow:0 4px 20px rgba(0,0,0,0.08)"><h2>🏀 Acta digital</h2><p>Inicia sesión para continuar.</p>
  <input id="lu" placeholder="Usuario" autocomplete="username"><br><br><input id="lp" type="password" placeholder="Contraseña" autocomplete="current-password" onkeydown="if(event.key=='Enter')act('login',{})"><br><br>
- <button data-a="login" style="width:100%;background:linear-gradient(135deg,#ff9d2e,#ff4d6d)">Entrar</button></div>`}
+ <button data-a="login" style="width:100%;background:linear-gradient(135deg,#641B24,#3D2340);color:#fff;border:0;border-radius:0.75rem;padding:0.75rem;font-weight:800">Entrar</button></div>`}
 // ===== Liga y partidos (rediseño estilo web) =====
 var ligaFilter = 'all';
 const svgI = (d, fill) => `<svg viewBox="0 0 24 24" ${fill ? 'fill="currentColor"' : 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'} aria-hidden="true">${d}</svg>`;
@@ -4110,47 +4119,48 @@ const ICO = {
   clip: svgI('<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>')
 };
 
+const DEFAULT_TEAM_LOGOS = {
+  'emerge': '/logos/emerge.svg',
+  'cants': '/logos/cants.svg',
+  'chino': '/logos/chino.png',
+  'grayos': '/logos/grayos.svg',
+  'olimpacos': '/logos/olimpacos.svg',
+  'proballers': '/logos/proballers.svg',
+  'ruskinol': '/logos/ruskinol.svg',
+  'ruskiñol': '/logos/ruskinol.svg',
+  'totonto': '/logos/totonto.png'
+};
+const ini = n => String(n || '').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase() || '?';
+const teamObj = id => (L.teams || []).find(t => t.id == id || t.name === id) || {};
+const teamLogo = id => {
+  const t = teamObj(id);
+  if(t.logo_url) return t.logo_url;
+  if(t.logo) return t.logo;
+  const key = (t.name || String(id || '')).trim().toLowerCase();
+  for(const [k, url] of Object.entries(DEFAULT_TEAM_LOGOS)){
+    if(key.includes(k) || k.includes(key)) return url;
+  }
+  return null;
+};
+const teamBadgeHtml = (id, extraClass = '') => {
+  const t = teamObj(id);
+  const color = t.color || '#4b5563';
+  const name = t.name || String(id || '');
+  const initial = esc(ini(name));
+  const logo = teamLogo(id);
+  if(logo){
+    return `<span class="lx-badge has-logo ${extraClass}" style="--c:${color}" title="${esc(name)}"><img src="${esc(logo)}" alt="${esc(name)}" class="lx-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'" loading="lazy"><span class="lx-badge-txt" style="display:none;background:${color}">${initial}</span></span>`;
+  }
+  return `<span class="lx-badge ${extraClass}" style="background:${color}" title="${esc(name)}"><span class="lx-badge-txt">${initial}</span></span>`;
+};
+
 function renderLiga(){
   const el = $('#v-liga'), ae = document.activeElement;
   if(el.contains(ae) && !/BUTTON|SELECT/.test(ae.tagName)) return;
 
   const ad = isAdmin(), dis = ad ? '' : 'disabled';
-  const DEFAULT_TEAM_LOGOS = {
-    'emerge': '/logos/emerge.svg',
-    'cants': '/logos/cants.svg',
-    'chino': '/logos/chino.png',
-    'grayos': '/logos/grayos.svg',
-    'olimpacos': '/logos/olimpacos.svg',
-    'proballers': '/logos/proballers.svg',
-    'ruskinol': '/logos/ruskinol.svg',
-    'ruskiñol': '/logos/ruskinol.svg',
-    'totonto': '/logos/totonto.png'
-  };
-  const teamObj = id => (L.teams || []).find(t => t.id == id || t.name === id) || {};
-  const teamLogo = id => {
-    const t = teamObj(id);
-    if(t.logo_url) return t.logo_url;
-    if(t.logo) return t.logo;
-    const key = (t.name || String(id || '')).trim().toLowerCase();
-    for(const [k, url] of Object.entries(DEFAULT_TEAM_LOGOS)){
-      if(key.includes(k) || k.includes(key)) return url;
-    }
-    return null;
-  };
-  const teamBadgeHtml = (id, extraClass = '') => {
-    const t = teamObj(id);
-    const color = t.color || '#4b5563';
-    const name = t.name || id;
-    const initial = esc(ini(name));
-    const logo = teamLogo(id);
-    if(logo){
-      return `<span class="lx-badge has-logo ${extraClass}" style="--c:${color}" title="${esc(name)}"><img src="${esc(logo)}" alt="${esc(name)}" class="lx-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'" loading="lazy"><span class="lx-badge-txt" style="display:none;background:${color}">${initial}</span></span>`;
-    }
-    return `<span class="lx-badge ${extraClass}" style="background:${color}" title="${esc(name)}"><span class="lx-badge-txt">${initial}</span></span>`;
-  };
   const tn = id => (L.teams.find(t => t.id == id) || { name: '?' }).name;
   const tc = id => (L.teams.find(t => t.id == id) || { color: '#888' }).color;
-  const ini = n => String(n).split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase() || '?';
   const f = (k, l, v) => `<label>${l}<input data-l="${k}" value="${esc(v)}" ${dis}></label>`;
   const opts = selId => L.teams.map(t => `<option value="${t.id}" ${t.id == selId ? 'selected' : ''}>${esc(t.name)}</option>`).join('');
   const fdate = iso => { if(!iso) return 'Sin fecha'; const d = new Date(iso + 'T00:00:00'); return isNaN(d) ? iso : d.toLocaleDateString('es-ES', { weekday: 'short', day: 'numeric', month: 'short' }); };
@@ -4279,14 +4289,14 @@ function renderLiga(){
       const games = rounds[r];
       const liveN = games.filter(g => info(g).cls == 'live').length;
       const dates = games.map(g => g.date).filter(Boolean).sort();
-      const range = dates.length ? (dates[0] == dates[dates.length - 1] ? fdate(dates[0]) : `${fdate(dates[0])} â€“ ${fdate(dates[dates.length - 1])}`) : '';
+      const range = dates.length ? (dates[0] == dates[dates.length - 1] ? fdate(dates[0]) : `${fdate(dates[0])} – ${fdate(dates[dates.length - 1])}`) : '';
       const hasLive = liveN > 0;
       return `
       <details class="lx-round" ${hasLive || ligaFilter != 'all' || sortedRounds.length <= 3 || r == nextRound() ? 'open' : ''}>
         <summary>
           <span class="lx-round-chev">${ICO.chev}</span>
           <span class="lx-round-title">Jornada ${esc(r)}</span>
-          ${hasLive ? '<span class="lx-round-live">â— EN JUEGO</span>' : ''}
+          ${hasLive ? '<span class="lx-round-live">● EN JUEGO</span>' : ''}
           <span class="lx-round-meta">${esc(range)} · ${games.length} partido${games.length != 1 ? 's' : ''}</span>
           <span class="lx-round-line"></span>
         </summary>
@@ -4324,7 +4334,7 @@ function renderLiga(){
           ${f(`teams.${i}.name`, 'Nombre del equipo', t.name)}
           <label>Color del equipo<input type="color" data-l="teams.${i}.color" value="${t.color}" ${dis} style="height:40px;padding:.2rem;cursor:pointer"></label>
           ${f(`teams.${i}.coach`, 'Entrenador principal', t.coach)}
-          <label>Jugadores (dorsal;nombre â€” * si es capitán habitual)
+          <label>Jugadores (dorsal;nombre — * si es capitán habitual)
             <textarea rows="7" data-l="teams.${i}.players" ${dis}>${esc(t.players)}</textarea>
           </label>
         </div>`).join('')}
@@ -4485,8 +4495,8 @@ function renderMatch(){
             ${tf >= 5 ? '<span class="mx-bonus">BONUS</span>' : ''}
           </span>
           <span class="mx-tm" title="Tiempos muertos disponibles">TM ${Array.from({length: toMax(S.period)}, (_, i) => `<i class="${i < rem ? 'on' : 'used'}"></i>`).join('')}</span>
-          <button class="mx-tbtn" data-a="to" data-t="${t}" title="Pedir tiempo muerto">â± Tiempo muerto</button>
-          <button class="mx-tbtn" data-a="foul" data-t="${t}" data-n="coach" title="Falta al entrenador o banquillo">ðŸš© Banquillo${coachFouls ? ` (${coachFouls})` : ''}</button>
+          <button class="mx-tbtn" data-a="to" data-t="${t}" title="Pedir tiempo muerto">⏱ Tiempo muerto</button>
+          <button class="mx-tbtn" data-a="foul" data-t="${t}" data-n="coach" title="Falta al entrenador o banquillo">🚩 Banquillo${coachFouls ? ` (${coachFouls})` : ''}</button>
         </div>
       </div>
       <div class="mx-plist">
@@ -4502,11 +4512,11 @@ function renderMatch(){
             </div>
             <div class="mx-pts ${pts > 0 ? 'has' : ''}">${pts}</div>
             <div class="mx-acts">
-              ${out ? `<span class="mx-out">â›” ${out}</span>` : `
+              ${out ? `<span class="mx-out">⛔ ${out}</span>` : `
               <button class="tl" data-a="tl-open" data-t="${t}" data-n="${p.n}" title="Registrar tiros libres">TL</button>
               <button class="p2" data-a="pt" data-t="${t}" data-n="${p.n}" data-v="2" title="Sumar 2 puntos">+2</button>
               <button class="p3" data-a="pt" data-t="${t}" data-n="${p.n}" data-v="3" title="Sumar 3 puntos">+3</button>
-              <button class="fl" data-a="foul" data-t="${t}" data-n="${p.n}" title="Registrar falta">ðŸš©</button>`}
+              <button class="fl" data-a="foul" data-t="${t}" data-n="${p.n}" title="Registrar falta">🚩</button>`}
             </div>
           </div>`;
         }).join('')}
@@ -4520,7 +4530,7 @@ function renderMatch(){
   const teamBox = t => {
     const tm = S.teams[t], tf = D[t].tf[q] || 0;
     const lObj = (L.teams || []).find(x => x.name && x.name.trim().toLowerCase() === tm.name.trim().toLowerCase() || x.id === tm.id) || {};
-    const logoUrl = tm.logo_url || tm.logo || lObj.logo_url || lObj.logo || null;
+    const logoUrl = tm.logo_url || tm.logo || lObj.logo_url || lObj.logo || teamLogo(tm.id || tm.name);
     return `
     <div class="mx-team" style="--c:${tm.color}">
       <span class="mx-side"><i></i>${t === 0 ? 'LOCAL' : 'VISITANTE'}</span>
@@ -4539,12 +4549,12 @@ function renderMatch(){
       ${teamBox(0)}
       <div class="mx-center">
         <div class="mx-pills">${pills}
-          <a class="mx-live-link" href="/acta/public.html?t=${S.token}" target="_blank" title="Abrir marcador público en directo">⚠️¡ En vivo ↗</a>
+          <a class="mx-live-link" href="/acta/public.html?t=${S.token}" target="_blank" title="Abrir marcador público en directo">📡 En vivo ↗</a>
         </div>
         <div class="mx-clocks">
           <div class="mx-clock ${timer ? 'running' : ''}" id="clk-box" data-a="clock" title="Toca para iniciar o pausar el reloj">
             <div class="mx-clk ${S.clock < 60000 && S.clock > 0 ? 'low' : ''}" id="clk"></div>
-            <div class="mx-clk-status ${timer ? 'running' : 'stopped'}" id="clk-status">${timer ? 'â— EN JUEGO' : 'PAUSADO'}</div>
+            <div class="mx-clk-status ${timer ? 'running' : 'stopped'}" id="clk-status">${timer ? '● EN JUEGO' : 'PAUSADO'}</div>
           </div>
           ${shotOn ? `
           <div class="mx-shot">
@@ -4565,13 +4575,13 @@ function renderMatch(){
       </div>
       ${teamBox(1)}
       <div class="mx-controls">
-        <button class="mx-btn-go ${timer ? 'running' : 'stopped'}" id="clkb" data-a="clock">${timer ? 'â¸ PAUSAR' : '▶ INICIAR'}</button>
-        <button class="mx-btn" data-a="adj" title="Cambiar tiempo del reloj y duración de periodos">â± Tiempo</button>
-        <button class="mx-btn" data-a="next" title="Pasar al siguiente cuarto o prórroga">â­ Sig. cuarto</button>
+        <button class="mx-btn-go ${timer ? 'running' : 'stopped'}" id="clkb" data-a="clock">${timer ? '⏸ PAUSAR' : '▶ INICIAR'}</button>
+        <button class="mx-btn" data-a="adj" title="Cambiar tiempo del reloj y duración de periodos">⏱ Tiempo</button>
+        <button class="mx-btn" data-a="next" title="Pasar al siguiente cuarto o prórroga">⏭ Sig. cuarto</button>
         <button class="mx-btn" data-a="undo" title="Deshacer la última acción">↶ Deshacer</button>
         <button class="mx-btn ${S.arrow == 0 ? 'on' : ''}" data-a="arrow" data-t="0" title="Flecha de posesión alterna (Local)">◀ Saque</button>
         <button class="mx-btn ${S.arrow == 1 ? 'on' : ''}" data-a="arrow" data-t="1" title="Flecha de posesión alterna (Visitante)">Saque ▶</button>
-        ${!shotOn ? `<button class="mx-btn" data-a="shotoff" title="Activar y mostrar reloj de posesión 24s">â± + 24s</button>` : ''}
+        ${!shotOn ? `<button class="mx-btn" data-a="shotoff" title="Activar y mostrar reloj de posesión 24s">⏱ + 24s</button>` : ''}
       </div>
     </div>
     <div class="mx-sheets">

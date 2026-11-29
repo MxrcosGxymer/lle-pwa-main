@@ -1,4 +1,4 @@
-const VERSION = 'lle-v7';
+const VERSION = 'lle-v8';
 const ASSET_CACHE = `assets-${VERSION}`;
 const PAGE_CACHE = `pages-${VERSION}`;
 const CORE_ASSETS = [
@@ -40,8 +40,8 @@ self.addEventListener('fetch', (event) => {
 	if (url.origin !== self.origin) return;
 	if (url.pathname === '/sw.js') return;
 
-	// Admin y API: siempre red, nunca caché (contenido privado/dinámico).
-	if (url.pathname === '/admin' || url.pathname.startsWith('/admin/') || url.pathname.startsWith('/api/')) {
+	// Admin, Acta y API: siempre red, nunca caché (contenido privado/dinámico).
+	if (url.pathname === '/admin' || url.pathname.startsWith('/admin/') || url.pathname === '/acta' || url.pathname.startsWith('/acta/') || url.pathname.startsWith('/api/')) {
 		return;
 	}
 
