@@ -3364,7 +3364,14 @@ function act(a,d){
     return;
   }
 
- if(a=='tab'){tab=d.v;localStorage.setItem('active_tab',tab);if(tab=='acta')$('#v-acta').innerHTML='';render();return}
+ if(a=='copy-acta-summary'){
+  if(!S) return;
+  const D = derive();
+  const summary = `${S.teams[0].name} ${D[0].score} - ${D[1].score} ${S.teams[1].name}\nJornada ${S.meta.round || 1} · ${S.meta.date}\n\n${S.teams[0].name}: ${D[0].R.filter(p=>D[0].pts[p.n]>0).map(p=>`#${p.n} ${p.name} (${D[0].pts[p.n]}p)`).join(', ')}\n\n${S.teams[1].name}: ${D[1].R.filter(p=>D[1].pts[p.n]>0).map(p=>`#${p.n} ${p.name} (${D[1].pts[p.n]}p)`).join(', ')}`;
+  navigator.clipboard.writeText(summary).then(()=>toast('✓ Resumen copiado al portapapeles'));
+  return;
+}
+if(a=='tab'){tab=d.v;localStorage.setItem('active_tab',tab);if(tab=='acta')$('#v-acta').innerHTML='';render();return}
  if(a=='theme'){document.body.classList.toggle('light');return}
  if(a=='login')return login();
  if(a=='start'){const e=prepErrors();if(S.started){tab='match';return render()}if(e.length)return toast(e[0]);
@@ -4380,6 +4387,392 @@ function renderLiga(){
   </div>`;
 }
 function renderPrep(){
+  const ro = !!S.started, errs = ro ? [] : prepErrors();
+  const badge = (txt, color) => `<span style="display:inline-flex;align-items:center;gap:4px;background:${color}18;border:1px solid ${color}44;border-radius:20px;padding:3px 10px;font-size:12px;font-weight:800;color:${color}">${txt}</span>`;
+
+  const team = t => {
+    const tm = S.teams[t], all = parseRaw(teamOf(t).players), pr = S.present[t];
+    const okCount = pr.length >= 5 && pr.length <= 12;
+    const badgeHtml = teamBadgeHtml(tm.id || tm.name);
+
+    return `
+    <div class="col" style="--c:${tm.color}">
+      <div class="th">
+        <div style="display:flex;align-items:center;gap:.6rem">
+          ${badgeHtml}
+          <div class="tn" style="color:${tm.color}">${esc(tm.name)}</div>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+          ${badge(`👥 ${pr.length} / 12 presentes`, okCount ? '#059669' : '#d97706')}
+          ${!ro ? `
+          <button class="prep-quick-btn" data-a="prep-all-pres" data-t="${t}" title="Marcar los primeros 12 como presentes">✓ Todos</button>
+          ${pr.length ? `<button class="prep-quick-btn" data-a="prep-clear-pres" data-t="${t}" title="Desmarcar todos">✕ Limpiar</button>` : ''}
+          ` : ''}
+        </div>
+      </div>
+
+      <div style="height:4px;border-radius:4px;background:#e2e8f0;overflow:hidden;margin-bottom:8px">
+        <div style="height:100%;width:${Math.round(pr.length/Math.max(all.length,1)*100)}%;background:${tm.color};transition:width .3s"></div>
+      </div>
+
+      <div class="prep-players-scroll">
+        ${all.map(p => {
+          const on = pr.includes(p.n);
+          const ck = `data-p="present" data-t="${t}" data-n="${p.n}" ${on ? 'checked' : ''} ${ro ? 'disabled' : ''}`;
+          const rowClass = on ? 'is-starter' : 'is-absent';
+
+          return `
+          <label class="prep-row ${rowClass}" style="--c:${tm.color};cursor:${ro?'default':'pointer'}">
+            <div class="jer" style="--c:${tm.color}">${p.n}</div>
+            <div class="prep-name" title="${esc(p.name)}">
+              <span>${esc(p.name)}</span>
+              ${p.cap ? '<span style="display:inline-block;padding:1px 5px;font-size:10px;font-weight:800;background:#fef3c7;color:#b45309;border-radius:4px;margin-left:6px">(C)</span>' : ''}
+            </div>
+            <div class="prep-actions">
+              <span class="prep-chip ${on ? 'on' : ''}">
+                <input type="checkbox" ${ck}>
+                <span>${on ? '✓ Presente' : 'Ausente'}</span>
+              </span>
+            </div>
+          </label>`;
+        }).join('')}
+      </div>
+    </div>`;
+  };
+
+  const errHtml = errs.length ? `
+    <div style="background:#fef2f2;border:1px solid #fecaca;border-radius:12px;padding:10px 14px;margin:12px 0">
+      <p style="color:#b91c1c;margin:0;font-size:13px;font-weight:700">⚠️ ${errs.join('<br>⚠️ ')}</p>
+    </div>` : '';
+
+  $('#v-prep').innerHTML = `
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap">
+      <div>
+        <h2 style="margin:0;font-size:1.6rem;font-family:var(--font-display);color:#641B24;letter-spacing:.03em">${esc(S.teams[0].name)} <span style="color:#94a3b8;font-size:1.1rem">vs</span> ${esc(S.teams[1].name)}</h2>
+        <div style="font-size:13px;font-weight:600;color:#64748b;margin-top:2px">Jornada ${esc(S.meta.round || '1')} · ${esc(S.meta.date || '')} · ${esc(S.meta.venue || '')} — Marca los jugadores presentes (5 a 12)</div>
+      </div>
+      <div>
+        ${errHtml ? '' : '<span style="color:#059669;font-weight:800;font-size:13px;background:#ecfdf5;border:1.5px solid #6ee7b7;border-radius:999px;padding:4px 12px">✓ Listo para empezar</span>'}
+      </div>
+    </div>
+
+    <div class="cols" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,32rem),1fr));gap:1rem">${team(0)}${team(1)}</div>
+
+    ${errHtml}
+    ${!ro ? `<button class="prep-start-btn" data-a="start">▶ Empezar partido</button>` : ''}
+  `;
+}
+function prepErrors(){const e=[];[0,1].forEach(t=>{const N=S.teams[t].name,ns=parseRaw(teamOf(t).players).map(p=>p.n);
+ if(new Set(ns).size!==ns.length)e.push(N+': hay dorsales repetidos en la plantilla (avisa al administrador)');
+ if(S.present[t].length<5||S.present[t].length>12)e.push(N+': marca entre 5 y 12 jugadores presentes')});
+ return e}
+function buildRoster(){[0,1].forEach(t=>{const all=parseRaw(teamOf(t).players),pr=S.present[t];
+ S.starters[t]=pr.slice(0,5);
+ S.teams[t].raw=pr.map(n=>{const p=all.find(x=>x.n==n);return n+';'+(p?p.name:'Jugador '+n)+(p&&p.cap?'*':'')}).join('\n')});
+ S.meta.refs=S.meta.refs||'';S.meta.table=S.meta.table||''}
+function setPrep(k,t,n,on){const pr=S.present[t],st=S.starters[t],rm=(a,x)=>{const i=a.indexOf(x);if(i>=0)a.splice(i,1)};
+ if(k=='present'){if(on){if(pr.length>=12){toast('Máximo 12 jugadores');return renderPrep()}if(!pr.includes(n))pr.push(n);
+   const p=parseRaw(teamOf(t).players).find(q=>q.n==n);if(p&&p.cap&&S.cap[t]==null)S.cap[t]=n}else{rm(pr,n);rm(st,n);if(S.cap[t]==n)S.cap[t]=null}}
+ if(k=='start'){if(on){if(st.length>=5){toast('El quinteto es de 5 jugadores');return renderPrep()}if(!st.includes(n))st.push(n)}else rm(st,n)}
+ if(k=='cap')S.cap[t]=n;save();renderPrep()}
+async function openGame(id){stop();$('#v-acta').innerHTML='';const g=L.games.find(x=>x.id==id);if(!g)return toast('Partido no encontrado');
+ let st=null;const raw=localStorage.getItem('g:'+id);if(raw)st=JSON.parse(raw);
+ else if(navigator.onLine&&!LOCAL){try{const r=await api('/api/acta/games/'+id);if(r.ok)st=(await r.json()).state}catch{}}
+ S=st||freshG(g);if(!S.started){const f=freshG(g);S.teams=f.teams;S.meta=f.meta}else if(g.pwaMatchId){S.meta=S.meta||{};S.meta.pwaMatchId=g.pwaMatchId}localStorage.setItem('active_game_id',S.id);localStorage.setItem('active_tab',S.started?'match':'prep');save();tab=S.started?'match':'prep';render()}
+function renderLogin(){if($('#v-login').innerHTML)return;$('#v-login').innerHTML=`<div class="col" style="--c:#ff9d2e;max-width:420px;margin:8vh auto"><h2>ðŸ€ Acta digital</h2><p>Inicia sesión para continuar.</p>
+ <input id="lu" placeholder="Usuario" autocomplete="username"><br><br><input id="lp" type="password" placeholder="Contraseña" autocomplete="current-password" onkeydown="if(event.key=='Enter')act('login',{})"><br><br>
+ <button data-a="login" style="width:100%;background:linear-gradient(135deg,#ff9d2e,#ff4d6d)">Entrar</button></div>`}
+// ===== Liga y partidos (rediseño estilo web) =====
+var ligaFilter = 'all';
+const svgI = (d, fill) => `<svg viewBox="0 0 24 24" ${fill ? 'fill="currentColor"' : 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'} aria-hidden="true">${d}</svg>`;
+const ICO = {
+  play: svgI('<path d="M8 5v14l11-7z"/>', true),
+  stop: svgI('<rect x="6" y="6" width="12" height="12" rx="2"/>', true),
+  edit: svgI('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>'),
+  trash: svgI('<path d="M3 6h18"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>'),
+  cal: svgI('<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>'),
+  pin: svgI('<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>'),
+  link: svgI('<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>'),
+  plus: svgI('<path d="M12 5v14M5 12h14"/>'),
+  x: svgI('<path d="M18 6 6 18M6 6l12 12"/>'),
+  save: svgI('<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/>'),
+  down: svgI('<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/>'),
+  up: svgI('<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5M12 3v12"/>'),
+  chev: svgI('<path d="m9 18 6-6-6-6"/>'),
+  whistle: svgI('<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/>'),
+  clip: svgI('<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>')
+};
+
+function renderLiga(){
+  const el = $('#v-liga'), ae = document.activeElement;
+  if(el.contains(ae) && !/BUTTON|SELECT/.test(ae.tagName)) return;
+
+  const ad = isAdmin(), dis = ad ? '' : 'disabled';
+  const DEFAULT_TEAM_LOGOS = {
+    'emerge': '/logos/emerge.svg',
+    'cants': '/logos/cants.svg',
+    'chino': '/logos/chino.png',
+    'grayos': '/logos/grayos.svg',
+    'olimpacos': '/logos/olimpacos.svg',
+    'proballers': '/logos/proballers.svg',
+    'ruskinol': '/logos/ruskinol.svg',
+    'ruskiñol': '/logos/ruskinol.svg',
+    'totonto': '/logos/totonto.png'
+  };
+  const teamObj = id => (L.teams || []).find(t => t.id == id || t.name === id) || {};
+  const teamLogo = id => {
+    const t = teamObj(id);
+    if(t.logo_url) return t.logo_url;
+    if(t.logo) return t.logo;
+    const key = (t.name || String(id || '')).trim().toLowerCase();
+    for(const [k, url] of Object.entries(DEFAULT_TEAM_LOGOS)){
+      if(key.includes(k) || k.includes(key)) return url;
+    }
+    return null;
+  };
+  const teamBadgeHtml = (id, extraClass = '') => {
+    const t = teamObj(id);
+    const color = t.color || '#4b5563';
+    const name = t.name || id;
+    const initial = esc(ini(name));
+    const logo = teamLogo(id);
+    if(logo){
+      return `<span class="lx-badge has-logo ${extraClass}" style="--c:${color}" title="${esc(name)}"><img src="${esc(logo)}" alt="${esc(name)}" class="lx-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'" loading="lazy"><span class="lx-badge-txt" style="display:none;background:${color}">${initial}</span></span>`;
+    }
+    return `<span class="lx-badge ${extraClass}" style="background:${color}" title="${esc(name)}"><span class="lx-badge-txt">${initial}</span></span>`;
+  };
+  const tn = id => (L.teams.find(t => t.id == id) || { name: '?' }).name;
+  const tc = id => (L.teams.find(t => t.id == id) || { color: '#888' }).color;
+  const ini = n => String(n).split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase() || '?';
+  const f = (k, l, v) => `<label>${l}<input data-l="${k}" value="${esc(v)}" ${dis}></label>`;
+  const opts = selId => L.teams.map(t => `<option value="${t.id}" ${t.id == selId ? 'selected' : ''}>${esc(t.name)}</option>`).join('');
+  const fdate = iso => { if(!iso) return 'Sin fecha'; const d = new Date(iso + 'T00:00:00'); return isNaN(d) ? iso : d.toLocaleDateString('es-ES', { weekday: 'short', day: 'numeric', month: 'short' }); };
+
+  const info = g => {
+    let x = gs[g.id];
+    const raw = localStorage.getItem('g:' + g.id);
+    if(raw){ try { const y = JSON.parse(raw); x = { started: y.started, locked: y.locked }; } catch(e){} }
+    if(!x || !x.started) return { text: 'Programado', cls: 'prog' };
+    if(x.locked) return { text: 'Finalizado', cls: 'final' };
+    return { text: 'En juego', cls: 'live' };
+  };
+  const scoreOf = g => {
+    const raw = localStorage.getItem('g:' + g.id);
+    if(raw){ try { const st = JSON.parse(raw); if(st && st.started){ const D = derive(st); return [D[0].score, D[1].score]; } } catch(e){} }
+    const x = gs[g.id];
+    return x && x.started && Array.isArray(x.score) ? x.score : null;
+  };
+
+  const cnt = { live: 0, prog: 0, final: 0 };
+  L.games.forEach(g => { cnt[info(g).cls]++; });
+
+  const seg = [['partidos', 'Partidos', L.games.length], ['equipos', 'Equipos y jugadores', L.teams.length], ['arbitros', 'Árbitros y mesa', L.officials.length], ['backup', 'Copia de seguridad', '']]
+    .map(([v, l, n]) => `<button class="${ligaSubTab == v ? 'on' : ''}" data-a="liga-subtab" data-v="${v}">${l}${n !== '' ? `<small>${n}</small>` : ''}</button>`).join('');
+
+  let contentHtml = '';
+
+  if(ligaSubTab == 'partidos'){
+    const editG = editingGameId ? L.games.find(g => g.id == editingGameId) : null;
+    let formHtml = '';
+    if(ad && editG){
+      formHtml = `
+      <div id="game-form-card" class="lx-panel editing">
+        <div class="lx-panel-head">
+          <h3>${ICO.edit.replace('<svg', '<svg width="22" height="22"')} Editar partido · Jornada ${esc(editG.round)} · Nº ${esc(editG.num)}</h3>
+          <button class="lx-btn ghost icon" data-a="cancel-edit-game" title="Cancelar edición">${ICO.x}</button>
+        </div>
+        <div class="lx-form">
+          <label>Equipo local<select id="ge_h">${opts(editG.home)}</select></label>
+          <label>Equipo visitante<select id="ge_w">${opts(editG.away)}</select></label>
+          <label>Jornada<input id="ge_r" type="number" min="1" value="${esc(editG.round)}"></label>
+          <label>Nº de partido<input id="ge_n" value="${esc(editG.num)}"></label>
+          <label>Fecha<input id="ge_d" type="date" value="${esc(editG.date || '')}"></label>
+          <label>Pabellón / sede<input id="ge_v" value="${esc(editG.venue || '')}"></label>
+        </div>
+        <div class="lx-form-actions">
+          <button class="lx-btn" data-a="savegame" data-id="${editG.id}">${ICO.save} Guardar cambios</button>
+          <button class="lx-btn ghost" data-a="cancel-edit-game">Cancelar</button>
+        </div>
+      </div>`;
+    } else if(ad && showCreateGameForm){
+      formHtml = `
+      <div id="game-form-card" class="lx-panel">
+        <div class="lx-panel-head">
+          <h3>${ICO.plus.replace('<svg', '<svg width="22" height="22"')} Nuevo partido</h3>
+          <button class="lx-btn ghost icon" data-a="toggle-create-game" title="Cerrar formulario">${ICO.x}</button>
+        </div>
+        <div class="lx-form">
+          <label>Equipo local<select id="gh">${opts(L.teams[0]?.id)}</select></label>
+          <label>Equipo visitante<select id="ga">${opts(L.teams[1]?.id || L.teams[0]?.id)}</select></label>
+          <label>Jornada<input id="gr" type="number" min="1" value="1"></label>
+          <label>Nº de partido<input id="gn" value="${L.games.length + 1}"></label>
+          <label>Fecha<input id="gd" type="date" value="${new Date().toISOString().slice(0, 10)}"></label>
+          <label>Pabellón / sede<input id="gv" value="Pabellón Municipal"></label>
+        </div>
+        <div class="lx-form-actions">
+          <button class="lx-btn" data-a="addgame">${ICO.plus} Crear partido</button>
+          <button class="lx-btn ghost" data-a="toggle-create-game">Cancelar</button>
+        </div>
+      </div>`;
+    }
+
+    const gameCard = g => {
+      const inf = info(g), sc = scoreOf(g);
+      const isLive = inf.cls === 'live';
+      return `
+      <article class="lx-card ${isLive ? 'live' : ''} ${editingGameId == g.id ? 'editing' : ''}">
+        <div class="lx-card-top">
+          <span class="lx-pill ${inf.cls}">${inf.text}</span>
+          <div class="lx-meta">
+            <span>${ICO.cal} ${esc(fdate(g.date))}</span>
+            <span>${ICO.pin} ${esc(g.venue || 'Sin sede')}</span>
+            <span>Nº ${esc(g.num)}</span>
+          </div>
+        </div>
+        <div class="lx-versus">
+          <div class="lx-team home">
+            ${teamBadgeHtml(g.home)}
+            <span class="lx-tname" title="${esc(tn(g.home))}">${esc(tn(g.home))}</span>
+          </div>
+          <div class="lx-mid ${sc ? '' : 'vs'}">${sc ? `${sc[0]} – ${sc[1]}` : 'VS'}</div>
+          <div class="lx-team away">
+            ${teamBadgeHtml(g.away)}
+            <span class="lx-tname" title="${esc(tn(g.away))}">${esc(tn(g.away))}</span>
+          </div>
+        </div>
+        <div class="lx-actions">
+          <button class="lx-btn" data-a="open" data-id="${g.id}" title="Abrir mesa de anotación">${ICO.play} Abrir</button>
+          ${isLive ? `<button class="lx-btn stop" data-a="stoplive" data-id="${g.id}" title="Quitar partido del directo en la web">${ICO.stop} Quitar directo</button>` : ''}
+          ${g.pwaMatchId ? `<a class="lx-btn ghost" href="${PWA_WEB_URL}/partidos/${g.pwaMatchId}" target="_blank" rel="noopener" title="Ver en la web">${ICO.link} Web</a>` : ''}
+          <span class="grow"></span>
+          ${ad ? `
+          <button class="lx-btn warn icon" data-a="editgame" data-id="${g.id}" title="Editar información del partido">${ICO.edit}</button>
+          <button class="lx-btn danger icon" data-a="delgame" data-id="${g.id}" title="Eliminar partido">${ICO.trash}</button>` : ''}
+        </div>
+      </article>`;
+    };
+
+    const nextRound = () => {
+      const pend = L.games.filter(g => info(g).cls != 'final').map(g => parseInt(g.round)).filter(n => !isNaN(n));
+      return pend.length ? String(Math.min(...pend)) : '';
+    };
+    const rounds = {};
+    L.games.forEach(g => {
+      if(ligaFilter != 'all' && info(g).cls != ligaFilter) return;
+      const r = g.round || 'Sin jornada';
+      (rounds[r] = rounds[r] || []).push(g);
+    });
+    const sortedRounds = Object.keys(rounds).sort((a, b) => {
+      const na = parseInt(a), nb = parseInt(b);
+      if(!isNaN(na) && !isNaN(nb)) return na - nb;
+      return a.localeCompare(b);
+    });
+
+    const gamesListHtml = sortedRounds.length ? sortedRounds.map(r => {
+      const games = rounds[r];
+      const liveN = games.filter(g => info(g).cls == 'live').length;
+      const dates = games.map(g => g.date).filter(Boolean).sort();
+      const range = dates.length ? (dates[0] == dates[dates.length - 1] ? fdate(dates[0]) : `${fdate(dates[0])} â€“ ${fdate(dates[dates.length - 1])}`) : '';
+      const hasLive = liveN > 0;
+      return `
+      <details class="lx-round" ${hasLive || ligaFilter != 'all' || sortedRounds.length <= 3 || r == nextRound() ? 'open' : ''}>
+        <summary>
+          <span class="lx-round-chev">${ICO.chev}</span>
+          <span class="lx-round-title">Jornada ${esc(r)}</span>
+          ${hasLive ? '<span class="lx-round-live">â— EN JUEGO</span>' : ''}
+          <span class="lx-round-meta">${esc(range)} · ${games.length} partido${games.length != 1 ? 's' : ''}</span>
+          <span class="lx-round-line"></span>
+        </summary>
+        <div class="lx-grid">${games.map(gameCard).join('')}</div>
+      </details>`;
+    }).join('') : `<div class="lx-empty">${L.games.length ? 'Ningún partido coincide con el filtro.' : 'Todavía no hay partidos creados en la liga.'}</div>`;
+
+    const chip = (v, l, n) => `<button class="lx-chip ${ligaFilter == v ? 'on' : ''}" data-a="liga-filter" data-v="${v}">${l}${n !== '' ? ` · ${n}` : ''}</button>`;
+    contentHtml = `
+      <div class="lx-toolbar">
+        <div class="lx-chips">${chip('all', 'Todos', L.games.length)}${chip('live', 'En juego', cnt.live)}${chip('prog', 'Programados', cnt.prog)}${chip('final', 'Finalizados', cnt.final)}</div>
+        ${ad && !showCreateGameForm && !editG ? `<button class="lx-btn" data-a="toggle-create-game">${ICO.plus} Nuevo partido</button>` : ''}
+      </div>
+      ${formHtml}
+      ${gamesListHtml}`;
+
+  } else if(ligaSubTab == 'equipos'){
+    contentHtml = `
+      <div class="lx-toolbar">
+        <p class="lx-note" style="margin:0">Plantillas y colores de los equipos. Las plantillas se sincronizan con la web de la liga.</p>
+        ${ad ? `<button class="lx-btn" data-a="addteam">${ICO.plus} Añadir equipo</button>` : ''}
+      </div>
+      <div class="lx-panel"><div class="lx-form">
+        ${f('comp', 'Nombre de la competición', L.comp)}
+        ${f('cat', 'Categoría', L.cat)}
+      </div></div>
+      <div class="lx-team-grid">
+        ${L.teams.map((t, i) => `
+        <div class="lx-team-card" style="--c:${t.color}">
+          <div class="lx-team-head">
+            ${teamBadgeHtml(t.id)}
+            <b>${esc(t.name)}</b>
+            ${ad ? `<button class="lx-btn danger icon" data-a="delteam" data-id="${t.id}" title="Eliminar equipo">${ICO.trash}</button>` : ''}
+          </div>
+          ${f(`teams.${i}.name`, 'Nombre del equipo', t.name)}
+          <label>Color del equipo<input type="color" data-l="teams.${i}.color" value="${t.color}" ${dis} style="height:40px;padding:.2rem;cursor:pointer"></label>
+          ${f(`teams.${i}.coach`, 'Entrenador principal', t.coach)}
+          <label>Jugadores (dorsal;nombre â€” * si es capitán habitual)
+            <textarea rows="7" data-l="teams.${i}.players" ${dis}>${esc(t.players)}</textarea>
+          </label>
+        </div>`).join('')}
+      </div>`;
+
+  } else if(ligaSubTab == 'arbitros'){
+    contentHtml = `
+      <div class="lx-toolbar">
+        <p class="lx-note" style="margin:0">Oficiales preconfigurados: aparecerán disponibles en la preparación de cada partido.</p>
+        ${ad ? `<div class="lx-chips"><button class="lx-btn" data-a="addoff" data-kind="referee">${ICO.plus} Árbitro</button><button class="lx-btn ghost" data-a="addoff" data-kind="table">${ICO.plus} Oficial de mesa</button></div>` : ''}
+      </div>
+      <div class="lx-off-list">
+        ${L.officials.map((o, i) => `
+        <div class="lx-off-row">
+          <span class="lx-ico">${o.kind == 'referee' ? ICO.whistle : ICO.clip}</span>
+          <input data-l="officials.${i}.name" value="${esc(o.name)}" ${dis} placeholder="Nombre del oficial">
+          <select data-l="officials.${i}.kind" ${dis}>
+            <option value="referee" ${o.kind == 'referee' ? 'selected' : ''}>Árbitro</option>
+            <option value="table" ${o.kind == 'table' ? 'selected' : ''}>Oficial de mesa</option>
+          </select>
+          ${ad ? `<button class="lx-btn danger icon" data-a="deloff" data-id="${o.id}" title="Eliminar oficial">${ICO.trash}</button>` : ''}
+        </div>`).join('') || '<div class="lx-empty">No hay oficiales configurados.</div>'}
+      </div>`;
+
+  } else if(ligaSubTab == 'backup'){
+    contentHtml = `
+      <div class="lx-panel" style="max-width:36rem">
+        <h3>Copia de seguridad</h3>
+        <p class="lx-note" style="margin:0 0 1rem;line-height:1.6">Exporta o restaura la configuración de la liga (equipos, jugadores, partidos y actas guardadas) en un archivo JSON para llevarla a otra tablet o conservarla como respaldo.</p>
+        <div class="lx-form-actions" style="margin-top:0">
+          <button class="lx-btn" data-a="export">${ICO.down} Exportar copia (.json)</button>
+          <button class="lx-btn ghost" data-a="import">${ICO.up} Importar copia (.json)</button>
+          <input type="file" id="imp" accept=".json" style="display:none">
+        </div>
+      </div>`;
+  }
+
+  el.innerHTML = `
+  <div class="lx">
+    <div class="lx-top">
+      <div>
+        <h1 class="lx-title">Liga y partidos</h1>
+        <p class="lx-sub">${esc(L.comp)} · ${esc(L.cat)}</p>
+      </div>
+      <div class="lx-stats">
+        <div class="lx-stat live"><b>${cnt.live}</b> en juego</div>
+        <div class="lx-stat"><b>${cnt.prog}</b> programados</div>
+        <div class="lx-stat"><b>${cnt.final}</b> finalizados</div>
+      </div>
+    </div>
+    <div class="lx-seg">${seg}</div>
+    ${contentHtml}
+  </div>`;
+}
+function renderPrep(){
   const ro=!!S.started, errs=ro?[]:prepErrors();
   const badge=(txt,color)=>`<span style="display:inline-flex;align-items:center;gap:3px;background:${color}18;border:1px solid ${color}44;border-radius:20px;padding:2px 9px;font-size:11px;font-weight:800;color:${color}">${txt}</span>`;
   
@@ -4595,14 +4988,13 @@ function renderStats(){
   if(!selectedStatsGameId) {
     if(!L.games || !L.games.length) {
       el.innerHTML = `
-        <div class="stats-container" style="text-align:center;padding:40px 20px">
-          <h2>ðŸ“Š Estadísticas y Resultados</h2>
-          <p style="color:var(--fg-muted)">No hay partidos creados en la liga todavía. Crea partidos en la pestaña "Liga y partidos".</p>
+        <div class="stats-container" style="text-align:center;padding:40px 20px;background:#fff;border:1px solid #cbd5e1;border-radius:1rem">
+          <h2 style="font-family:var(--font-display);font-size:1.8rem;color:#641B24;margin:0 0 .5rem">📊 Estadísticas y Resultados</h2>
+          <p style="color:#64748b">No hay partidos creados en la liga todavía. Crea partidos en la pestaña "Liga y partidos".</p>
         </div>`;
       return;
     }
 
-    // Función ultra rápida para obtener marcador sin instanciar objetos complejos
     const getFastScore = g => {
       if(S && S.id == g.id) {
         let s0 = 0, s1 = 0;
@@ -4638,56 +5030,58 @@ function renderStats(){
     };
 
     el.innerHTML = `
-      <div class="stats-container">
-        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:6px">
+      <div class="stats-container" style="color:#0f172a">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:1rem">
           <div>
-            <h2 style="margin:0;font-size:1.3em">ðŸ“Š Partidos y Resultados</h2>
-            <div style="font-size:12px;color:var(--fg-muted);margin-top:2px">
+            <h2 style="margin:0;font-family:var(--font-display);font-size:2rem;color:#641B24;letter-spacing:.03em">📊 Partidos y Resultados</h2>
+            <div style="font-size:13px;font-weight:600;color:#64748b;margin-top:2px">
               Toca "Ver Estadísticas" en cualquier partido para consultar los cuartos y puntos de cada jugador.
             </div>
           </div>
           <div>
-            <button data-a="tab" data-v="liga" class="b1" style="min-height:32px;padding:4px 12px;font-size:11px;font-weight:700">ðŸ† Ver Liga</button>
+            <button data-a="tab" data-v="liga" class="lx-btn ghost">🏆 Ver Liga</button>
           </div>
         </div>
 
-        <div class="stats-games-list">
+        <div class="stats-games-list" style="display:flex;flex-direction:column;gap:.85rem">
           ${L.games.map(g => {
             const tm0 = tn(g.home), tm1 = tn(g.away);
             const sc = getFastScore(g);
-            const statusClass = sc.isLocked ? 'final' : sc.isStarted ? 'live' : '';
+            const statusClass = sc.isLocked ? 'final' : sc.isStarted ? 'live' : 'prog';
             const statusText = sc.isLocked ? 'FINALIZADO' : sc.isStarted ? 'EN JUEGO' : 'PROGRAMADO';
 
             return `
-            <div class="stats-game-card">
-              <div class="sgc-header">
-                <span>Jornada ${esc(g.round)} · Nº ${esc(g.num)} · ${esc(g.date)} · ${esc(g.venue || 'Pabellón')}</span>
-                <span class="stats-badge-status ${statusClass}">${statusText}</span>
+            <div class="stats-game-card" style="background:#fff;border:1px solid #cbd5e1;border-radius:1rem;padding:1rem 1.25rem;color:#0f172a;box-shadow:0 1px 3px rgba(0,0,0,0.06)">
+              <div class="sgc-header" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.75rem">
+                <span style="font-size:12px;font-weight:600;color:#64748b">Jornada ${esc(g.round || '1')} · Nº ${esc(g.num || '1')} · ${esc(g.date || '')} · ${esc(g.venue || 'Pabellón')}</span>
+                <span class="lx-pill ${statusClass}">${statusText}</span>
               </div>
 
-              <div class="sgc-body">
-                <div class="sgc-team" style="--c:${tm0.color}">
-                  <span class="sgc-team-dot" style="background:${tm0.color}"></span>
-                  <span class="sgc-team-name">${esc(tm0.name)}</span>
-                  <span class="sgc-score" style="margin-left:auto">${sc.hasData ? sc.s0 : '-'}</span>
+              <div class="sgc-body" style="display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem;margin-bottom:.85rem">
+                <div style="display:flex;align-items:center;gap:.6rem;min-width:0">
+                  ${teamBadgeHtml(g.home)}
+                  <span style="font-weight:800;font-size:1rem;color:#0f172a">${esc(tm0.name)}</span>
                 </div>
 
-                <div class="sgc-vs">${sc.hasData ? 'FINAL' : 'VS'}</div>
+                <div style="display:flex;align-items:center;gap:.6rem;font-family:var(--font-display);font-size:1.6rem;color:#641B24">
+                  <span>${sc.hasData ? sc.s0 : '-'}</span>
+                  <span style="font-size:1rem;color:#94a3b8">VS</span>
+                  <span>${sc.hasData ? sc.s1 : '-'}</span>
+                </div>
 
-                <div class="sgc-team right" style="--c:${tm1.color}">
-                  <span class="sgc-score" style="margin-right:auto">${sc.hasData ? sc.s1 : '-'}</span>
-                  <span class="sgc-team-name">${esc(tm1.name)}</span>
-                  <span class="sgc-team-dot" style="background:${tm1.color}"></span>
+                <div style="display:flex;align-items:center;gap:.6rem;flex-direction:row-reverse;text-align:right;min-width:0">
+                  ${teamBadgeHtml(g.away)}
+                  <span style="font-weight:800;font-size:1rem;color:#0f172a">${esc(tm1.name)}</span>
                 </div>
               </div>
 
-              <div class="sgc-actions">
-                <button class="b1" data-a="view-stats" data-id="${g.id}" style="padding:6px 14px;font-size:11.5px;font-weight:800;border-radius:8px;background:linear-gradient(135deg,#f97316,#ea580c);border:0;color:#fff;cursor:pointer">
-                  ðŸ“Š Ver Estadísticas (Cuartos y Puntos)
+              <div class="sgc-actions" style="display:flex;gap:.5rem;align-items:center;padding-top:.6rem;border-top:1px dashed #e2e8f0">
+                <button class="lx-btn" data-a="view-stats" data-id="${g.id}">
+                  📊 Ver Estadísticas (Cuartos y Puntos)
                 </button>
                 ${sc.token ? `
-                <a href="/acta/public.html?t=${sc.token}" target="_blank" style="text-decoration:none;display:inline-flex;align-items:center;gap:3px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.35);color:#10b981;padding:5px 10px;border-radius:8px;font-size:11px;font-weight:800">
-                  ⚠️¡ En vivo ↗
+                <a class="lx-btn ghost" href="/acta/public.html?t=${sc.token}" target="_blank">
+                  ⚡ En vivo ↗
                 </a>` : ''}
               </div>
             </div>`;
@@ -4708,9 +5102,9 @@ function renderStats(){
 
   if(!targetSt) {
     el.innerHTML = `
-      <div class="stats-container" style="text-align:center;padding:30px">
-        <button class="cb-btn-ctrl" data-a="stats-back" style="margin-bottom:14px;background:#334155;color:#fff;padding:6px 14px;border-radius:8px;font-weight:700">◀ Volver a todos los partidos</button>
-        <p style="color:#ef4444;font-weight:700">No hay datos registrados aún para este partido.</p>
+      <div class="stats-container" style="text-align:center;padding:30px;background:#fff;border:1px solid #cbd5e1;border-radius:1rem">
+        <button class="lx-btn ghost" data-a="stats-back" style="margin-bottom:14px">◀ Volver a todos los partidos</button>
+        <p style="color:#b91c1c;font-weight:700">No hay datos registrados aún para este partido.</p>
       </div>`;
     return;
   }
@@ -4735,223 +5129,385 @@ function renderStats(){
         t1m: 0,
         t2: 0,
         t3: 0,
-        fouls: nf(D[t].f[p.n]),
-        fDetail: D[t].f[p.n]
+        fouls: (D[t].f[p.n] || []).length,
+        fDetail: D[t].f[p.n] || []
       };
     });
-    return map;
-  });
 
-  (targetSt.events || []).filter(e => !e.void).forEach(e => {
-    if(e.type === 'PT') {
-      const ps = pStats[e.t]?.[e.p];
-      if(ps) {
-        ps.pts += e.v;
-        if(e.v === 1) ps.t1++;
-        if(e.v === 2) ps.t2++;
-        if(e.v === 3) ps.t3++;
+    (targetSt.events || []).forEach(e => {
+      if(e.void || e.t !== t) return;
+      const st = map[e.p];
+      if(!st) return;
+
+      if(e.type === 'PT') {
+        st.pts += e.v;
+        if(e.v === 1) { st.t1++; st.t1m++; }
+        else if(e.v === 2) st.t2++;
+        else if(e.v === 3) st.t3++;
+      } else if(e.type === 'MISS' && e.v === 1) {
+        st.t1m++;
       }
-    } else if(e.type === 'MISS' && e.v === 1) {
-      const ps = pStats[e.t]?.[e.p];
-      if(ps) ps.t1m++;
-    }
+    });
+
+    return Object.values(map);
   });
 
-  const list0 = Object.values(pStats[0]).sort((a,b) => b.pts - a.pts || a.n - b.n);
-  const list1 = Object.values(pStats[1]).sort((a,b) => b.pts - a.pts || a.n - b.n);
-
-  const allPlayers = [
-    ...list0.map(p => ({ ...p, team: tm0.name, color: tm0.color })),
-    ...list1.map(p => ({ ...p, team: tm1.name, color: tm1.color }))
-  ];
-  const mvp = allPlayers.length ? allPlayers.reduce((max, p) => p.pts > max.pts ? p : max, allPlayers[0]) : null;
-  const max3p = allPlayers.length ? allPlayers.reduce((max, p) => p.t3 > max.t3 ? p : max, allPlayers[0]) : null;
-  const top0 = list0[0] || null;
-  const top1 = list1[0] || null;
-
-  const renderTeamBox = (t, list, totalScore) => {
-    const tm = targetSt.teams[t];
+  const quarterRows = periods.map(p => {
+    const pts0 = D[0].per[p] || 0;
+    const pts1 = D[1].per[p] || 0;
+    const tf0 = D[0].tf[p] || 0;
+    const tf1 = D[1].tf[p] || 0;
     return `
-    <div class="stats-card" style="border-top: 3px solid ${tm.color}">
-      <div class="stats-card-title" style="color:${tm.color}">
-        <span>${esc(tm.name)}</span>
-        <span style="margin-left:auto;font-family:var(--font-mono);font-size:1.15em;color:#fff">${totalScore} pts</span>
+      <tr style="border-bottom:1px solid #e2e8f0">
+        <td style="padding:8px 12px;font-weight:800;color:#641B24">${perLabel(p)}</td>
+        <td style="padding:8px 12px;text-align:center;font-weight:700">${pts0}</td>
+        <td style="padding:8px 12px;text-align:center;font-weight:700">${pts1}</td>
+        <td style="padding:8px 12px;text-align:center;color:#64748b">${tf0} / ${tf1}</td>
+      </tr>`;
+  }).join('');
+
+  const renderTable = (t, title, color) => {
+    const rows = pStats[t].map(p => {
+      const ftStr = p.t1m > 0 ? `${p.t1}/${p.t1m}` : '0/0';
+      return `
+        <tr style="border-bottom:1px solid #f1f5f9">
+          <td style="padding:6px 10px;text-align:center">
+            <span style="display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;background:${color};color:#fff;font-weight:800;font-size:12px">${p.n}</span>
+          </td>
+          <td style="padding:6px 10px;font-weight:700;color:#0f172a">${esc(p.name)}${p.cap ? ' (C)' : ''}</td>
+          <td style="padding:6px 10px;text-align:center;font-family:var(--font-display);font-size:1.3rem;color:#641B24">${p.pts}</td>
+          <td style="padding:6px 10px;text-align:center;color:#475569">${p.t2}</td>
+          <td style="padding:6px 10px;text-align:center;color:#475569">${p.t3}</td>
+          <td style="padding:6px 10px;text-align:center;color:#475569">${ftStr}</td>
+          <td style="padding:6px 10px;text-align:center">${p.fouls}</td>
+        </tr>`;
+    }).join('');
+
+    return `
+      <div style="background:#fff;border:1px solid #cbd5e1;border-top:4px solid ${color};border-radius:1rem;padding:1rem;box-shadow:0 1px 3px rgba(0,0,0,0.06)">
+        <div style="display:flex;align-items:center;gap:.6rem;margin-bottom:.75rem">
+          ${teamBadgeHtml(targetSt.teams[t].id || targetSt.teams[t].name)}
+          <h3 style="margin:0;font-family:var(--font-display);font-size:1.5rem;color:#0f172a">${esc(title)}</h3>
+        </div>
+        <div style="overflow-x:auto">
+          <table style="width:100%;border-collapse:collapse;font-size:13px">
+            <thead>
+              <tr style="background:#f8fafc;border-bottom:2px solid #cbd5e1;color:#475569;font-size:11px;text-transform:uppercase">
+                <th style="padding:6px 10px">Nº</th>
+                <th style="padding:6px 10px;text-align:left">Jugador</th>
+                <th style="padding:6px 10px">PTS</th>
+                <th style="padding:6px 10px">2P</th>
+                <th style="padding:6px 10px">3P</th>
+                <th style="padding:6px 10px">TL</th>
+                <th style="padding:6px 10px">F</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      </div>`;
+  };
+
+  el.innerHTML = `
+    <div class="stats-container" style="color:#0f172a">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;flex-wrap:wrap;gap:8px">
+        <button class="lx-btn ghost" data-a="stats-back">◀ Volver a la lista de partidos</button>
+        <span style="font-size:13px;font-weight:700;color:#64748b">Jornada ${esc(targetSt.meta.round || '1')} · ${esc(targetSt.meta.date || '')}</span>
       </div>
-      <div style="display:flex;flex-direction:column;gap:3px">
-        ${list.map(p => {
-          const pct = totalScore > 0 ? Math.round((p.pts / totalScore) * 100) : 0;
-          const isOut = fouledOut(p.fDetail);
-          return `
-          <div class="player-stat-row">
-            <div class="jer" style="width:28px;height:28px;font-size:12px;--c:${tm.color};flex-shrink:0">${p.n}</div>
-            <div class="psr-info">
-              <div class="psr-name">${esc(p.name)}${p.cap ? ' ©' : ''} ${isOut ? '<span style="color:#ef4444;font-size:9.5px">(Eliminado)</span>' : ''}</div>
-              <div class="psr-sub">
-                <span>ðŸŽ¯ 3P: <b>${p.t3}</b> (${p.t3*3}p)</span>
-                <span>ðŸ€ 2P: <b>${p.t2}</b> (${p.t2*2}p)</span>
-                <span>ðŸŽ¯ TL: <b>${p.t1}/${p.t1+p.t1m}</b>${p.t1+p.t1m>0 ? ' ('+Math.round(p.t1/(p.t1+p.t1m)*100)+'%)' : ''}</span>
-                <span style="color:${p.fouls>=4?'#ef4444':'inherit'}">ðŸš© Faltas: <b>${p.fouls}/5</b></span>
-              </div>
-              <div class="psr-bar" title="${pct}% de los puntos del equipo">
-                <div class="psr-bar-fill" style="width:${pct}%;--c:${tm.color}"></div>
-              </div>
+
+      <!-- Marcador -->
+      <div style="background:#fff;border:1px solid #cbd5e1;border-radius:1rem;padding:1.25rem;box-shadow:0 1px 3px rgba(0,0,0,0.06);margin-bottom:1rem">
+        <div style="display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1.5rem">
+          <div style="display:flex;align-items:center;gap:.75rem">
+            ${teamBadgeHtml(tm0.id || tm0.name)}
+            <div>
+              <span style="font-size:11px;font-weight:800;color:#64748b;text-transform:uppercase">Local</span>
+              <div style="font-family:var(--font-display);font-size:1.6rem;color:#0f172a;line-height:1">${esc(tm0.name)}</div>
             </div>
-            <div class="psr-pts">
-              <b>${p.pts}</b>
-              <div style="font-size:8.5px;color:var(--fg-muted)">${pct}% eq.</div>
+          </div>
+
+          <div style="font-family:var(--font-display);font-size:3rem;color:#641B24;text-align:center">
+            ${s0} <span style="font-size:1.4rem;color:#94a3b8">-</span> ${s1}
+          </div>
+
+          <div style="display:flex;align-items:center;gap:.75rem;flex-direction:row-reverse;text-align:right">
+            ${teamBadgeHtml(tm1.id || tm1.name)}
+            <div>
+              <span style="font-size:11px;font-weight:800;color:#64748b;text-transform:uppercase">Visitante</span>
+              <div style="font-family:var(--font-display);font-size:1.6rem;color:#0f172a;line-height:1">${esc(tm1.name)}</div>
             </div>
-          </div>`;
-        }).join('')}
+          </div>
+        </div>
+      </div>
+
+      <!-- Desglose por cuartos -->
+      <div style="background:#fff;border:1px solid #cbd5e1;border-radius:1rem;padding:1rem;box-shadow:0 1px 3px rgba(0,0,0,0.06);margin-bottom:1rem">
+        <h4 style="margin:0 0 .5rem;font-family:var(--font-display);font-size:1.3rem;color:#641B24">Puntuación por Periodos</h4>
+        <div style="overflow-x:auto">
+          <table style="width:100%;border-collapse:collapse;font-size:13px">
+            <thead>
+              <tr style="background:#f8fafc;border-bottom:2px solid #cbd5e1;color:#475569;font-size:11px;text-transform:uppercase">
+                <th style="padding:6px 12px;text-align:left">Periodo</th>
+                <th style="padding:6px 12px;text-align:center">${esc(tm0.name)}</th>
+                <th style="padding:6px 12px;text-align:center">${esc(tm1.name)}</th>
+                <th style="padding:6px 12px;text-align:center">Faltas colectivas</th>
+              </tr>
+            </thead>
+            <tbody>${quarterRows}</tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tablas de Jugadores (2 Columnas) -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,32rem),1fr));gap:1rem">
+        ${renderTable(0, tm0.name, tm0.color || '#15803d')}
+        ${renderTable(1, tm1.name, tm1.color || '#1d4ed8')}
+      </div>
+    </div>`;
+}
+function renderActa(){
+  const D = derive(), m = S.meta || {}, per = Math.max(S.period || 4, 4);
+  const ps = Array.from({length: per}, (_, i) => i + 1);
+  const pn = p => p > 4 ? 'PR' + (p - 4) : 'Q' + p;
+
+  const tl = (t, n) => {
+    let made = 0, att = 0;
+    (S.events || []).forEach(e => {
+      if(!e.void && e.t == t && (n == null || e.p == n) && e.v == 1){
+        if(e.type == 'PT'){ made++; att++; }
+        else if(e.type == 'MISS'){ att++; }
+      }
+    });
+    return att ? `${made}/${att}` : '0/0';
+  };
+
+  const getPointsBreakdown = (t, n) => {
+    let p2 = 0, p3 = 0, ft = 0;
+    (S.events || []).forEach(e => {
+      if(!e.void && e.t == t && e.p == n && e.type == 'PT'){
+        if(e.v == 2) p2++;
+        else if(e.v == 3) p3++;
+        else if(e.v == 1) ft++;
+      }
+    });
+    return { p2, p3, ft };
+  };
+
+  const foulPills = seq => {
+    const arr = [...(seq || [])];
+    while(arr.length < 5) arr.push('');
+    return arr.map(f => {
+      if(!f) return '<span class="af-foul-dot"></span>';
+      const cls = f.startsWith('T') ? 'f-t' : f.startsWith('U') ? 'f-u' : f.startsWith('D') ? 'f-d' : 'f-p';
+      return `<span class="af-foul-dot ${cls}">${esc(f)}</span>`;
+    }).join('');
+  };
+
+  const teamBoxScore = t => {
+    const d = D[t], tm = S.teams[t];
+    const teamColor = tm.color || (t === 0 ? '#15803d' : '#1d4ed8');
+    const badge = teamBadgeHtml(tm.id || tm.name);
+
+    return `
+    <div class="af-boxscore-card" style="--tc:${teamColor}">
+      <div class="af-box-head">
+        <div class="af-box-team">
+          ${badge}
+          <div>
+            <h3>${esc(tm.name)}</h3>
+            <span style="font-size:12px;font-weight:700;color:#64748b;text-transform:uppercase">${t === 0 ? 'Equipo Local' : 'Equipo Visitante'}</span>
+          </div>
+        </div>
+        <div class="af-box-score">${d.score}</div>
+      </div>
+
+      <div class="af-table-wrap">
+        <table class="af-player-table">
+          <thead>
+            <tr>
+              <th style="width:2.5rem">Nº</th>
+              <th class="th-name">Jugador</th>
+              <th>PTS</th>
+              <th>2P</th>
+              <th>3P</th>
+              <th>TL</th>
+              <th>Faltas</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${d.R.map(p => {
+              const pts = d.pts[p.n] || 0;
+              const br = getPointsBreakdown(t, p.n);
+              return `
+              <tr>
+                <td><span class="af-dorsal-pill" style="--tc:${teamColor}">${p.n}</span></td>
+                <td class="td-name">${esc(p.name)}${p.cap ? ' <span style="display:inline-block;padding:1px 4px;font-size:10px;font-weight:800;background:#fef3c7;color:#b45309;border-radius:4px">(C)</span>' : ''}</td>
+                <td><span class="af-pts-badge">${pts}</span></td>
+                <td>${br.p2}</td>
+                <td>${br.p3}</td>
+                <td>${tl(t, p.n)}</td>
+                <td><div class="af-fouls-seq">${foulPills(d.seq[p.n])}</div></td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="af-team-summary">
+        <div>Entrenador: <b>${esc(tm.coach || 'Sin asignar')}</b> (C${d.co.C} B${d.co.B} D${d.co.D})</div>
+        <div>Tiros Libres Eq.: <b>${tl(t, null)}</b></div>
+        <div>Tiempos Muertos: <b>${S.events.filter(e => !e.void && e.type == 'TO' && e.t == t).map(e => pn(e.per) + ' ' + fmt(e.clk)).join(', ') || 'Ninguno'}</b></div>
       </div>
     </div>`;
   };
 
-  el.innerHTML = `
-  <div class="stats-container">
-    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
-      <button class="cb-btn-ctrl" data-a="stats-back" style="background:#334155;color:#fff;padding:6px 14px;font-size:12px;font-weight:800;border-radius:8px;cursor:pointer;display:inline-flex;align-items:center;gap:5px">
-        ◀ Volver a todos los partidos
-      </button>
-      <div style="display:flex;gap:6px">
-        ${(S && S.id == gameId) ? `
-        <button data-a="tab" data-v="match" class="b1" style="min-height:30px;padding:4px 12px;font-size:11px;font-weight:800;border-radius:8px">
-          ▶ Ir a la mesa
-        </button>` : ''}
-        ${targetSt.token ? `
-        <a href="/acta/public.html?t=${targetSt.token}" target="_blank" style="text-decoration:none;display:inline-flex;align-items:center;gap:3px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#10b981;padding:5px 12px;border-radius:8px;font-size:11px;font-weight:800">
-          ⚠️¡ En vivo ↗
-        </a>` : ''}
+  const s0 = D[0].score, s1 = D[1].score;
+  const isLocked = !!S.locked;
+
+  $('#v-acta').innerHTML = `
+  <div class="af-view">
+    <!-- Barra superior de control y acciones -->
+    <div class="af-bar noprint">
+      <div style="display:flex;align-items:center;gap:8px">
+        <span class="af-status ${isLocked ? 'locked' : 'open'}">
+          ${isLocked ? '🔒 ACTA OFICIAL CERRADA' : '📝 ACTA DIGITAL EN PROCESO'}
+        </span>
+        ${S.meta && S.meta.pwaMatchId ? `<span class="lx-pill" style="background:#f1f5f9;color:#334155;border:1px solid #cbd5e1">Partido Web #${S.meta.pwaMatchId}</span>` : ''}
+      </div>
+      <div class="af-actions">
+        <button class="lx-btn" data-a="print">🖨️ Imprimir / PDF</button>
+        <button class="lx-btn ghost" data-a="copy-acta-summary" title="Copiar resumen del partido">📋 Copiar resumen</button>
+        ${S.meta && S.meta.pwaMatchId ? `<a class="lx-btn ghost" href="${PWA_WEB_URL}/partidos/${S.meta.pwaMatchId}" target="_blank" rel="noopener">🔗 Ver en la Web</a>` : ''}
+        ${isLocked ? (isAdmin() ? `<button class="lx-btn warn" data-a="unlock">🔓 Desbloquear acta</button>` : '') : `<button class="lx-btn danger" data-a="lock">🔒 Firmar y Bloquear</button>`}
       </div>
     </div>
 
-    <!-- Hero Resultado Global -->
-    <div class="stats-hero">
-      <div class="stats-hero-team" style="--c:${tm0.color}">
-        <div class="stats-hero-name">${esc(tm0.name)}</div>
-        <div class="stats-hero-score">${s0}</div>
-      </div>
-      
-      <div class="stats-hero-center">
-        <div class="stats-badge-status ${targetSt.locked ? 'final' : targetSt.started ? 'live' : ''}">
-          ${targetSt.locked ? 'FINALIZADO' : targetSt.started ? 'EN JUEGO · ' + (targetSt.period > 4 ? 'PR' + (targetSt.period-4) : 'Q' + targetSt.period) : 'PROGRAMADO'}
+    <!-- Cabecera Oficial del Encuentro (Full width) -->
+    <div class="af-card af-head-banner">
+      <div class="af-head-top">
+        <div>
+          <h1 class="af-title">${esc(m.comp || 'LIGA ELCHE BALONCESTO')}</h1>
+          <div class="af-league-tag">${esc(m.cat || 'Liga Local')} · ACTA DIGITAL OFICIAL DE BALONCESTO</div>
         </div>
-        <div style="font-size:12px;color:var(--fg-muted);font-weight:700">
-          Jornada ${esc(gameMeta?.round || targetSt.meta?.round || '1')} · ${esc(gameMeta?.venue || targetSt.meta?.venue || 'Pabellón')}
+        <div style="text-align:right">
+          <div style="font-family:var(--font-display);font-size:1.6rem;color:#641B24;line-height:1">JORNADA ${esc(m.round || '1')}</div>
+          <div style="font-size:12px;font-weight:700;color:#64748b">Partido Nº ${esc(m.num || '1')}</div>
         </div>
       </div>
 
-      <div class="stats-hero-team" style="--c:${tm1.color}">
-        <div class="stats-hero-name">${esc(tm1.name)}</div>
-        <div class="stats-hero-score">${s1}</div>
+      <div class="af-meta-grid">
+        <div class="af-meta-item">📅 Fecha: <b>${esc(m.date || 'Sin fecha')}</b></div>
+        <div class="af-meta-item">📍 Pabellón: <b>${esc(m.venue || 'Pabellón Municipal')}</b></div>
+        <div class="af-meta-item">⚖️ Árbitros: <b>${esc(m.refs || 'Sin designar')}</b></div>
+        <div class="af-meta-item">✍️ Mesa: <b>${esc(m.table || 'Sin designar')}</b></div>
       </div>
     </div>
 
-    <!-- Parciales por Cuartos -->
-    <div class="stats-card">
-      <h3 class="stats-card-title">ðŸ“Š Evolución del marcador por cuartos</h3>
-      <div style="overflow-x:auto">
-        <table class="quarters-table">
+    <!-- Marcador Central y Progresión por Cuartos -->
+    <div class="af-card af-score-card">
+      <div class="af-board">
+        <div class="af-team">
+          ${teamBadgeHtml(S.teams[0].id || S.teams[0].name)}
+          <div class="af-team-info">
+            <span class="side">Local</span>
+            <span class="name">${esc(S.teams[0].name)}</span>
+          </div>
+        </div>
+        <div class="af-big-score">${s0}</div>
+
+        <div class="af-mid-vs">
+          <span style="font-size:11px;font-weight:800;background:#f1f5f9;border:1px solid #cbd5e1;padding:2px 8px;border-radius:999px;color:#475569">FINAL</span>
+          <span>VS</span>
+        </div>
+
+        <div class="af-big-score">${s1}</div>
+        <div class="af-team away">
+          ${teamBadgeHtml(S.teams[1].id || S.teams[1].name)}
+          <div class="af-team-info">
+            <span class="side">Visitante</span>
+            <span class="name">${esc(S.teams[1].name)}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabla de Progresión -->
+      <div class="af-table-wrap">
+        <table class="af-prog-table">
           <thead>
             <tr>
-              <th style="text-align:left">Equipo</th>
-              ${periods.map(p => `<th>${perLabel(p)}</th>`).join('')}
-              <th style="background:rgba(255,255,255,0.08)">TOTAL</th>
+              <th style="text-align:left;padding-left:1rem">Equipo</th>
+              ${ps.map(p => `<th>${pn(p)}</th>`).join('')}
+              <th>FINAL</th>
+              <th>Faltas Tot.</th>
+              <th>Tiros Libres</th>
             </tr>
           </thead>
           <tbody>
+            ${[0, 1].map(t => `
             <tr>
-              <td class="team-cell" style="color:${tm0.color}">${esc(tm0.name)}</td>
-              ${periods.map(p => {
-                const q0 = D[0].per[p] || 0;
-                const q1 = D[1].per[p] || 0;
-                const win = q0 > q1;
-                return `<td class="${win ? 'quarter-win' : ''}">${q0}</td>`;
-              }).join('')}
-              <td class="tot-cell" style="color:${tm0.color}">${s0}</td>
-            </tr>
-            <tr>
-              <td class="team-cell" style="color:${tm1.color}">${esc(tm1.name)}</td>
-              ${periods.map(p => {
-                const q0 = D[0].per[p] || 0;
-                const q1 = D[1].per[p] || 0;
-                const win = q1 > q0;
-                return `<td class="${win ? 'quarter-win' : ''}">${q1}</td>`;
-              }).join('')}
-              <td class="tot-cell" style="color:${tm1.color}">${s1}</td>
+              <td class="team-cell" style="color:${S.teams[t].color || '#0f172a'}">${esc(S.teams[t].name)}</td>
+              ${ps.map(p => `<td>${D[t].per[p] || 0}</td>`).join('')}
+              <td><b style="font-family:var(--font-display);font-size:1.4rem;color:#641B24">${D[t].score}</b></td>
+              <td>${Object.values(D[t].tf).reduce((a, b) => a + b, 0)}</td>
+              <td>${tl(t, null)}</td>
+            </tr>`).join('')}
+            <tr style="background:#f8fafc;font-size:12px;color:#64748b">
+              <td style="text-align:left;padding-left:1rem;font-weight:700">Faltas colectivas por cuarto</td>
+              ${ps.map(p => `<td>${[0, 1].map(t => D[t].tf[p] || 0).join(' / ')}</td>`).join('')}
+              <td>-</td>
+              <td>-</td>
+              <td>-</td>
             </tr>
           </tbody>
         </table>
       </div>
     </div>
 
-    <!-- Destacados / Líderes -->
-    <div class="stats-card">
-      <h3 class="stats-card-title">â­ Líderes del encuentro</h3>
-      <div class="stats-leaders-grid">
-        ${mvp && mvp.pts > 0 ? `
-        <div class="leader-card" style="--c:${mvp.color}">
-          <div style="font-size:22px">ðŸ‘‘</div>
-          <div>
-            <div style="font-size:9.5px;font-weight:800;letter-spacing:0.05em;color:var(--fg-muted);text-transform:uppercase">MÁXIMO ANOTADOR (MVP)</div>
-            <div style="font-weight:800;font-size:13.5px;color:#fff">#${mvp.n} ${esc(mvp.name)}</div>
-            <div style="font-size:10.5px;color:${mvp.color}">${mvp.team}</div>
-          </div>
-          <div class="leader-pts">${mvp.pts}<small style="display:block;font-size:8.5px;color:var(--fg-muted)">PTS</small></div>
-        </div>` : ''}
+    <!-- Rejilla de Plantillas y Puntos (Ancho Completo, 2 Columnas) -->
+    <div class="af-grid-2cols">
+      ${teamBoxScore(0)}
+      ${teamBoxScore(1)}
+    </div>
 
-        ${max3p && max3p.t3 > 0 ? `
-        <div class="leader-card" style="--c:#f97316">
-          <div style="font-size:22px">ðŸŽ¯</div>
-          <div>
-            <div style="font-size:9.5px;font-weight:800;letter-spacing:0.05em;color:var(--fg-muted);text-transform:uppercase">MÁXIMO TRIPLISTA</div>
-            <div style="font-weight:800;font-size:13.5px;color:#fff">#${max3p.n} ${esc(max3p.name)}</div>
-            <div style="font-size:10.5px;color:${max3p.color}">${max3p.t3} triples (${max3p.t3*3} pts)</div>
-          </div>
-          <div class="leader-pts">${max3p.t3}<small style="display:block;font-size:8.5px;color:var(--fg-muted)">3P</small></div>
-        </div>` : ''}
+    <!-- Observaciones / Protestas -->
+    <div class="af-card">
+      <h3 style="font-family:var(--font-display);font-size:1.4rem;color:#641B24;margin:0 0 .6rem">Observaciones / Incidencias del Encuentro</h3>
+      <textarea id="obs" class="af-obs-area" rows="3" placeholder="Anota aquí cualquier incidencia, lesión, protesta o circunstancia relevante del encuentro..." ${isLocked ? 'disabled' : ''}>${esc(S.obs || '')}</textarea>
+    </div>
 
-        ${top0 && top0.pts > 0 ? `
-        <div class="leader-card" style="--c:${tm0.color}">
-          <div class="jer" style="width:28px;height:28px;font-size:12px;--c:${tm0.color}">${top0.n}</div>
-          <div>
-            <div style="font-size:9.5px;font-weight:800;letter-spacing:0.05em;color:var(--fg-muted);text-transform:uppercase">LÍDER ${esc(tm0.name)}</div>
-            <div style="font-weight:800;font-size:13px;color:#fff">${esc(top0.name)}</div>
-          </div>
-          <div class="leader-pts">${top0.pts}<small style="display:block;font-size:8.5px;color:var(--fg-muted)">PTS</small></div>
-        </div>` : ''}
-
-        ${top1 && top1.pts > 0 ? `
-        <div class="leader-card" style="--c:${tm1.color}">
-          <div class="jer" style="width:28px;height:28px;font-size:12px;--c:${tm1.color}">${top1.n}</div>
-          <div>
-            <div style="font-size:9.5px;font-weight:800;letter-spacing:0.05em;color:var(--fg-muted);text-transform:uppercase">LÍDER ${esc(tm1.name)}</div>
-            <div style="font-weight:800;font-size:13px;color:#fff">${esc(top1.name)}</div>
-          </div>
-          <div class="leader-pts">${top1.pts}<small style="display:block;font-size:8.5px;color:var(--fg-muted)">PTS</small></div>
-        </div>` : ''}
+    <!-- Firmas Digitales -->
+    <div class="af-card">
+      <h3 style="font-family:var(--font-display);font-size:1.4rem;color:#641B24;margin:0 0 .8rem">Firmas Oficiales del Encuentro</h3>
+      <div class="af-sigs-grid">
+        ${[
+          ['scorer', 'Oficial de mesa (Anotador)'],
+          ['referee', 'Árbitro Principal'],
+          ['cap0', 'Capitán (' + esc(S.teams[0].name) + ')'],
+          ['cap1', 'Capitán (' + esc(S.teams[1].name) + ')'],
+          ['coach0', 'Entrenador (' + esc(S.teams[0].name) + ')'],
+          ['coach1', 'Entrenador (' + esc(S.teams[1].name) + ')']
+        ].map(([k, label]) => `
+        <div class="af-sig-card">
+          <div class="af-sig-label">${label}</div>
+          <canvas class="af-sig-canvas" data-sig="${k}"></canvas>
+          ${!isLocked ? `<button class="af-sig-clear noprint" data-sc="${k}">Borrar firma</button>` : '<span style="font-size:11px;color:#059669;font-weight:700">✓ Firmado</span>'}
+        </div>`).join('')}
       </div>
     </div>
-
-    <!-- Puntos de cada jugador (Box Score de Equipos) -->
-    <div class="stats-teams-cols">
-      ${renderTeamBox(0, list0, s0)}
-      ${renderTeamBox(1, list1, s1)}
-    </div>
   </div>`;
+
+  $('#obs').oninput = e => { S.obs = e.target.value; save(); };
+  $$('canvas').forEach(sig);
+  $$('[data-sc]').forEach(b => b.onclick = () => {
+    if(S.locked) return;
+    const c = $(`[data-sig="${b.dataset.sc}"]`);
+    if(c) {
+      c.getContext('2d').clearRect(0, 0, c.width, c.height);
+      delete S.sigs[b.dataset.sc];
+      save();
+    }
+  });
 }
-function renderActa(){const D=derive(),m=S.meta,per=Math.max(S.period,4);
- const ps=Array.from({length:per},(_,i)=>i+1),pn=p=>p>4?'PR'+(p-4):'Q'+p;
- const tl=(t,n)=>{let m=0,a=0;(S.events||[]).forEach(e=>{if(!e.void&&e.t==t&&(n==null||e.p==n)&&e.v==1){if(e.type=='PT'){m++;a++}else if(e.type=='MISS')a++}});return a?`${m}/${a}`:'0/0'};
- const team=t=>{const d=D[t],tm=S.teams[t];return `<h3 style="color:${tm.color}">${esc(tm.name)} â€” ${d.score}</h3><table><tr><th>Dorsal</th><th>Jugador</th><th>Pts</th><th>TL</th><th>Faltas</th></tr>
- ${d.R.map(p=>`<tr><td>${p.n}</td><td>${esc(p.name)}${p.cap?' (C)':''}</td><td>${d.pts[p.n]}</td><td>${tl(t,p.n)}</td><td>${d.seq[p.n].join(' ')}</td></tr>`).join('')}</table>
- <p>Entrenador: ${esc(tm.coach)} (C${d.co.C} B${d.co.B} D${d.co.D}) · Tiros libres eq.: <b>${tl(t,null)}</b> · Tiempos muertos: ${S.events.filter(e=>!e.void&&e.type=='TO'&&e.t==t).map(e=>pn(e.per)+' '+fmt(e.clk)).join(', ')||'â€”'}</p>`};
- $('#v-acta').innerHTML=`<h2>ACTA DE BALONCESTO</h2><p>${esc(m.comp)} · ${esc(m.cat)} · Jornada ${esc(m.round)} · Partido ${esc(m.num)} · ${esc(m.date)} · ${esc(m.venue)}<br>Árbitros: ${esc(m.refs)} · Mesa: ${esc(m.table)}</p>
- <table><tr><th></th>${ps.map(p=>`<th>${pn(p)}</th>`).join('')}<th>Final</th></tr>${[0,1].map(t=>`<tr><td>${esc(S.teams[t].name)}</td>${ps.map(p=>`<td>${D[t].per[p]||0}</td>`).join('')}<td><b>${D[t].score}</b></td></tr>`).join('')}
- <tr><td>Faltas eq.</td>${ps.map(p=>`<td>${[0,1].map(t=>D[t].tf[p]||0).join(' / ')}</td>`).join('')}<td></td></tr></table>${team(0)}${team(1)}
- <h3>Observaciones / protestas</h3><textarea rows="3" id="obs" ${S.locked?'disabled':''}>${esc(S.obs)}</textarea><h3>Firmas</h3>
- <div class="cols">${[['scorer','Anotador'],['referee','Árbitro principal'],['cap0','Capitán '+esc(S.teams[0].name)],['cap1','Capitán '+esc(S.teams[1].name)],['coach0','Entrenador '+esc(S.teams[0].name)],['coach1','Entrenador '+esc(S.teams[1].name)]].map(([k,l])=>`<div>${l}<canvas data-sig="${k}"></canvas><button class="noprint" data-sc="${k}">Borrar</button></div>`).join('')}</div>
- <div class="row noprint"><button data-a="print">ðŸ–¨ Imprimir / PDF (A4)</button><button data-a="mail">âœ‰ Email</button>${S.locked?'<button data-a="unlock">Desbloquear (admin)</button>':'<button data-a="lock">ðŸ”’ Firmar y bloquear</button>'}</div>`;
- $('#obs').oninput=e=>{S.obs=e.target.value;save()};$$('canvas').forEach(sig);$$('[data-sc]').forEach(b=>b.onclick=()=>{if(S.locked)return;const c=$(`[data-sig="${b.dataset.sc}"]`);c.getContext('2d').clearRect(0,0,c.width,c.height);delete S.sigs[b.dataset.sc];save()})}
 function sig(c){c.width=c.clientWidth*2;c.height=180;const x=c.getContext('2d'),k=c.dataset.sig;x.lineWidth=3;x.lineCap='round';let on=0;
  if(S.sigs[k]){const i=new Image();i.onload=()=>x.drawImage(i,0,0,c.width,c.height);i.src=S.sigs[k]}
  const p=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
