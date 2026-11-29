@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
-import { env } from 'cloudflare:workers';
 import { verifyActaRequest } from '../../../lib/acta-auth';
+import { ensureActaTables } from '../../../lib/acta-sync';
+import { getDb } from '../../../lib/runtime';
 
 export const prerender = false;
 
@@ -68,12 +69,15 @@ export const GET: APIRoute = async ({ request, cookies }) => {
 		return json({ error: 'No autenticado' }, 401);
 	}
 
+	await ensureActaTables();
+	const db = getDb();
+
 	const [savedRow, teamsRes, playersRes, matchesRes] = await Promise.all([
-		env.lle_pwa.prepare('SELECT data FROM acta_league WHERE id = 1').first() as Promise<{
+		db.prepare('SELECT data FROM acta_league WHERE id = 1').first() as Promise<{
 			data: string;
 		} | null>,
-		env.lle_pwa.prepare('SELECT id, name, short_name, logo_url FROM teams ORDER BY id ASC').all(),
-		env.lle_pwa
+		db.prepare('SELECT id, name, short_name, logo_url FROM teams ORDER BY id ASC').all(),
+		db
 			.prepare(
 				`SELECT id, team_id, name, number
 				 FROM players
@@ -83,7 +87,7 @@ export const GET: APIRoute = async ({ request, cookies }) => {
 				          name ASC`,
 			)
 			.all(),
-		env.lle_pwa
+		db
 			.prepare(
 				`SELECT m.id, m.week, m.date, m.time, m.home_team_id, m.away_team_id, m.status,
 				        COALESCE(v.name, 'Por determinar') AS venue_name
@@ -212,7 +216,10 @@ export const PUT: APIRoute = async ({ request, cookies }) => {
 		return json({ error: 'JSON inválido' }, 400);
 	}
 
-	await env.lle_pwa
+	await ensureActaTables();
+	const db = getDb();
+
+	await db
 		.prepare(
 			`INSERT INTO acta_league (id, data, updated_at)
 			 VALUES (1, ?, datetime('now'))
