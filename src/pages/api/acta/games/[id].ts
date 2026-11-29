@@ -74,12 +74,9 @@ export const PUT: APIRoute = async ({ params, request, cookies }) => {
 		.first()) as unknown as { id: string; locked: number; match_id: number | null } | null;
 
 	if (existing && existing.locked) {
-		if (auth.user.role !== 'admin') {
-			return json({ error: 'Acta bloqueada' }, 423);
-		}
 		await db
 			.prepare('INSERT INTO acta_audit_log (game_id, username, action) VALUES (?, ?, ?)')
-			.bind(id, auth.user.username, 'Edición de acta bloqueada')
+			.bind(id, auth.user.username, 'Edición de acta finalizada')
 			.run();
 	}
 
@@ -182,9 +179,6 @@ export const DELETE: APIRoute = async ({ params, request, cookies, url }) => {
 
 	if (!liveOnly && !webOnly && auth.user.role !== 'admin') {
 		return json({ error: 'Sin permiso' }, 403);
-	}
-	if ((liveOnly || webOnly) && existing?.locked && auth.user.role !== 'admin') {
-		return json({ error: 'Solo el administrador puede modificar un acta bloqueada' }, 403);
 	}
 
 	if (!webOnly) {
