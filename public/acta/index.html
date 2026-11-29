@@ -3077,7 +3077,7 @@ dialog::backdrop {
   }
 }
 </style>
-<link rel="stylesheet" href="/acta/theme.css?v=3">
+<link rel="stylesheet" href="/acta/theme.css?v=4">
 </head><body>
 <nav class="noprint app-header">
   <div class="ah-inner">
@@ -3531,6 +3531,14 @@ function act(a,d){
     return;
   }
  if(a=='print')return window.print();
+ if(a=='toggle-nav'){
+   matchNavHidden=!matchNavHidden;
+   localStorage.setItem('acta_match_nav_hidden',matchNavHidden?'1':'0');
+   document.body.classList.toggle('nav-hidden',matchNavHidden);
+   const btn=$('#btn-toggle-nav');
+   if(btn)btn.textContent=matchNavHidden?'☰ Menú':'▲ Ocultar menú';
+   return;
+ }
  if(a=='copy-acta-summary'){
    const D=derive(S), m=S.meta||{};
    const maxP=Math.max(4,S.period||1,...(S.ev||[]).map(e=>e.p||1));
@@ -4068,7 +4076,11 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='
 setInterval(()=>{if(!localStorage.tk||!navigator.onLine||LOCAL||!isAdmin())return;pushLeague()},30000);
 
 // ===== Vistas =====
+var matchNavHidden=localStorage.getItem('acta_match_nav_hidden')!=='0';
 function render(){const logged=!!localStorage.tk,t=logged?tab:'login';
+ const inMatch=t=='match'&&!!S&&!!S.started;
+ document.body.classList.toggle('in-match',inMatch);
+ document.body.classList.toggle('nav-hidden',inMatch&&matchNavHidden);
  $$('.tab').forEach(e=>e.classList.toggle('on',e.id=='v-'+t));
  $$('nav [data-v]').forEach(b=>{b.classList.toggle('act',b.dataset.v==t);b.style.display=logged?'':'none'});$('#navx').style.display=logged?'':'none';const br=$('#btn-resync');if(br)br.style.display=(logged&&S)?'inline-flex':'none';
  const msg=m=>$('#v-'+t).innerHTML='<p>'+m+'</p>';
@@ -4582,6 +4594,7 @@ function renderMatch(){
         <button class="mx-btn ${S.arrow == 0 ? 'on' : ''}" data-a="arrow" data-t="0" title="Flecha de posesión alterna (Local)">◀ Saque</button>
         <button class="mx-btn ${S.arrow == 1 ? 'on' : ''}" data-a="arrow" data-t="1" title="Flecha de posesión alterna (Visitante)">Saque ▶</button>
         ${!shotOn ? `<button class="mx-btn" data-a="shotoff" title="Activar y mostrar reloj de posesión 24s">⏱ + 24s</button>` : ''}
+        <button class="mx-btn" id="btn-toggle-nav" data-a="toggle-nav" title="Mostrar u ocultar barra superior">${matchNavHidden ? '☰ Menú' : '▲ Ocultar menú'}</button>
       </div>
     </div>
     <div class="mx-sheets">
