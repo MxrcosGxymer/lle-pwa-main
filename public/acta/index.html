@@ -3592,7 +3592,7 @@ function act(a,d){
    localStorage.setItem('acta_match_nav_hidden',matchNavHidden?'1':'0');
    document.body.classList.toggle('nav-hidden',matchNavHidden);
    const btn=$('#btn-toggle-nav');
-   if(btn)btn.textContent=matchNavHidden?'☰ Menú':'▲ Ocultar menú';
+   if(btn)btn.innerHTML=matchNavHidden?(MX_ICO.menu+'<span>Menú</span>'):(MX_ICO.up+'<span>Ocultar</span>');
    return;
  }
  if(a=='copy-acta-summary'){
@@ -4252,7 +4252,7 @@ function paintClock(){
   if(c) c.classList.toggle('low', S.clock < 60000 && S.clock > 0);
   const b = $('#clkb');
   if(b) {
-    b.textContent = timer ? '⏸ PAUSAR' : '▶ INICIAR';
+    b.innerHTML = timer ? (MX_ICO.pause + '<span>PAUSAR</span>') : (MX_ICO.play + '<span>INICIAR</span>');
     b.className = 'mx-btn-go ' + (timer ? 'running' : 'stopped');
   }
   const clkBox = $('#clk-box');
@@ -4573,6 +4573,20 @@ const ICO = {
   chev: svgI('<path d="m9 18 6-6-6-6"/>'),
   whistle: svgI('<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/>'),
   clip: svgI('<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>')
+};
+const mxSvg = (d, fill) => `<svg class="mx-ico" width="13" height="13" viewBox="0 0 24 24" fill="${fill?'currentColor':'none'}" stroke="${fill?'none':'currentColor'}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const MX_ICO = {
+  play: mxSvg('<polygon points="6 4 20 12 6 20 6 4"/>', true),
+  pause: mxSvg('<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>', true),
+  clock: mxSvg('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9 2h6"/>'),
+  next: mxSvg('<polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/>'),
+  undo: mxSvg('<path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/>'),
+  hist: mxSvg('<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>'),
+  left: mxSvg('<polygon points="15 5 6 12 15 19 15 5"/>', true),
+  right: mxSvg('<polygon points="9 5 18 12 9 19 9 5"/>', true),
+  menu: mxSvg('<line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/>'),
+  up: mxSvg('<polyline points="18 15 12 9 6 15"/>'),
+  shot: mxSvg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')
 };
 
 const DEFAULT_TEAM_LOGOS = {
@@ -5036,15 +5050,29 @@ function renderMatch(){
       </div>
       ${teamBox(1)}
       <div class="mx-controls">
-        <button class="mx-btn-go ${timer ? 'running' : 'stopped'}" id="clkb" data-a="clock">${timer ? '⏸ PAUSAR' : '▶ INICIAR'}</button>
-        <button class="mx-btn" data-a="adj" title="Cambiar tiempo del reloj y duración de periodos">⏱ Tiempo</button>
-        <button class="mx-btn" data-a="next" title="Pasar al siguiente cuarto o prórroga">⏭ Sig. cuarto</button>
-        <button class="mx-btn" data-a="undo" title="Deshacer la última acción">↶ Deshacer</button>
-        <button class="mx-btn" data-a="hist-open" title="Ver historial de jugadas y anular una acción concreta">📋 Historial</button>
-        <button class="mx-btn ${S.arrow == 0 ? 'on' : ''}" data-a="arrow" data-t="0" title="Flecha de posesión alterna (Local)">◀ Saque</button>
-        <button class="mx-btn ${S.arrow == 1 ? 'on' : ''}" data-a="arrow" data-t="1" title="Flecha de posesión alterna (Visitante)">Saque ▶</button>
-        ${!shotOn ? `<button class="mx-btn" data-a="shotoff" title="Activar y mostrar reloj de posesión 24s">⏱ + 24s</button>` : ''}
-        <button class="mx-btn" id="btn-toggle-nav" data-a="toggle-nav" title="Mostrar u ocultar barra superior">${matchNavHidden ? '☰ Menú' : '▲ Ocultar menú'}</button>
+        <div class="mx-ctl-group">
+          <button class="mx-btn-go ${timer ? 'running' : 'stopped'}" id="clkb" data-a="clock">${timer ? (MX_ICO.pause + '<span>PAUSAR</span>') : (MX_ICO.play + '<span>INICIAR</span>')}</button>
+          <div class="mx-seg">
+            <button class="mx-seg-btn" data-a="adj" title="Cambiar tiempo del reloj y duración de periodos">${MX_ICO.clock}<span>Tiempo</span></button>
+            <button class="mx-seg-btn" data-a="next" title="Pasar al siguiente cuarto o prórroga">${MX_ICO.next}<span>Sig. cuarto</span></button>
+          </div>
+        </div>
+
+        <div class="mx-seg mx-seg-pos" role="group" aria-label="Flecha de posesión alterna">
+          <button class="mx-seg-btn ${S.arrow == 0 ? 'on' : ''}" data-a="arrow" data-t="0" title="Saque Local">${MX_ICO.left}<span class="mx-pos-side">Local</span></button>
+          <span class="mx-pos-lbl">SAQUE</span>
+          <button class="mx-seg-btn ${S.arrow == 1 ? 'on' : ''}" data-a="arrow" data-t="1" title="Saque Visitante"><span class="mx-pos-side">Visit.</span>${MX_ICO.right}</button>
+        </div>
+
+        <div class="mx-seg">
+          <button class="mx-seg-btn" data-a="undo" title="Deshacer la última acción">${MX_ICO.undo}<span>Deshacer</span></button>
+          <button class="mx-seg-btn" data-a="hist-open" title="Ver historial de jugadas para editar o anular">${MX_ICO.hist}<span>Historial</span>${(S.events||[]).filter(e=>!e.void).length ? `<em class="mx-hist-cnt">${(S.events||[]).filter(e=>!e.void).length}</em>` : ''}</button>
+        </div>
+
+        <div class="mx-ctl-group mx-ctl-util">
+          ${!shotOn ? `<button class="mx-btn mx-btn-shot" data-a="shotoff" title="Activar y mostrar reloj de posesión 24s">${MX_ICO.shot}<span>+ 24s</span></button>` : ''}
+          <button class="mx-btn mx-btn-util" id="btn-toggle-nav" data-a="toggle-nav" title="Mostrar u ocultar barra superior">${matchNavHidden ? (MX_ICO.menu + '<span>Menú</span>') : (MX_ICO.up + '<span>Ocultar</span>')}</button>
+        </div>
       </div>
     </div>
     <div class="mx-sheets">
