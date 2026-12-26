@@ -5064,12 +5064,8 @@ function renderMatch(){
           <button class="mx-seg-btn ${S.arrow == 1 ? 'on' : ''}" data-a="arrow" data-t="1" title="Saque Visitante"><span class="mx-pos-side">Visit.</span>${MX_ICO.right}</button>
         </div>
 
-        <div class="mx-seg">
-          <button class="mx-seg-btn" data-a="undo" title="Deshacer la última acción">${MX_ICO.undo}<span>Deshacer</span></button>
-          <button class="mx-seg-btn" data-a="hist-open" title="Ver historial de jugadas para editar o anular">${MX_ICO.hist}<span>Historial</span>${(S.events||[]).filter(e=>!e.void).length ? `<em class="mx-hist-cnt">${(S.events||[]).filter(e=>!e.void).length}</em>` : ''}</button>
-        </div>
-
         <div class="mx-ctl-group mx-ctl-util">
+          <button class="mx-btn" data-a="hist-open" title="Ver historial de jugadas para editar o anular">${MX_ICO.hist}<span>Historial</span>${(S.events||[]).filter(e=>!e.void).length ? `<em class="mx-hist-cnt">${(S.events||[]).filter(e=>!e.void).length}</em>` : ''}</button>
           ${!shotOn ? `<button class="mx-btn mx-btn-shot" data-a="shotoff" title="Activar y mostrar reloj de posesión 24s">${MX_ICO.shot}<span>+ 24s</span></button>` : ''}
           <button class="mx-btn mx-btn-util" id="btn-toggle-nav" data-a="toggle-nav" title="Mostrar u ocultar barra superior">${matchNavHidden ? (MX_ICO.menu + '<span>Menú</span>') : (MX_ICO.up + '<span>Ocultar</span>')}</button>
         </div>
