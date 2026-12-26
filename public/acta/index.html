@@ -3843,11 +3843,12 @@ function act(a,d){
  }
  if(a=='hist-open'){
    if(!S) return;
+   histEdit = null;
    renderHistDialog();
    openDlg('#hist-dialog');
    return;
  }
- if(a=='hist-close'){ closeDlg('#hist-dialog'); return; }
+ if(a=='hist-close'){ histEdit = null; closeDlg('#hist-dialog'); return; }
  if(a=='hist-filter'){
    histFilter = d.f || 'all';
    renderHistDialog();
@@ -3858,11 +3859,62 @@ function act(a,d){
    renderHistDialog();
    return;
  }
+ if(a=='hist-edit'){
+   if(!S) return;
+   const ev = (S.events || []).find(x => String(x.id) === String(d.id));
+   if(!ev) return;
+   histEdit = { id: ev.id, t: ev.t, p: ev.p, type: ev.type, v: ev.v, per: ev.per || 1 };
+   renderHistDialog();
+   return;
+ }
+ if(a=='hist-edit-cancel'){
+   histEdit = null;
+   renderHistDialog();
+   return;
+ }
+ if(a=='hist-edit-team'){
+   if(!histEdit) return;
+   const nt = +d.t;
+   if(histEdit.t !== nt){
+     histEdit.t = nt;
+     if(histEdit.p !== 'coach'){
+       const r = roster(nt);
+       histEdit.p = r.length ? r[0].n : histEdit.p;
+     }
+   }
+   renderHistDialog();
+   return;
+ }
+ if(a=='hist-edit-val'){
+   if(!histEdit) return;
+   histEdit.type = d.type;
+   histEdit.v = (d.type === 'FOUL') ? d.v : (+d.v);
+   renderHistDialog();
+   return;
+ }
+ if(a=='hist-edit-save'){
+   if(!S || !histEdit) return;
+   const ev = (S.events || []).find(x => String(x.id) === String(histEdit.id));
+   if(!ev) return;
+   const pVal = $('#he-player')?.value;
+   const perVal = parseInt($('#he-per')?.value, 10) || ev.per || 1;
+   ev.t = histEdit.t;
+   ev.p = (pVal === 'coach') ? 'coach' : (+pVal);
+   ev.type = histEdit.type;
+   ev.v = histEdit.v;
+   ev.per = perVal;
+   histEdit = null;
+   $('#v-acta').innerHTML = '';
+   save(); renderMatch(); renderHistDialog();
+   toast('✓ Jugada actualizada');
+   return;
+ }
  if(a=='hist-void' || a=='hist-restore'){
    if(!S) return;
    const ev = (S.events || []).find(x => String(x.id) === String(d.id));
    if(!ev) return;
    ev.void = (a === 'hist-void');
+   if(histEdit && String(histEdit.id) === String(ev.id)) histEdit = null;
    $('#v-acta').innerHTML = '';
    save(); renderMatch(); renderHistDialog();
    toast(ev.void ? '✕ Jugada anulada' : '↺ Jugada restaurada');
@@ -4283,7 +4335,7 @@ setInterval(()=>{if(!localStorage.tk||!navigator.onLine||LOCAL||!isAdmin())retur
 
 // ===== Vistas =====
 var matchNavHidden=localStorage.getItem('acta_match_nav_hidden')!=='0';
-let lateTeam = null, histFilter = 'all', histShowVoid = false, wakeLockSentinel = null;
+let lateTeam = null, histFilter = 'all', histShowVoid = false, histEdit = null, wakeLockSentinel = null;
 function openDlg(sel){
   const dlg = $(sel);
   if(!dlg) return;
@@ -4393,16 +4445,79 @@ function renderHistDialog(){
   lEl.innerHTML = evs.map(e => {
     const perTxt = e.per > 4 ? 'PR' + (e.per - 4) : 'Q' + (e.per || 1);
     const col = (S.teams[e.t] && S.teams[e.t].color) || '#94a3b8';
+    const editable = !e.void && (e.type === 'PT' || e.type === 'MISS' || e.type === 'FOUL');
+    const isEditing = histEdit && String(histEdit.id) === String(e.id);
+    let editHtml = '';
+    if(isEditing){
+      const isFoul = histEdit.type === 'FOUL';
+      const isCoach = histEdit.p === 'coach';
+      const plList = roster(histEdit.t);
+      const maxPer = Math.max(4, S.period || 4, histEdit.per || 1);
+      const valBtns = isFoul
+        ? (isCoach
+            ? [['C','Entr. C'],['B','Banq. B'],['D','Desc. D']]
+            : [['P','Personal P'],['T1','Técn. T1'],['T2','Técn. T2'],['U','Antid. U'],['F','Flagr. F'],['D','Desc. D']]
+          ).map(([code, lbl]) => `<button type="button" class="he-pill ${histEdit.v===code?'on':''}" data-a="hist-edit-val" data-type="FOUL" data-v="${code}">${lbl}</button>`).join('')
+        : [
+            ['PT', 1, 'TL ✓ (+1)'],
+            ['MISS', 1, 'TL ✕'],
+            ['PT', 2, '+2 pts'],
+            ['PT', 3, '+3 pts']
+          ].map(([tp, val, lbl]) => `<button type="button" class="he-pill ${histEdit.type===tp&&histEdit.v==val?'on':''}" data-a="hist-edit-val" data-type="${tp}" data-v="${val}">${lbl}</button>`).join('');
+
+      editHtml = `
+      <div class="hist-edit-box">
+        <div class="he-row">
+          <button type="button" class="he-team ${histEdit.t===0?'on':''}" style="--tc:${S.teams[0].color||'#641B24'}" data-a="hist-edit-team" data-t="0">${esc(S.teams[0].name)}</button>
+          <button type="button" class="he-team ${histEdit.t===1?'on':''}" style="--tc:${S.teams[1].color||'#1d4ed8'}" data-a="hist-edit-team" data-t="1">${esc(S.teams[1].name)}</button>
+        </div>
+        <div class="he-row">
+          <select id="he-player" class="he-sel" style="flex:1">
+            ${plList.map(p => `<option value="${p.n}" ${String(histEdit.p)===String(p.n)?'selected':''}>#${p.n} ${esc(p.name)}</option>`).join('')}
+            ${isFoul ? `<option value="coach" ${isCoach?'selected':''}>Entrenador / Banquillo</option>` : ''}
+          </select>
+          <select id="he-per" class="he-sel" style="width:74px">
+            ${Array.from({length: maxPer}, (_, i) => i + 1).map(p => `<option value="${p}" ${histEdit.per==p?'selected':''}>${p>4?'PR'+(p-4):'Q'+p}</option>`).join('')}
+          </select>
+        </div>
+        <div class="he-pills">${valBtns}</div>
+        <div class="he-actions">
+          <button type="button" class="he-btn cancel" data-a="hist-edit-cancel">Cancelar</button>
+          <button type="button" class="he-btn save" data-a="hist-edit-save">✓ Guardar</button>
+        </div>
+      </div>`;
+    }
     return `
-    <div class="hist-row ${e.void ? 'is-void' : ''}">
-      <span class="hist-time">${perTxt} ${fmt(e.clk || 0)}</span>
-      <span class="hist-dot" style="background:${col}"></span>
-      <span class="hist-desc" title="${esc(describeEvent(e))}">${esc(describeEvent(e))}</span>
-      ${e.void
-        ? `<button type="button" class="hist-act restore" data-a="hist-restore" data-id="${e.id}">↺ Restaurar</button>`
-        : `<button type="button" class="hist-act" data-a="hist-void" data-id="${e.id}">✕ Anular</button>`}
+    <div class="hist-item">
+      <div class="hist-row ${e.void ? 'is-void' : ''} ${isEditing ? 'is-editing' : ''}">
+        <span class="hist-time">${perTxt} ${fmt(e.clk || 0)}</span>
+        <span class="hist-dot" style="background:${col}"></span>
+        <span class="hist-desc" title="${esc(describeEvent(e))}">${esc(describeEvent(e))}</span>
+        <div class="hist-btns">
+          ${editable ? `<button type="button" class="hist-act edit" data-a="hist-edit" data-id="${e.id}" title="Editar jugada">✎</button>` : ''}
+          ${e.void
+            ? `<button type="button" class="hist-act restore" data-a="hist-restore" data-id="${e.id}" title="Restaurar jugada">↺</button>`
+            : `<button type="button" class="hist-act" data-a="hist-void" data-id="${e.id}" title="Anular jugada">✕</button>`}
+        </div>
+      </div>
+      ${editHtml}
     </div>`;
   }).join('');
+  const hePl = $('#he-player'), hePer = $('#he-per');
+  if(hePl && histEdit){
+    hePl.onchange = () => {
+      const wasCoach = histEdit.p === 'coach';
+      histEdit.p = hePl.value === 'coach' ? 'coach' : (+hePl.value);
+      const nowCoach = histEdit.p === 'coach';
+      if(histEdit.type === 'FOUL' && wasCoach !== nowCoach){
+        histEdit.v = nowCoach ? 'C' : 'P';
+        renderHistDialog();
+      }
+    };
+  }
+  if(hePer && histEdit){
+    hePer.onchange = () => { histEdit.per = parseInt(hePer.value, 10) || 1; };
+  }
 }
 
 function render(){const logged=!!localStorage.tk,t=logged?tab:'login';

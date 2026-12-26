@@ -858,13 +858,29 @@ body.nav-hidden nav.app-header { display: none !important; }
 .hist-filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; align-items: center; }
 .hist-fbtn { background: rgba(255,255,255,.08); color: #cbd5e1; border: 1px solid rgba(255,255,255,.14); border-radius: 999px; padding: 4px 10px; font-size: .75rem; font-weight: 700; min-height: 0; cursor: pointer; }
 .hist-fbtn.on { background: #641B24; color: #fff; border-color: #9f2d3b; }
+.hist-item { display: flex; flex-direction: column; gap: 6px; }
 .hist-row { display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: 10px; padding: 7px 10px; font-size: .82rem; }
+.hist-row.is-editing { border-color: #f59e0b; background: rgba(245,158,11,.12); }
 .hist-row.is-void { opacity: .48; text-decoration: line-through; }
 .hist-time { font-family: var(--font-mono); font-size: .72rem; color: #94a3b8; white-space: nowrap; flex: none; }
 .hist-dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
 .hist-desc { flex: 1; color: #f1f5f9; font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.hist-act { background: rgba(239,68,68,.18); color: #fca5a5; border: 1px solid rgba(239,68,68,.4); border-radius: 7px; padding: 4px 9px; font-size: .72rem; font-weight: 800; min-height: 0; cursor: pointer; flex: none; }
+.hist-btns { display: flex; gap: 5px; flex: none; }
+.hist-act { background: rgba(239,68,68,.18); color: #fca5a5; border: 1px solid rgba(239,68,68,.4); border-radius: 7px; padding: 4px 9px; font-size: .74rem; font-weight: 800; min-height: 0; cursor: pointer; flex: none; }
+.hist-act.edit { background: rgba(245,158,11,.18); color: #fcd34d; border-color: rgba(245,158,11,.45); }
 .hist-act.restore { background: rgba(16,185,129,.18); color: #6ee7b7; border-color: rgba(16,185,129,.4); }
+.hist-edit-box { background: #1e293b; border: 1px solid rgba(245,158,11,.45); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+.he-row { display: flex; gap: 6px; align-items: center; }
+.he-team { flex: 1; background: rgba(255,255,255,.07); color: #cbd5e1; border: 1px solid rgba(255,255,255,.15); border-radius: 8px; padding: 6px 8px; font-size: .76rem; font-weight: 800; min-height: 0; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.he-team.on { background: var(--tc, #641B24); color: #fff; border-color: rgba(255,255,255,.35); }
+.he-sel { background: #0f172a; color: #f8fafc; border: 1px solid rgba(255,255,255,.2); border-radius: 8px; padding: 6px 8px; font-size: .8rem; font-weight: 700; min-height: 34px; }
+.he-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+.he-pill { background: rgba(255,255,255,.08); color: #e2e8f0; border: 1px solid rgba(255,255,255,.18); border-radius: 8px; padding: 5px 10px; font-size: .75rem; font-weight: 800; min-height: 0; cursor: pointer; }
+.he-pill.on { background: #f59e0b; color: #111827; border-color: #fbbf24; }
+.he-actions { display: flex; justify-content: flex-end; gap: 6px; }
+.he-btn { border: 0; border-radius: 8px; padding: 6px 12px; font-size: .76rem; font-weight: 800; min-height: 0; cursor: pointer; }
+.he-btn.cancel { background: #334155; color: #fff; }
+.he-btn.save { background: #10b981; color: #fff; }
 
 /* ===== PDF / IMPRESIÓN EN 1 HOJA A4 LIMPIA Y PROFESIONAL ===== */
 @page {
