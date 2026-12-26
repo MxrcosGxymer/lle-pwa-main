@@ -3094,29 +3094,38 @@ dialog::backdrop {
     <button data-a="sub-cancel" style="background:#334155;color:#fff;min-height:42px;padding:8px 20px;border-radius:12px;font-weight:700">Cancelar</button>
   </div>
 </dialog>
-<dialog id="fd" style="max-width:540px;width:92%;background:#111827;border:1px solid rgba(255,255,255,0.18);border-radius:20px;padding:22px;color:#fff;box-shadow:0 25px 60px rgba(0,0,0,0.85)">
-  <h3 id="fd-title" style="margin-top:0;display:flex;align-items:center;gap:8px">🚩 Tipo de falta</h3>
-  <div id="fbtn" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0"></div>
-  <div style="display:flex;justify-content:flex-end">
-    <button data-a="fcancel" style="background:#334155;color:#fff;min-height:38px;padding:6px 18px;border-radius:10px;font-weight:700">Cancelar</button>
+<dialog id="fd" class="mx-dlg" style="max-width:540px">
+  <div class="mx-dlg-head">
+    <h3 id="fd-title" class="mx-dlg-title">Tipo de falta</h3>
+    <button type="button" class="mx-dlg-x" data-a="fcancel" aria-label="Cerrar">✕</button>
+  </div>
+  <div id="fbtn" class="fbtn-grid"></div>
+  <div class="mx-dlg-foot">
+    <button type="button" class="dlg-btn-cancel" data-a="fcancel">Cancelar</button>
   </div>
 </dialog>
-<dialog id="tl-dialog" style="max-width:460px;width:92%;background:#111827;border:1px solid rgba(255,255,255,0.18);border-radius:20px;padding:22px;color:#fff;box-shadow:0 25px 60px rgba(0,0,0,0.85)">
-  <h3 id="tl-title" style="margin-top:0;display:flex;align-items:center;gap:8px">🎯 Tiros Libres</h3>
-  <div style="font-size:12px;color:var(--fg-muted);font-weight:700;margin-bottom:8px">¿Cuántos tiros libres tira?</div>
-  <div id="tl-counts" style="display:flex;gap:8px;margin-bottom:14px">
-    <button class="tl-cnt-btn" data-a="tl-cnt" data-c="1">1 Tiro</button>
-    <button class="tl-cnt-btn on" data-a="tl-cnt" data-c="2">2 Tiros</button>
-    <button class="tl-cnt-btn" data-a="tl-cnt" data-c="3">3 Tiros</button>
+<dialog id="tl-dialog" class="mx-dlg" style="max-width:460px">
+  <div class="mx-dlg-head">
+    <h3 id="tl-title" class="mx-dlg-title">Tiros Libres</h3>
+    <button type="button" class="mx-dlg-x" data-a="tl-cancel" aria-label="Cerrar">✕</button>
   </div>
-  <div id="tl-shots" style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px"></div>
-  <div style="display:flex;justify-content:flex-end;gap:10px">
-    <button data-a="tl-cancel" style="background:#334155;color:#fff;min-height:40px;padding:8px 18px;border-radius:10px;font-weight:700">Cancelar</button>
-    <button id="tl-confirm-btn" data-a="tl-confirm" style="background:linear-gradient(135deg,#10b981,#059669);color:#fff;min-height:40px;padding:8px 20px;border-radius:10px;font-weight:800;border:0">✓ Confirmar</button>
+  <div class="mx-dlg-sub">¿Cuántos tiros libres tira?</div>
+  <div id="tl-counts" class="tl-counts-row">
+    <button type="button" class="tl-cnt-btn" data-a="tl-cnt" data-c="1">1 Tiro</button>
+    <button type="button" class="tl-cnt-btn on" data-a="tl-cnt" data-c="2">2 Tiros</button>
+    <button type="button" class="tl-cnt-btn" data-a="tl-cnt" data-c="3">3 Tiros</button>
+  </div>
+  <div id="tl-shots" class="tl-shots-col"></div>
+  <div class="mx-dlg-foot">
+    <button type="button" class="dlg-btn-cancel" data-a="tl-cancel">Cancelar</button>
+    <button type="button" id="tl-confirm-btn" class="dlg-btn-primary" data-a="tl-confirm">Confirmar</button>
   </div>
 </dialog>
-<dialog id="clk-dialog" style="max-width:460px;width:92%;background:#111827;border:1px solid rgba(255,255,255,0.18);border-radius:20px;padding:22px;color:#fff;box-shadow:0 25px 60px rgba(0,0,0,0.85);overflow-y:auto">
-  <h3 style="margin-top:0;margin-bottom:12px;display:flex;align-items:center;gap:8px">⏱ Ajustar Tiempo</h3>
+<dialog id="clk-dialog" class="mx-dlg" style="max-width:460px;overflow-y:auto">
+  <div class="mx-dlg-head">
+    <h3 class="mx-dlg-title"><svg class="mx-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9 2h6"/></svg> Ajustar Tiempo</h3>
+    <button type="button" class="mx-dlg-x" data-a="clk-cancel" aria-label="Cerrar">✕</button>
+  </div>
   <div class="clk-inputs-row">
     <div class="clk-field">
       <label for="clk-min">Minutos</label>
@@ -3136,7 +3145,7 @@ dialog::backdrop {
     <button type="button" class="clk-step-btn" data-a="clk-step" data-v="10">+10s</button>
     <button type="button" class="clk-step-btn" data-a="clk-step" data-v="60">+1m</button>
   </div>
-  <div style="font-size:11px;font-weight:800;color:var(--fg-muted);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px">Tiempos rápidos</div>
+  <div class="mx-dlg-sub">Tiempos rápidos</div>
   <div class="clk-presets-grid">
     <button type="button" class="clk-preset-btn" data-a="clk-preset" data-m="20" data-s="0">20:00</button>
     <button type="button" class="clk-preset-btn" data-a="clk-preset" data-m="15" data-s="0">15:00</button>
@@ -3148,54 +3157,49 @@ dialog::backdrop {
     <button type="button" class="clk-preset-btn" data-a="clk-preset" data-m="1" data-s="0">01:00</button>
   </div>
   <div class="clk-dur-box">
-    <div style="font-size:11px;font-weight:800;color:var(--fg-muted);text-transform:uppercase;letter-spacing:0.06em">Duración por defecto de los periodos</div>
+    <div class="mx-dlg-sub" style="margin:0">Duración por defecto de los periodos</div>
     <div class="clk-dur-row">
       <label class="clk-dur-field"><span>Cuarto (min)</span><input id="clk-qmin" class="clk-dur-input" type="number" inputmode="numeric" min="1" max="99" value="10"></label>
       <label class="clk-dur-field"><span>Prórroga (min)</span><input id="clk-otmin" class="clk-dur-input" type="number" inputmode="numeric" min="1" max="60" value="5"></label>
     </div>
   </div>
-  <div style="display:flex;justify-content:flex-end;gap:10px">
-    <button type="button" data-a="clk-cancel" style="background:#334155;color:#fff;min-height:40px;padding:8px 18px;border-radius:10px;font-weight:700">Cancelar</button>
-    <button type="button" data-a="clk-confirm" style="background:linear-gradient(135deg,#10b981,#059669);color:#fff;min-height:40px;padding:8px 20px;border-radius:10px;font-weight:800;border:0">✓ Aplicar tiempo</button>
+  <div class="mx-dlg-foot">
+    <button type="button" class="dlg-btn-cancel" data-a="clk-cancel">Cancelar</button>
+    <button type="button" class="dlg-btn-primary" data-a="clk-confirm">Aplicar tiempo</button>
   </div>
 </dialog>
-<dialog id="to-dialog" style="max-width:440px;width:92%;background:linear-gradient(145deg,#0f172a,#090d16);border:2px solid rgba(249,115,22,0.4);border-radius:24px;padding:24px;color:#fff;box-shadow:0 25px 70px rgba(0,0,0,0.9);text-align:center">
-  <div style="font-size:12px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:#f97316;margin-bottom:6px">⏱ TIEMPO MUERTO FIBA</div>
-  <h2 id="to-team-name" style="margin:0 0 16px;font-size:1.4em">Equipo</h2>
-  
-  <div style="position:relative;width:150px;height:150px;margin:0 auto 16px;display:grid;place-items:center">
+<dialog id="to-dialog" class="mx-dlg mx-dlg-to" style="max-width:420px;text-align:center">
+  <div class="to-kicker">TIEMPO MUERTO FIBA</div>
+  <h2 id="to-team-name" class="to-team-title">Equipo</h2>
+  <div class="to-ring-wrap">
     <svg style="position:absolute;inset:0;transform:rotate(-90deg)" width="150" height="150">
-      <circle cx="75" cy="75" r="65" stroke="rgba(255,255,255,0.08)" stroke-width="8" fill="none"/>
-      <circle id="to-ring" cx="75" cy="75" r="65" stroke="#f97316" stroke-width="8" stroke-linecap="round" stroke-dasharray="408.4" stroke-dashoffset="0" fill="none" style="transition:stroke-dashoffset 0.25s linear"/>
+      <circle cx="75" cy="75" r="65" stroke="#e2e8f0" stroke-width="8" fill="none"/>
+      <circle id="to-ring" cx="75" cy="75" r="65" stroke="#641B24" stroke-width="8" stroke-linecap="round" stroke-dasharray="408.4" stroke-dashoffset="0" fill="none" style="transition:stroke-dashoffset 0.25s linear,stroke 0.2s"/>
     </svg>
     <div style="text-align:center;position:relative;z-index:1">
-      <div id="to-num" style="font-family:var(--font-mono);font-size:52px;font-weight:900;line-height:1;color:#fff">60</div>
-      <div id="to-status-text" style="font-size:11px;font-weight:700;color:var(--fg-muted);margin-top:4px">segundos</div>
+      <div id="to-num" class="to-num">60</div>
+      <div id="to-status-text" class="to-unit">segundos</div>
     </div>
   </div>
-
-  <div id="to-alert-box" style="font-size:13px;font-weight:800;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,0.06);margin-bottom:16px;color:#94a3b8">
-    Tiempo de banquillo
+  <div id="to-alert-box" class="to-alert-box">Tiempo muerto en curso</div>
+  <div class="to-controls-row">
+    <button type="button" id="to-btn-pause" class="clk-step-btn" data-a="to-pause">⏸ Pausar</button>
+    <button type="button" class="clk-step-btn" data-a="to-adj" data-v="10">+10s</button>
+    <button type="button" class="clk-step-btn" data-a="to-adj" data-v="-10">-10s</button>
   </div>
-
-  <div style="display:flex;gap:8px;justify-content:center;margin-bottom:14px">
-    <button id="to-btn-pause" data-a="to-pause" style="background:#334155;color:#fff;min-height:36px;padding:6px 14px;border-radius:10px;font-size:12px;font-weight:700">⏸ Pausar</button>
-    <button data-a="to-adj" data-v="10" style="background:rgba(255,255,255,0.08);color:#fff;min-height:36px;padding:6px 12px;border-radius:10px;font-size:12px;font-weight:700">+10s</button>
-    <button data-a="to-adj" data-v="-10" style="background:rgba(255,255,255,0.08);color:#fff;min-height:36px;padding:6px 12px;border-radius:10px;font-size:12px;font-weight:700">-10s</button>
-  </div>
-
   <div style="display:flex;justify-content:center">
-    <button data-a="to-close" style="background:linear-gradient(135deg,#10b981,#059669);color:#fff;min-height:44px;padding:8px 24px;border-radius:12px;font-weight:800;font-size:14px;border:0;box-shadow:0 4px 16px rgba(16,185,129,0.4)">
-      ▶ Reanudar partido
-    </button>
+    <button type="button" class="dlg-btn-primary" data-a="to-close" style="width:100%;justify-content:center">▶ Reanudar partido</button>
   </div>
 </dialog>
-<dialog id="shot-dialog" style="max-width:420px;width:92%;background:#111827;border:1px solid rgba(255,255,255,0.18);border-radius:20px;padding:22px;color:#fff;box-shadow:0 25px 60px rgba(0,0,0,0.85)">
-  <h3 style="margin-top:0;margin-bottom:12px;display:flex;align-items:center;gap:8px">⏱ Ajustar Posesión (24s)</h3>
+<dialog id="shot-dialog" class="mx-dlg" style="max-width:420px">
+  <div class="mx-dlg-head">
+    <h3 class="mx-dlg-title"><svg class="mx-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Ajustar Posesión (24s)</h3>
+    <button type="button" class="mx-dlg-x" data-a="shot-cancel" aria-label="Cerrar">✕</button>
+  </div>
   <div class="clk-inputs-row" style="margin-bottom:12px">
-    <div class="clk-field" style="max-width:140px">
+    <div class="clk-field" style="max-width:150px">
       <label for="shot-sec">Segundos (0–24)</label>
-      <input id="shot-sec" class="clk-num-input" type="number" inputmode="numeric" min="0" max="24" value="24" style="color:#fcd34d">
+      <input id="shot-sec" class="clk-num-input" type="number" inputmode="numeric" min="0" max="24" value="24">
     </div>
   </div>
   <div class="clk-steps-grid" style="grid-template-columns:repeat(4,1fr)">
@@ -3204,7 +3208,7 @@ dialog::backdrop {
     <button type="button" class="clk-step-btn" data-a="shot-step" data-v="1">+1s</button>
     <button type="button" class="clk-step-btn" data-a="shot-step" data-v="5">+5s</button>
   </div>
-  <div style="font-size:11px;font-weight:800;color:var(--fg-muted);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px">Accesos rápidos</div>
+  <div class="mx-dlg-sub">Accesos rápidos</div>
   <div class="clk-presets-grid" style="grid-template-columns:repeat(5,1fr)">
     <button type="button" class="clk-preset-btn" data-a="shot-preset" data-s="24">24s</button>
     <button type="button" class="clk-preset-btn" data-a="shot-preset" data-s="14">14s</button>
@@ -3212,30 +3216,30 @@ dialog::backdrop {
     <button type="button" class="clk-preset-btn" data-a="shot-preset" data-s="5">5s</button>
     <button type="button" class="clk-preset-btn" data-a="shot-preset" data-s="0">0s</button>
   </div>
-  <div style="display:flex;justify-content:flex-end;gap:10px">
-    <button type="button" data-a="shot-cancel" style="background:#334155;color:#fff;min-height:40px;padding:8px 18px;border-radius:10px;font-weight:700">Cancelar</button>
-    <button type="button" data-a="shot-confirm" style="background:linear-gradient(135deg,#f59e0b,#d97706);color:#111827;min-height:40px;padding:8px 20px;border-radius:10px;font-weight:800;border:0">✓ Aplicar</button>
+  <div class="mx-dlg-foot">
+    <button type="button" class="dlg-btn-cancel" data-a="shot-cancel">Cancelar</button>
+    <button type="button" class="dlg-btn-primary" data-a="shot-confirm">Aplicar</button>
   </div>
 </dialog>
-<dialog id="late-dialog" style="max-width:480px;width:92%;max-height:86dvh;background:#111827;border:1px solid rgba(255,255,255,0.18);border-radius:20px;padding:20px;color:#fff;box-shadow:0 25px 60px rgba(0,0,0,0.85);flex-direction:column">
-  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px">
-    <h3 id="late-title" style="margin:0;display:flex;align-items:center;gap:8px">➕ Añadir jugador al partido</h3>
-    <button type="button" data-a="late-close" style="background:rgba(255,255,255,0.1);color:#fff;min-height:32px;padding:4px 10px;border-radius:8px;font-weight:700;border:0">✕</button>
+<dialog id="late-dialog" class="mx-dlg" style="max-width:480px;max-height:86dvh">
+  <div class="mx-dlg-head">
+    <h3 id="late-title" class="mx-dlg-title">Añadir jugador al partido</h3>
+    <button type="button" class="mx-dlg-x" data-a="late-close" aria-label="Cerrar">✕</button>
   </div>
   <div id="late-list" class="mx-modal-scroll"></div>
   <div class="late-new-box">
-    <div style="font-size:11px;font-weight:800;color:#94a3b8;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">O añadir jugador nuevo (fuera de lista)</div>
+    <div class="mx-dlg-sub" style="margin-bottom:6px">O añadir jugador nuevo (fuera de lista)</div>
     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-      <input id="late-num" type="number" inputmode="numeric" min="0" max="99" placeholder="Nº" style="width:68px;background:#1e293b;border:1px solid rgba(255,255,255,0.2);color:#fff;border-radius:8px;padding:8px;font-weight:800;text-align:center">
-      <input id="late-name" type="text" placeholder="Nombre del jugador" style="flex:1;min-width:140px;background:#1e293b;border:1px solid rgba(255,255,255,0.2);color:#fff;border-radius:8px;padding:8px 10px;font-weight:600">
-      <button type="button" data-a="late-add-new" style="background:linear-gradient(135deg,#10b981,#059669);color:#fff;min-height:38px;padding:8px 14px;border-radius:8px;font-weight:800;border:0">+ Añadir</button>
+      <input id="late-num" class="dlg-input" type="number" inputmode="numeric" min="0" max="99" placeholder="Nº" style="width:68px;text-align:center;font-weight:800">
+      <input id="late-name" class="dlg-input" type="text" placeholder="Nombre del jugador" style="flex:1;min-width:140px">
+      <button type="button" class="dlg-btn-primary" data-a="late-add-new">+ Añadir</button>
     </div>
   </div>
 </dialog>
-<dialog id="hist-dialog" style="max-width:560px;width:94%;max-height:86dvh;background:#111827;border:1px solid rgba(255,255,255,0.18);border-radius:20px;padding:20px;color:#fff;box-shadow:0 25px 60px rgba(0,0,0,0.85);flex-direction:column">
-  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px">
-    <h3 style="margin:0;display:flex;align-items:center;gap:8px">📋 Historial de jugadas</h3>
-    <button type="button" data-a="hist-close" style="background:rgba(255,255,255,0.1);color:#fff;min-height:32px;padding:4px 10px;border-radius:8px;font-weight:700;border:0">✕</button>
+<dialog id="hist-dialog" class="mx-dlg" style="max-width:560px;max-height:86dvh">
+  <div class="mx-dlg-head">
+    <h3 class="mx-dlg-title"><svg class="mx-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg> Historial de jugadas</h3>
+    <button type="button" class="mx-dlg-x" data-a="hist-close" aria-label="Cerrar">✕</button>
   </div>
   <div id="hist-filters" class="hist-filters"></div>
   <div id="hist-list" class="mx-modal-scroll"></div>
@@ -3367,9 +3371,9 @@ function renderTlDialog(){
     const made = tlState.shots[i] !== false;
     return `
     <div class="tl-shot-row">
-      <span style="font-weight:800;font-size:13px;color:rgba(255,255,255,0.85)">Tiro ${i+1}</span>
-      <button class="tl-res-btn made ${made ? 'on' : ''}" data-a="tl-set" data-i="${i}" data-r="1">✓ Encestado</button>
-      <button class="tl-res-btn miss ${!made ? 'on' : ''}" data-a="tl-set" data-i="${i}" data-r="0">✕ Fallado</button>
+      <span class="tl-shot-lbl">Tiro ${i+1}</span>
+      <button type="button" class="tl-res-btn made ${made ? 'on' : ''}" data-a="tl-set" data-i="${i}" data-r="1">✓ Encestado</button>
+      <button type="button" class="tl-res-btn miss ${!made ? 'on' : ''}" data-a="tl-set" data-i="${i}" data-r="0">✕ Fallado</button>
     </div>`;
   }).join('');
   const pts = tlState.shots.slice(0, tlState.count).filter(x => x !== false).length;
@@ -3683,7 +3687,7 @@ function act(a,d){
     const t=+d.t, n=+d.n, p=roster(t).find(x=>x.n==n);
     tlState = { t, n, count: 2, shots: [true, true, true] };
     const titleEl = $('#tl-title');
-    if(titleEl) titleEl.innerHTML = `🎯 Tiros Libres · <span style="color:${S.teams[t].color}">#${n} ${esc(p?p.name:'')}</span>`;
+    if(titleEl) titleEl.innerHTML = `${MX_ICO.target}<span>Tiros Libres</span><span class="dlg-player-pill" style="--tc:${S.teams[t].color}">#${n} ${esc(p?p.name:'')}</span>`;
     renderTlDialog();
     const dlg = $('#tl-dialog');
     if(dlg){
@@ -3949,7 +3953,7 @@ function act(a,d){
    const pName = fx.n == 'coach' 
      ? 'Entrenador: ' + esc(tm.coach) 
      : '#' + fx.n + ' ' + esc(D.R.find(p => p.n == fx.n)?.name || '');
-   $('#fd-title').textContent = '🚩 Registrar falta · ' + pName;
+   $('#fd-title').innerHTML = `${MX_ICO.flag}<span>Registrar falta</span><span class="dlg-player-pill" style="--tc:${tm.color}">${pName}</span>`;
    
    if (fx.n == 'coach') {
      $('#fbtn').innerHTML = 
@@ -4065,20 +4069,23 @@ function paintTimeout() {
   if(ringEl) {
     const offset = 408.4 * (1 - toSec / 60);
     ringEl.style.strokeDashoffset = offset;
-    ringEl.style.stroke = toSec <= 10 ? '#ef4444' : '#f97316';
+    ringEl.style.stroke = toSec <= 10 ? '#b91c1c' : '#641B24';
   }
   
   if(alertEl) {
     if(toSec <= 0) {
-      alertEl.innerHTML = '<b style="color:#ef4444">¡TIEMPO MUERTO FINALIZADO!</b>';
-      alertEl.style.background = 'rgba(239, 68, 68, 0.25)';
+      alertEl.innerHTML = '<b style="color:#b91c1c">¡TIEMPO MUERTO FINALIZADO!</b>';
+      alertEl.style.background = '#fef2f2';
+      alertEl.style.borderColor = '#fecaca';
     } else if(toSec <= 10) {
-      alertEl.innerHTML = '<b style="color:#f59e0b">⚠️ AVISO FIBA: Regresar a pista</b>';
-      alertEl.style.background = 'rgba(245, 158, 11, 0.25)';
+      alertEl.innerHTML = '<b style="color:#b45309">AVISO FIBA: Regresar a pista</b>';
+      alertEl.style.background = '#fef3c7';
+      alertEl.style.borderColor = '#fcd34d';
     } else {
       alertEl.innerHTML = 'Tiempo muerto en curso';
-      alertEl.style.background = 'rgba(255, 255, 255, 0.06)';
-      alertEl.style.color = '#94a3b8';
+      alertEl.style.background = '#f8fafc';
+      alertEl.style.borderColor = '#e2e8f0';
+      alertEl.style.color = '#475569';
     }
   }
   
@@ -4392,7 +4399,7 @@ function renderLateDialog(){
   if(!S || lateTeam == null) return;
   const t = lateTeam, tm = S.teams[t];
   const title = $('#late-title');
-  if(title) title.textContent = '➕ Añadir jugador · ' + tm.name;
+  if(title) title.innerHTML = `${MX_ICO.plus}<span>Añadir jugador</span><span class="dlg-player-pill" style="--tc:${tm.color}">${esc(tm.name)}</span>`;
   const activeNums = new Set(roster(t).map(p => p.n));
   const missing = parseRaw(teamOf(t).players).filter(p => !activeNums.has(p.n));
   const list = $('#late-list');
@@ -4586,7 +4593,10 @@ const MX_ICO = {
   right: mxSvg('<polygon points="9 5 18 12 9 19 9 5"/>', true),
   menu: mxSvg('<line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/>'),
   up: mxSvg('<polyline points="18 15 12 9 6 15"/>'),
-  shot: mxSvg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')
+  shot: mxSvg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+  flag: mxSvg('<path d="M4 21V4"/><path d="M4 4h12l-2 4.5L16 13H4"/>'),
+  plus: mxSvg('<path d="M12 5v14M5 12h14"/>'),
+  target: mxSvg('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>')
 };
 
 const DEFAULT_TEAM_LOGOS = {
@@ -4969,9 +4979,9 @@ function renderMatch(){
             ${tf >= 5 ? '<span class="mx-bonus">BONUS</span>' : ''}
           </span>
           <span class="mx-tm" title="Tiempos muertos disponibles">TM ${Array.from({length: toMax(S.period)}, (_, i) => `<i class="${i < rem ? 'on' : 'used'}"></i>`).join('')}</span>
-          <button class="mx-tbtn" data-a="to" data-t="${t}" title="Pedir tiempo muerto">⏱ Tiempo muerto</button>
-          <button class="mx-tbtn" data-a="foul" data-t="${t}" data-n="coach" title="Falta al entrenador o banquillo">🚩 Banquillo${coachFouls ? ` (${coachFouls})` : ''}</button>
-          <button class="mx-tbtn" data-a="late-open" data-t="${t}" title="Añadir jugador que llega tarde o nuevo">➕ Jugador</button>
+          <button class="mx-tbtn" data-a="to" data-t="${t}" title="Pedir tiempo muerto">${MX_ICO.clock}<span>Tiempo muerto</span></button>
+          <button class="mx-tbtn" data-a="foul" data-t="${t}" data-n="coach" title="Falta al entrenador o banquillo">${MX_ICO.flag}<span>Banquillo${coachFouls ? ` (${coachFouls})` : ''}</span></button>
+          <button class="mx-tbtn" data-a="late-open" data-t="${t}" title="Añadir jugador que llega tarde o nuevo">${MX_ICO.plus}<span>Jugador</span></button>
         </div>
       </div>
       <div class="mx-plist">
@@ -4991,7 +5001,7 @@ function renderMatch(){
               <button class="tl" data-a="tl-open" data-t="${t}" data-n="${p.n}" title="Registrar tiros libres">TL</button>
               <button class="p2" data-a="pt" data-t="${t}" data-n="${p.n}" data-v="2" title="Sumar 2 puntos">+2</button>
               <button class="p3" data-a="pt" data-t="${t}" data-n="${p.n}" data-v="3" title="Sumar 3 puntos">+3</button>
-              <button class="fl" data-a="foul" data-t="${t}" data-n="${p.n}" title="Registrar falta">🚩</button>`}
+              <button class="fl" data-a="foul" data-t="${t}" data-n="${p.n}" title="Registrar falta">${MX_ICO.flag}</button>`}
             </div>
           </div>`;
         }).join('')}
